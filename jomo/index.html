@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JOMO</title>
+<meta name="description" content="JOMO is the joy of missing out. You lie down for two hours, write or paint on your own, then eat dinner at a round table where nobody talks. Phones stay outside, and you come in by application.">
+<meta property="og:title" content="JOMO">
+<meta property="og:description" content="The joy of missing out. Phones stay outside, and you come in by application.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chemistrylabs.in/jomo/">
+<meta name="theme-color" content="#1A1815">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<!--
+  JOMO (the joy of missing out): the application form. Built 30 Nov 2026 as "nothingness",
+  renamed JOMO 1 Dec 2026 (~/nothingness/NAME.md). Look: ~/nothingness/BRAND.md.
+
+  SOURCE ~/nothingness/form/index.html. LIVE chemistrylabs.in/jomo/: copy this file to
+  ~/chemistrylabs.in/jomo/index.html and push. sync.sh never touches jomo/ (like team/).
+
+  WHERE THINGS GO
+  - Member check: reactions-door /check. It answers yes or no only, never a name.
+    A yes skips the links question, because the CRM already holds them.
+  - Application: smbc-crm2 /api/apply, form "jomo" (src/apply.js). Lands in the CRM as a
+    Practical request called JOMO, no Sheet in between.
+  - No city question: Manav, 30 Nov ("There doesn't have to be a city question").
+
+  MICRO-INTERACTIONS, each with a job. Felt, never heard (no sounds; phone taps only).
+  Everything settles, nothing bounces.
+-->
+<style>
+@font-face { font-family: "HND"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "HND"; src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "HND"; src: url("/fonts/HelveticaNowDisplay-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+/* BRAND.md: two colours and nothing else. No tints, no opacity as a third tone, no
+   gradients, no glow. Hairlines are 2px in the full opposite colour. */
+:root {
+  --dark: #1A1815;           /* the room */
+  --bone: #ECE5D8;           /* everything said in it */
+  --font: "HND", "Helvetica Now Display", Helvetica, Arial, sans-serif;
+  --t-title: clamp(1.6rem, 7vw, 2.4rem);
+  --t-body: 1rem;
+  --t-field: 1.25rem;
+  --t-sig: .75rem;
+  --gut: clamp(26px, 6.7vw, 56px);
+  --hair: 2px;
+  --slow: 900ms;
+  --line-y: clamp(96px, 28svh, 250px);   /* every screen's first line sits here */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: var(--dark); color: var(--bone); }
+body { font: 400 var(--t-body)/1.45 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: var(--bone); color: var(--dark); }
+
+/* The JOMO signature (small) and the count sit in the top corners. */
+.mark, .count { position: fixed; top: calc(22px + env(safe-area-inset-top)); z-index: 2;
+  font-size: var(--t-sig); font-weight: 500; line-height: 1; letter-spacing: .32em; text-transform: uppercase; }
+.mark { left: var(--gut); transition: opacity 2400ms var(--ease); }
+.count { right: var(--gut); letter-spacing: .08em; }
+body.dnd .mark { opacity: 0; }
+/* The JOMO masthead: Bold, as wide as the text column, on the first and last screens. */
+.masthead { position: absolute; left: var(--gut); top: calc(var(--line-y) - var(--mh) * 0.94 - 34px);
+  --mh: min(calc((100vw - 2 * var(--gut)) / 2.78), 150px);
+  font-size: var(--mh); font-weight: 700; line-height: 1; letter-spacing: -.05em; margin-left: -.02em; }
+/* The Chemistry Labs lockup: once, on the last screen, small, bottom right. */
+.lockup { position: fixed; right: var(--gut); bottom: calc(43px + env(safe-area-inset-bottom));
+  font-size: .66rem; font-weight: 500; line-height: 1.05; opacity: 0; transition: opacity var(--slow) var(--ease); }
+.lockup span { display: block; }
+
+form { min-height: 100svh; }
+.step { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: flex-start;
+  padding: var(--line-y) var(--gut) 96px; max-width: 40rem; overflow-y: auto;
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.step.up { transform: translateY(-10px); }
+.step.on { opacity: 1; transform: none; pointer-events: auto; }
+/* A question arrives a word at a time, so it is read at the pace it is meant. */
+.w { display: inline-block; opacity: 0; transform: translateY(.35em);
+  transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+  transition-delay: calc(var(--i, 0) * var(--gap, 55ms) + 120ms); }
+.step.on > :is(h1, h2, .q) .w, .known.on .w { opacity: 1; transform: none; }
+.step[hidden] { display: none; }
+
+/* Titles are full spoken sentences in capitals. The first and last lines are Bold. */
+h1, label.q, h2 { font-size: var(--t-title); font-weight: 500; line-height: 1.02; letter-spacing: -.012em;
+  text-transform: uppercase; max-width: 13em; }
+h1, h2 { font-weight: 700; }
+.intro p { margin-top: 1em; max-width: 26em; }
+.intro .rule { margin-top: 1.3rem; }
+.spec { list-style: none; padding: 0; margin-top: 1.5rem; max-width: 28em; border-top: var(--hair) solid var(--bone); }
+.spec li { display: grid; grid-template-columns: 2.4em 1fr; padding: .8rem 0; border-bottom: var(--hair) solid var(--bone); }
+.spec span { font-size: var(--t-sig); font-weight: 500; letter-spacing: .08em; font-variant-numeric: tabular-nums; padding-top: .3em; }
+.spec p { margin: 0; }
+.hint { margin-top: .9rem; max-width: 26em; }
+
+/* The line under a field draws across as its screen arrives (job: shows where you write). */
+input, textarea { display: block; width: 100%; margin-top: 1.8rem; padding: .4rem 0 .6rem;
+  font: 400 var(--t-field)/1.35 var(--font); color: var(--bone); caret-color: var(--bone);
+  border: 0; border-radius: 0; outline: none; resize: none;
+  background: linear-gradient(var(--bone), var(--bone)) left bottom / 0% var(--hair) no-repeat;
+  transition: background-size 900ms var(--ease) 350ms; }
+.step.on input, .step.on textarea { background-size: 100% var(--hair); }
+
+.dots { display: flex; gap: 6px; margin-top: 1.1rem; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--bone); transform: scale(.7);
+  transition: background-color 350ms var(--ease), transform 450ms var(--ease); }
+.dots i.full { background: var(--bone); transform: scale(1); }
+/* Twenty reached: one slow wave across the row. Past twenty: the row dims once. */
+.dots.wave i { animation: wave 900ms var(--ease) both; animation-delay: calc(var(--i) * 28ms); }
+.dots.no i { animation: no 420ms var(--ease); }
+@keyframes wave { 50% { opacity: .2; } }
+@keyframes no { 40% { opacity: .3; } }
+.words { margin-top: .6rem; font-size: var(--t-sig); font-weight: 500; letter-spacing: .04em; }
+
+.known { margin-top: 1.4rem; max-width: 26em; opacity: 0; transition: opacity 1200ms var(--ease); }
+.known.on { opacity: 1; }
+.err { margin-top: .9rem; font-size: var(--t-sig); font-weight: 500; letter-spacing: .04em; min-height: 1.2em; }
+
+.row { display: flex; align-items: center; gap: 1.6rem; margin-top: 2rem; }
+button { font: 500 var(--t-body)/1 var(--font); cursor: pointer; border-radius: 0;
+  transition: transform 300ms var(--ease); }
+/* A press sinks a little and comes back, no overshoot (job: the tap registered). */
+button:active { transform: scale(.97); transition-duration: 90ms; }
+.go { color: var(--dark); border: var(--hair) solid var(--bone); padding: 1rem 1.6rem;
+  background-color: var(--dark); background-image: linear-gradient(var(--bone), var(--bone));
+  background-repeat: no-repeat; background-position: right center; background-size: 100% 100%;
+  transition: transform 300ms var(--ease), background-size 450ms var(--ease), color 450ms var(--ease); }
+.go:focus-visible { background-size: 0% 100%; color: var(--bone); outline: none; }
+@media (hover: hover) { .go:not([disabled]):hover { background-size: 0% 100%; color: var(--bone); } }
+.go[disabled] { cursor: default; }
+/* Sending: the light drains out of the button, then the room goes dark (job: shows it is sending). */
+.go.drain { background-size: 0% 100%; color: var(--bone);
+  transition: background-size 1000ms var(--ease), color 1000ms var(--ease); }
+.back { background: none; border: 0; color: var(--bone); padding: 1rem 0; text-underline-offset: .3em; }
+.back:hover, .back:focus-visible { text-decoration: underline; text-decoration-thickness: var(--hair); outline: none; }
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.done p { margin-top: 1em; max-width: 26em; }
+.step.done { transition-duration: 1600ms; }
+.done .later { opacity: 0; transition: opacity 1400ms var(--ease); }
+.done.settled .later { opacity: 1; }
+
+/* Short phones: the line moves up and the masthead shrinks, so the intro fits. */
+@media (max-height: 740px) {
+  :root { --line-y: 150px; }
+  .masthead { --mh: 84px; }
+  .step { padding-bottom: 48px; }
+  .spec li { padding: .6rem 0; }
+  .row { margin-top: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step { transform: none; transition: opacity 200ms linear; }
+  .known, .done .later, .mark, .step.done { transition: opacity 200ms linear; }
+  .w { transform: none; transition: opacity 200ms linear; transition-delay: 0s; }
+  .dots i { transform: none; }
+  .dots.wave i, .dots.no i { animation: none; }
+  input, textarea { transition: none; }
+}
+</style>
+<script defer src="/js/s.js"></script>
+</head>
+<body>
+<div class="mark" id="mark" aria-hidden="true"></div>
+<div class="count" id="count" aria-hidden="true"></div>
+<div class="lockup" id="lockup" aria-label="Chemistry Labs"><span>chemistry</span><span>labs.</span></div>
+
+<form id="f" novalidate autocomplete="on">
+  <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+
+  <section class="step intro" data-step="intro">
+    <div class="masthead" data-name>JOMO</div>
+    <h1>Two hours of doing nothing</h1>
+    <ol class="spec">
+      <li><span>01</span><p>You lie on a soft mattress for two hours. Healing music plays, and the room is set to a comfortable scent and temperature.</p></li>
+      <li><span>02</span><p>You write, or paint, on your own.</p></li>
+      <li><span>03</span><p>The evening ends with dinner at a round table where nobody talks.</p></li>
+    </ol>
+    <p class="rule">Phones stay outside. We call it the DND room, and you come in by application.</p>
+    <div class="row"><button type="button" class="go" data-next>Apply</button></div>
+  </section>
+
+  <section class="step" data-step="name">
+    <label class="q" for="name">What's your name?</label>
+    <input id="name" name="name" autocomplete="name" autocapitalize="words" maxlength="60" enterkeyhint="next">
+    <p class="err" aria-live="polite"></p>
+    <div class="row"><button type="button" class="go" data-next>Next</button><button type="button" class="back" data-back>Back</button></div>
+  </section>
+
+  <section class="step" data-step="phone">
+    <label class="q" for="phone">What's your phone number?</label>
+    <p class="hint">Please use the number you have on WhatsApp.</p>
+    <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" enterkeyhint="next">
+    <p class="known" id="known" aria-live="polite"></p>
+    <p class="err" aria-live="polite"></p>
+    <div class="row"><button type="button" class="go" data-next>Next</button><button type="button" class="back" data-back>Back</button></div>
+  </section>
+
+  <section class="step" data-step="links">
+    <label class="q" for="links">Where can we find you online?</label>
+    <p class="hint">Your Instagram or LinkedIn is perfect. Add more if you like.</p>
+    <textarea id="links" name="links" rows="2" maxlength="400" autocapitalize="off" spellcheck="false"></textarea>
+    <p class="err" aria-live="polite"></p>
+    <div class="row"><button type="button" class="go" data-next>Next</button><button type="button" class="back" data-back>Back</button></div>
+  </section>
+
+  <section class="step" data-step="about">
+    <label class="q" for="about">Tell us about you in less than 20 words.</label>
+    <textarea id="about" name="about" rows="2" maxlength="240" enterkeyhint="next"></textarea>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <p class="words" id="words" aria-live="polite">0 of 20 words</p>
+    <p class="err" aria-live="polite"></p>
+    <div class="row"><button type="button" class="go" data-next>Next</button><button type="button" class="back" data-back>Back</button></div>
+  </section>
+
+  <section class="step" data-step="why">
+    <label class="q" for="why">Why do you want to be in the DND room?</label>
+    <p class="hint">Write down your first thoughts.</p>
+    <textarea id="why" name="why" rows="4" maxlength="2000"></textarea>
+    <p class="err" aria-live="polite"></p>
+    <div class="row"><button type="submit" class="go" id="send">Send my application</button><button type="button" class="back" data-back>Back</button></div>
+  </section>
+
+  <section class="step done" data-step="done" aria-live="polite">
+    <div class="masthead later" data-name aria-hidden="true">JOMO</div>
+    <h2 id="thanks">Thank you.</h2>
+    <p id="back-again" class="later" hidden></p>
+    <p class="later">Your application is with us now. I'm excited to read why you want to be in the DND room.</p>
+    <p class="later">Something for tonight: leave your phone in another room and lie down for ten minutes, doing nothing at all.</p>
+  </section>
+</form>
+
+<script>
+(() => {
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const CRM = LOCAL ? "http://localhost:8797" : "https://smbc-crm2.manavjoshi01.workers.dev";
+  const DOOR = LOCAL ? "http://localhost:8798" : "https://reactions-door.manavjoshi01.workers.dev";
+  const MAX = 20;
+  /* The event's name lives here, and in <title> and the meta tags (~/nothingness/NAME.md). */
+  const NAME = "JOMO";
+  document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = NAME));
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const f = $("#f"), steps = [...f.querySelectorAll(".step")];
+  const byName = (n) => steps.find((s) => s.dataset.step === n);
+  const QUESTIONS = ["name", "phone", "links", "about", "why"];
+  let at = "intro", member = false, busy = false;
+
+  /* ── Phone: same rule as the CRM and the door. +91, spaces, a leading 0 all fold away. */
+  const digits = (v) => {
+    const d = String(v || "").replace(/\D/g, "").replace(/^0+/, "");
+    return d.length === 10 ? "91" + d : d;
+  };
+  const firstName = () => ($("#name").value.trim().split(/\s+/)[0] || "");
+
+  /* ── Felt, never heard. The evening is silent, so the form never makes a sound. Where the
+     phone allows, it taps back: vibrate() on Android, the switch tick on iPhone Safari 18+
+     (the same trick as the city wheel). Job: you know it took, without looking. */
+  const coarse = matchMedia("(pointer: coarse)").matches;
+  let hap = null;
+  if (!navigator.vibrate && coarse) {
+    hap = document.createElement("label");
+    hap.setAttribute("aria-hidden", "true");
+    hap.style.cssText = "position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0";
+    const sw = document.createElement("input");
+    sw.type = "checkbox"; sw.setAttribute("switch", ""); sw.tabIndex = -1;
+    hap.appendChild(sw); document.body.appendChild(hap);
+  }
+  function feel(p = 8) {
+    if (navigator.vibrate) { try { navigator.vibrate(p); } catch (_) {} return; }
+    if (!hap) return;
+    const n = Array.isArray(p) ? Math.ceil(p.length / 2) : 1;
+    for (let i = 0; i < n; i++) setTimeout(() => { try { hap.click(); } catch (_) {} }, i * 110);
+  }
+
+  /* Words in their own spans, so a line can arrive one word at a time. */
+  function words(el, text = el.textContent, gap) {
+    el.textContent = "";
+    if (gap) el.style.setProperty("--gap", gap);
+    text.trim().split(/\s+/).forEach((w, i) => {
+      if (i) el.appendChild(document.createTextNode(" "));
+      const s = document.createElement("span");
+      s.className = "w"; s.style.setProperty("--i", i); s.textContent = w;
+      el.appendChild(s);
+    });
+  }
+  f.querySelectorAll(".step > h1, .step > h2, .step > .q").forEach((el) => words(el));
+
+  /* ── Moving between screens: one at a time, a slow fade. */
+  const order = () => QUESTIONS.filter((q) => !(member && q === "links"));
+  /* Forward, the old screen lifts away and the new one rises; back, the reverse. */
+  function show(name, dir = "fwd") {
+    const from = byName(at), to = byName(name);
+    from.classList.toggle("up", dir === "fwd");
+    from.classList.remove("on");
+    setTimeout(() => {
+      from.hidden = true; from.classList.remove("up");
+      to.classList.toggle("up", dir === "back");
+      to.hidden = false;
+      setTimeout(() => {
+        to.classList.add("on"); to.classList.remove("up");
+        const field = to.querySelector("input:not([hidden]):not([name=website]), textarea");
+        if (field) field.focus({ preventScroll: true });
+      }, 30);
+    }, at === name ? 0 : 450);
+    at = name;
+    setCount();
+    /* The intro's corner says what the name means; every other screen signs with the name. */
+    $("#mark").textContent = name === "intro" ? "The joy of missing out" : NAME;
+  }
+  function setCount() {
+    const q = order(), i = q.indexOf(at);
+    $("#count").textContent = i >= 0 ? `${i + 1} of ${q.length}` : "";
+  }
+
+  /* ── Checks, said the way a person would say them. */
+  const need = {
+    name: () => $("#name").value.trim() ? "" : "Please write your name.",
+    phone: () => { const d = digits($("#phone").value); return d.length >= 10 && d.length <= 15 ? "" : "Please check the number. It needs at least 10 digits."; },
+    links: () => $("#links").value.trim() ? "" : "Please add at least one link, so we can see who you are.",
+    about: () => $("#about").value.trim() ? "" : "Please write a few words about you.",
+    why: () => $("#why").value.trim() ? "" : "Please tell us why, even in one line.",
+  };
+  function next() {
+    if (at === "intro") return show("name");
+    const msg = need[at]();
+    const err = byName(at).querySelector(".err");
+    err.textContent = msg;
+    if (msg) return feel([20, 50, 20]);
+    const q = order(), i = q.indexOf(at);
+    if (i < q.length - 1) { feel(8); show(q[i + 1]); }
+    else f.requestSubmit();
+  }
+  function back() {
+    const q = order(), i = q.indexOf(at);
+    feel(6);
+    show(i > 0 ? q[i - 1] : "intro", "back");
+  }
+  f.addEventListener("click", (e) => {
+    if (e.target.closest("[data-next]")) next();
+    if (e.target.closest("[data-back]")) back();
+  });
+  f.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.isComposing) return;
+    const t = e.target;
+    const plain = t.matches("#name, #phone, #about") || (t.matches("#why, #links") && (e.metaKey || e.ctrlKey));
+    if (plain) { e.preventDefault(); next(); }
+    else if (t.matches("input")) e.preventDefault();
+  });
+
+  /* ── Members: the door says yes or no, nothing else. Asked once per number. */
+  const asked = new Map();
+  let timer = 0;
+  /* The number spaces itself as it is typed, "98765 43210" (job: easy to check at a glance).
+     Only when typing at the end, never while deleting, and other countries stay as typed. */
+  function group(v) {
+    const plus = /^\s*\+/.test(v), d = v.replace(/\D/g, "");
+    let pre = "";
+    if (plus) { if (!d.startsWith("91")) return v; pre = "+91"; }
+    else if (d.startsWith("0")) pre = "0";
+    else if (d.length > 10 && d.startsWith("91")) pre = "91";
+    const core = d.slice(pre.replace("+", "").length);
+    if (!core) return pre || d;
+    return (pre ? pre + " " : "") + core.slice(0, 5) + (core.length > 5 ? " " + core.slice(5) : "");
+  }
+  $("#phone").addEventListener("input", (e) => {
+    const el = e.target;
+    if (!/^delete/.test(e.inputType || "") && el.selectionStart === el.value.length) el.value = group(el.value);
+    clearTimeout(timer);
+    const d = digits($("#phone").value);
+    if (d.length < 12 || d.length > 15) return setMember(false);
+    timer = setTimeout(() => check(d), 450);
+  });
+  async function check(d) {
+    if (!asked.has(d)) {
+      asked.set(d, fetch(DOOR + "/check", { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ phone: d }) })
+        .then((r) => (r.ok ? r.json() : { member: false })).then((r) => r.member === true).catch(() => false));
+    }
+    const yes = await asked.get(d);
+    if (digits($("#phone").value) === d) setMember(yes);
+  }
+  function setMember(yes) {
+    const k = $("#known"), was = member;
+    member = yes;
+    if (yes && !was) {
+      const n = firstName();
+      words(k, `${n ? n + ", it's" : "It's"} so good to see you again. You've been in one of our rooms, so I already have your links and we'll skip that question.`, "35ms");
+      k.classList.remove("on");
+      setTimeout(() => k.classList.add("on"), 30);
+      feel([8, 90, 8]);
+    } else if (yes) {
+      k.classList.add("on");
+    } else {
+      k.classList.remove("on");
+      k.textContent = "";
+    }
+    setCount();
+  }
+
+  /* ── Less than 20 words: twenty dots, one per word, and a hard stop at twenty. */
+  const dots = $("#dots");
+  for (let i = 0; i < MAX; i++) { const d = document.createElement("i"); d.style.setProperty("--i", i); dots.appendChild(d); }
+  const replay = (el, cls) => { el.classList.remove("wave", "no"); void el.offsetWidth; el.classList.add(cls); };
+  let had = 0;
+  function clip(el) {
+    const v = el.value, re = /\S+/g;
+    let m, n = 0, end = v.length;
+    while ((m = re.exec(v))) { n++; if (n === MAX) end = m.index + m[0].length; if (n > MAX) break; }
+    if (n > MAX) {
+      const pos = Math.min(el.selectionStart, end);
+      el.value = v.slice(0, end);
+      el.setSelectionRange(pos, pos);
+    }
+    return Math.min(n, MAX);
+  }
+  /* Typing: a twenty-first word is stopped before it starts, so its letters can never land
+     on the end of word twenty. Pasting and phone autocorrect fall through to clip() below. */
+  $("#about").addEventListener("beforeinput", (e) => {
+    if (!e.data || !/^insert/.test(e.inputType) || e.inputType === "insertCompositionText" || /\S\s+\S/.test(e.data)) return;
+    const el = e.target, v = el.value;
+    const after = v.slice(0, el.selectionStart) + e.data + v.slice(el.selectionEnd);
+    if ((after.match(/\S+/g) || []).length > MAX) { e.preventDefault(); replay(dots, "no"); feel([6, 40, 6, 40, 6]); }
+  });
+  $("#about").addEventListener("input", (e) => {
+    const typed = (e.target.value.match(/\S+/g) || []).length;
+    const n = clip(e.target);
+    [...dots.children].forEach((d, i) => d.classList.toggle("full", i < n));
+    $("#words").textContent = n === MAX ? "20 of 20 words. That's the limit." : `${n} of 20 words`;
+    /* Each new word is a small tap; the twentieth sends one slow wave down the row; a
+       twenty-first is refused with a dim and a firmer tap (job: you feel the limit). */
+    if (typed > MAX) { replay(dots, "no"); feel([6, 40, 6, 40, 6]); }
+    else if (n > had) { if (n === MAX) { replay(dots, "wave"); feel([10, 60, 10]); } else feel(5); }
+    had = n;
+  });
+
+  /* ── Text boxes grow with what is written, so no line ever hides above the box. */
+  f.querySelectorAll("textarea").forEach((t) => t.addEventListener("input", () => {
+    t.style.height = "auto";
+    t.style.height = t.scrollHeight + 2 + "px";
+  }));
+
+  /* ── Sending: straight into the CRM. */
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (at !== "why" || busy) return;
+    const btn = $("#send"), err = byName("why").querySelector(".err");
+    err.textContent = need.why();
+    if (err.textContent) return;
+    busy = true;
+    btn.disabled = true; btn.textContent = "Sending…"; btn.classList.add("drain"); feel(12);
+    const drained = new Promise((r) => setTimeout(r, CALM ? 200 : 1000));
+    const body = {
+      form: "jomo",
+      name: $("#name").value.trim(),
+      phone: digits($("#phone").value),
+      about: $("#about").value.trim(),
+      why: $("#why").value.trim(),
+      website: f.website.value,
+    };
+    if (!member) body.links = $("#links").value.trim();
+    let ok = false;
+    for (let i = 0; i < 2 && !ok; i++) {
+      try {
+        const r = await fetch(CRM + "/api/apply", { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify(body) });
+        const out = await r.json();
+        ok = out.ok === true;
+        if (!ok) break;
+      } catch (_) { /* try once more */ }
+    }
+    await drained;
+    busy = false;
+    if (!ok) {
+      btn.classList.remove("drain"); feel([20, 50, 20]);
+      btn.disabled = false; btn.textContent = "Send my application";
+      err.textContent = "That didn't go through. Check your internet and press send again.";
+      return;
+    }
+    const n = firstName();
+    words($("#thanks"), n ? `Thank you, ${n}.` : "Thank you.", "90ms");
+    if (member) { const b = $("#back-again"); b.textContent = "It's so good to have you back with us."; b.hidden = false; }
+    goDark();
+  });
+
+  /* ── Sent: the room goes quiet, the way a phone goes into Do Not Disturb.
+     Everything fades, a beat of nothing, then the thank-you, then the rest. */
+  const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function goDark() {
+    const from = byName(at), to = byName("done"), t = CALM ? 0.2 : 1;
+    document.body.classList.add("dnd");
+    $("#count").textContent = "";
+    from.classList.remove("on");
+    at = "done";
+    setTimeout(() => {
+      from.hidden = true; to.hidden = false;
+      setTimeout(() => { to.classList.add("on"); feel(20); }, 30);
+      setTimeout(() => {
+        to.classList.add("settled");   /* the masthead is back, so the corner name stays away */
+        $("#lockup").style.opacity = "1";
+      }, 2800 * t);
+    }, 3200 * t);
+  }
+
+  steps.forEach((s) => { if (s.dataset.step !== "intro") s.hidden = true; });
+  show("intro");
+})();
+</script>
+</body>
+</html>
