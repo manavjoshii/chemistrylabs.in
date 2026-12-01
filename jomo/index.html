@@ -126,6 +126,7 @@ button:active { transform: scale(.97); transition-duration: 90ms; }
 .go { color: var(--dark); border: var(--hair) solid var(--bone); padding: 1rem 1.6rem;
   background-color: var(--dark); background-image: linear-gradient(var(--bone), var(--bone));
   background-repeat: no-repeat; background-position: right center; background-size: 100% 100%;
+  background-origin: border-box;   /* the fill reaches under the border: no dark sliver at the edge */
   transition: transform 300ms var(--ease), background-size 450ms var(--ease), color 450ms var(--ease); }
 .go:focus-visible { background-size: 0% 100%; color: var(--bone); outline: none; }
 @media (hover: hover) { .go:not([disabled]):hover { background-size: 0% 100%; color: var(--bone); } }
