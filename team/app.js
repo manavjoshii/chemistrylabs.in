@@ -302,6 +302,10 @@ function websiteTile() {
     <span class="t-sub web-line${top && top.rank === 1 ? " web-bad" : ""}">${esc(line)}</span></button>`;
 }
 
+/* Opens the sales funnel page: comments to seats, live (7 Dec). */
+const funnelTile = () => `<a class="tile w4 funnel" href="funnel.html" aria-label="Sales funnel"><span class="t-label"><em>🎯</em>Sales funnel</span>
+    <span class="t-sub">From comment to seat, live. Comments, link clicks, visits, forms, invites, paid and who came.</span></a>`;
+
 const addTile = () => `<button class="tile round add" data-open="add" aria-label="New project">+</button>`;
 
 /* ── the home screen ───────────────────────────────────────────────────── */
@@ -805,11 +809,11 @@ const linkTile = (l) => `<a class="tile app" data-tile="link:${esc(l.id)}" href=
 function homeTiles(d) {
   const owner = d.me.owner;
   const base = owner
-    ? ["people", "revenue", "alarm", "tasks", "events", "website", "social", "team", "projects", "founders", "room", "steps", "attend", "agreements", "reactions", "crm", "add"]
+    ? ["people", "revenue", "alarm", "tasks", "events", "funnel", "website", "social", "team", "projects", "founders", "room", "steps", "attend", "agreements", "reactions", "crm", "add"]
     : d.me.external ? ["mine", "alarm", "social", "jobs", "steps"]
     : d.cal ? ["people", "mine", "alarm", "tasks", "events", "social", "reactions", "crm", "room", "jobs", "steps", "add"]
     : ["people", "mine", "alarm", "tasks", "founders", "events", "attend", "contacts", "agreements", "reactions", "crm", "room", "jobs", "steps", "add"];
-  const make = { people: peopleTile, revenue: revenueTile, mine: mineTile, alarm: alarmTile, website: websiteTile, social: () => calTile(owner),
+  const make = { people: peopleTile, revenue: revenueTile, mine: mineTile, alarm: alarmTile, funnel: funnelTile, website: websiteTile, social: () => calTile(owner),
     team: teamTile, projects: projectsTile, room: roomTile, steps: () => stepsTile(true), attend: attendTile, contacts: contactsTile,
     agreements: agreementsTile, reactions: reactionsTile, crm: crmTile, jobs: jobTile, add: addTile, tasks: d.me.external ? () => "" : tasksTile, events: eventsTile, founders: foundersTile };
   const html = {};
@@ -826,7 +830,7 @@ function homeTiles(d) {
   const order = saved ? saved.order.filter((x) => html[x]).concat(fresh.filter((x) => !saved.order.includes(x))) : fresh;
   return { html, order: order.filter((x) => !hidden.has(x)), hidden: ids.filter((x) => hidden.has(x)) };
 }
-const TILE_NAMES = { people: "People in rooms", revenue: "Revenue", mine: "Your number", alarm: "What needs you", website: "Website this week", social: "Social calendar",
+const TILE_NAMES = { people: "People in rooms", revenue: "Revenue", mine: "Your number", alarm: "What needs you", funnel: "Sales funnel", website: "Website this week", social: "Social calendar",
   team: "Team", projects: "Projects", room: "Next room", steps: "Your steps", attend: "Catalyst attendance", contacts: "Catalyst contacts sheet",
   agreements: "Contract generator", reactions: "Reactions forms", crm: "CRM", jobs: "Job list", add: "New project", tasks: "Next steps", events: "What's on", founders: "Catalyst founders" };
 

@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121611">
+<meta name="robots" content="noindex">
+<title>Sales funnel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+/* The sales funnel, v2, 7 Dec 2026. Same palette and feel as the hub (app.css): dark glass
+   over the room, huge numbers. Colour does one job on the funnel: how each step is doing
+   against its own history. Green going well, amber below usual, red needs attention, grey
+   not judged. Every colour comes with a word and a sign, never colour alone. No money here. */
+:root {
+  --desk-flat: #121611; --paper: #fdf8f0; --steel: #a6b1a8; --dim: rgba(253,248,240,.6); --faint: rgba(253,248,240,.36);
+  --line: rgba(253,248,240,.12); --track: rgba(253,248,240,.09);
+  --go: #5cb84a; --go-soft: rgba(92,184,74,.42);
+  --good: #4cc26a; --watch: #f0b429; --bad: #f2645a; --none: rgba(253,248,240,.16); --on: #10140e;
+  --glass: rgba(14,20,12,.5); --blur: saturate(1.5) blur(22px);
+  --font: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --r: 24px; --ease: cubic-bezier(.22,1,.36,1); --spring: cubic-bezier(.34,1.56,.64,1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { min-height: 100vh; color: var(--paper); font: 400 15px/1.4 var(--font); background: var(--desk-flat); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+.wall { position: fixed; inset: -40px; z-index: -2; background: url("room.jpg") center / cover; filter: blur(22px) saturate(1.25) brightness(.9); transform: scale(1.08); }
+.wash { position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,14,9,.72), rgba(10,14,9,.9)); }
+main { max-width: 1040px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 16px 48px; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 18px; }
+.back { text-decoration: none; color: var(--dim); font-size: 14px; }
+h1 { font: 700 30px/1 var(--font); letter-spacing: -.04em; margin: 0; flex: 1; }
+.live { display: inline-flex; align-items: center; gap: 6px; color: var(--dim); font: 500 12px var(--mono); }
+.live i { width: 7px; height: 7px; border-radius: 50%; background: var(--go); box-shadow: 0 0 0 0 var(--go-soft); }
+.go .live i { animation: pulse 2.4s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(92,184,74,0); } 100% { box-shadow: 0 0 0 0 rgba(92,184,74,0); } }
+.seg { display: inline-flex; background: var(--track); border-radius: 999px; padding: 3px; }
+.seg button { border: 0; background: none; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--dim); cursor: pointer; transition: background .2s, color .2s; }
+.seg button[aria-pressed="true"] { background: var(--paper); color: #121611; }
+
+.grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .grid { grid-template-columns: 1.3fr 1fr; align-items: start; } }
+.col { display: grid; gap: 14px; min-width: 0; }
+.card { background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; min-width: 0; }
+.card h2 { font: 600 13px var(--font); color: var(--dim); margin: 0 0 12px; }
+.sub { color: var(--dim); font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Hero: paid this week against his 15 */
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: end; }
+.hero .big { font: 700 84px/.86 var(--font); letter-spacing: -.06em; }
+.hero .of { font: 600 22px var(--font); color: var(--dim); letter-spacing: -.03em; }
+.meter { height: 8px; border-radius: 99px; background: var(--track); overflow: hidden; margin: 14px 0 8px; grid-column: 1 / -1; }
+.meter b { display: block; height: 100%; background: var(--go); border-radius: 99px; transition: width .8s var(--ease); }
+.weeks { position: relative; display: flex; align-items: flex-end; gap: 5px; height: 74px; }
+.weeks .t { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--faint); }
+.weeks .t span { position: absolute; right: 0; top: -15px; font: 500 10px var(--mono); color: var(--faint); }
+.bar { flex: 1; min-width: 6px; display: flex; align-items: flex-end; height: 100%; position: relative; }
+.bar::before { content: ""; position: absolute; inset: -6px -2px; }
+.bar i { display: block; width: 100%; background: var(--go); border-radius: 4px 4px 0 0; min-height: 2px; }
+.bar.now i { background: var(--go-soft); }
+.bar.none i { background: none; border-bottom: 1px dotted var(--faint); border-radius: 0; height: 1px !important; }
+.bar:hover i, .bar.hot i { filter: brightness(1.3); }
+
+/* ── The funnel ── */
+.fun-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.key { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--dim); margin: 0 0 4px; }
+.key span { display: inline-flex; align-items: center; gap: 5px; }
+.sign { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font: 700 11px/1 var(--font); color: var(--on); flex: none; }
+.s-good .sign, .sign.good { background: var(--good); }
+.s-watch .sign, .sign.watch { background: var(--watch); }
+.s-bad .sign, .sign.bad { background: var(--bad); }
+.s-none .sign, .s-thin .sign, .sign.none { background: var(--none); color: var(--paper); }
+.views { font-size: 13px; color: var(--dim); margin: 6px 0 14px; }
+.views b { color: var(--paper); font-weight: 600; }
+
+.funnel { list-style: none; margin: 0; padding: 0; }
+.stage { --c: var(--none); --t: var(--paper); }
+.stage.s-good { --c: var(--good); --t: var(--on); }
+.stage.s-watch { --c: var(--watch); --t: var(--on); }
+.stage.s-bad { --c: var(--bad); --t: var(--on); }
+.flow { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 6px 0; font: 500 12px var(--mono); color: var(--steel); text-align: center; }
+.flow .arrow { color: var(--faint); }
+.band { position: relative; display: block; width: calc(100% - var(--i) * 7%); margin: 0 auto; border: 0; padding: 0; background: none; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
+.band .shape { display: flex; align-items: center; gap: 10px; height: 58px; padding: 0 22px; background: var(--c); color: var(--t);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%); border-radius: 4px;
+  transition: transform .25s var(--spring), filter .2s; }
+.band:hover .shape { filter: brightness(1.08); transform: translateY(-1px); }
+.band:active .shape { transform: scale(.985); }
+.band:focus-visible { outline: none; }
+.band:focus-visible .shape { box-shadow: inset 0 0 0 2px var(--paper); }
+.band .lab { flex: 1; min-width: 0; font-weight: 700; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.band .n { font: 700 26px/1 var(--font); letter-spacing: -.045em; }
+.band .sign { background: rgba(16,20,14,.18); color: var(--t); }
+.s-none .band .sign, .s-thin .band .sign { background: rgba(253,248,240,.14); }
+.band .chev { width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px,-2px); opacity: .55; transition: transform .3s var(--ease); flex: none; }
+.open .band .chev { transform: rotate(225deg) translate(-2px,-2px); }
+
+/* Leaks: drops fall off the side of a step that needs attention, so the eye goes there first. */
+.drop { position: absolute; top: 40px; width: 6px; height: 8px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--bad); opacity: 0; pointer-events: none; }
+.drop.l { left: 4px; } .drop.r { right: 4px; }
+.go .s-bad .drop { animation: leak 1.9s var(--ease) infinite; }
+.go .s-bad .drop.r { animation-delay: .7s; } .go .s-bad .drop.l2 { animation-delay: 1.3s; left: 14px; }
+@keyframes leak { 0% { opacity: 0; transform: translateY(0) scale(.6); } 15% { opacity: .95; } 100% { opacity: 0; transform: translateY(34px) scale(1); } }
+
+/* Entrance: top to bottom, in the order people move. Only when frames run; otherwise all is already shown. */
+.go .stage.in .flow, .go .stage.in .band { animation: rise .6s var(--ease) both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(-10px) scaleX(.96); } }
+.bump { animation: bump .7s var(--spring); }
+@keyframes bump { 40% { transform: scale(1.16); } }
+
+/* Detail, opened by a tap */
+.more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease); }
+.more > div { overflow: hidden; }
+.open .more { grid-template-rows: 1fr; }
+.detail { margin: 10px 2px 6px; padding: 14px; border-radius: 16px; background: rgba(253,248,240,.05); border: 1px solid var(--line); }
+.detail .say { font-size: 15px; line-height: 1.45; margin: 0 0 12px; }
+.detail .say b { font-weight: 700; }
+.range { position: relative; height: 34px; margin: 6px 4px 4px; }
+.range .rail { position: absolute; left: 0; right: 0; top: 12px; height: 6px; border-radius: 99px; background: var(--track); }
+.range .mid { position: absolute; top: 12px; height: 6px; border-radius: 99px; background: rgba(253,248,240,.22); }
+.range .usual { position: absolute; top: 6px; width: 2px; height: 18px; background: var(--paper); border-radius: 2px; transform: translateX(-1px); }
+.range .dot { position: absolute; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 2px solid var(--desk-flat); transform: translateX(-7px); transition: left .6s var(--spring); }
+.range .ends { position: absolute; left: 0; right: 0; top: 24px; display: flex; justify-content: space-between; font: 500 10.5px var(--mono); color: var(--faint); }
+.detail .row { display: flex; gap: 14px; align-items: flex-end; margin-top: 12px; }
+.detail .row .weeks { flex: 1; height: 46px; }
+.detail .row .prev { font: 500 11px var(--mono); color: var(--faint); text-align: right; min-width: 8em; }
+.detail .early { font-size: 12px; color: var(--faint); margin: 10px 0 0; }
+
+.table-toggle { margin-top: 14px; background: none; border: 0; padding: 0; color: var(--dim); font-size: 13px; text-decoration: underline; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 7px 6px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--dim); font-weight: 500; font-size: 12px; border-top: 0; }
+.scroll { overflow-x: auto; margin-top: 12px; }
+
+/* Rooms */
+.room { padding: 12px 0; border-top: 1px solid var(--line); }
+.room:first-of-type { border-top: 0; padding-top: 0; }
+.room .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.room .where { font-weight: 600; font-size: 16px; }
+.room .when { color: var(--dim); font: 500 12px var(--mono); }
+.room .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+.room .stats b { display: block; font: 700 22px/1 var(--font); letter-spacing: -.04em; }
+.room .stats small { color: var(--dim); font-size: 11.5px; }
+.room .meter { height: 6px; margin: 10px 0 0; }
+.room .meter-note { color: var(--faint); font: 500 11px var(--mono); margin-top: 5px; }
+.later { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.foot { margin: 10px 0 0; font-size: 12px; }
+
+.src { display: grid; grid-template-columns: 8.5em 1fr 3.5em; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+.src .track { height: 6px; background: var(--track); border-radius: 99px; overflow: hidden; }
+.src .track b { display: block; height: 100%; background: var(--go); border-radius: 99px; }
+.src .k { text-align: right; font-family: var(--mono); font-size: 12px; color: var(--steel); }
+
+footer { margin-top: 18px; color: var(--faint); font-size: 12px; line-height: 1.6; }
+footer a { color: var(--dim); }
+.tip { position: fixed; z-index: 9; pointer-events: none; background: var(--paper); color: #121611; font: 600 12px var(--font); padding: 6px 9px; border-radius: 9px; opacity: 0; transform: translate(-50%, -100%) translateY(-8px); transition: opacity .12s; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.tip.on { opacity: 1; }
+.msg { margin: 18vh auto 0; max-width: 340px; text-align: center; color: var(--dim); }
+.msg a { color: var(--paper); }
+.skel { opacity: .5; transition: opacity .2s; }
+@media (max-width: 420px) {
+  .hero .big { font-size: 72px; }
+  .band { width: calc(100% - var(--i) * 4.5%); }
+  .band .shape { padding: 0 16px; gap: 8px; height: 54px; }
+  .band .lab { font-size: 14px; }
+  .band .n { font-size: 22px; }
+  .flow { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wall"></div><div class="wash"></div>
+<main id="app"><p class="msg">Loading the funnel…</p></main>
+<div class="tip" id="tip" role="tooltip"></div>
+<script>
+/* The page draws what the worker sends. Every number and every judgement arrives computed. */
+const API = /(^|\.)chemistrylabs\.in$/.test(location.hostname) ? "https://team-hub.manavjoshi01.workers.dev" : "";
+const SAMPLE = new URLSearchParams(location.search).has("sample");
+const KEY = "hub.key";
+const key = () => { try { return localStorage.getItem(KEY) || ""; } catch { return ""; } };
+const app = document.getElementById("app"), tip = document.getElementById("tip");
+const fmt = (n) => n == null ? "–" : Number(n).toLocaleString("en-IN");
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let days = (() => { try { return [7, 30].includes(Number(localStorage.getItem("funnel.days"))) ? Number(localStorage.getItem("funnel.days")) : 7; } catch { return 7; } })();
+let data = null, last = {}, open = new Set(), showTable = false, timer = 0, first = true;
+
+const dateLabel = (d, opts = { day: "numeric", month: "short" }) => new Date(d + "T00:00:00+05:30").toLocaleDateString("en-IN", { ...opts, timeZone: "Asia/Kolkata" });
+const timeLabel = (ms) => new Date(ms).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
+const ago = (iso) => { if (!iso) return "never"; const m = Math.round((Date.now() - Date.parse(iso)) / 6e4); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
+const SRC = { instagram: "Instagram", direct: "Typed or saved", "manavjoshi.com": "manavjoshi.com", facebook: "Facebook", google: "Google", linkedin: "LinkedIn", "other search": "Other search", whatsapp: "WhatsApp" };
+
+/* What each state is called. The sign repeats the colour so it never carries meaning alone. */
+const STATE = {
+  good: { sign: "✓", word: "Going well" },
+  watch: { sign: "↓", word: "Below usual" },
+  bad: { sign: "!", word: "Needs attention" },
+  none: { sign: "·", word: "Not judged" },
+  thin: { sign: "·", word: "Too few to judge" },
+};
+const pct = (x) => `${Math.round(x * 100)}%`;
+/* How each rate is said out loud, and how its value is printed. */
+const RATE = {
+  clicks: { show: (x) => x.toFixed(1), flow: (x) => `${x.toFixed(1)} link clicks per comment`, say: (u, n) => `Usually <b>${u}</b> link clicks for every comment. Now <b>${n}</b>.` },
+  applied: { show: pct, flow: (x) => `${pct(x)} of visits fill a form`, say: (u, n) => `Usually <b>${u}</b> of website visits end in a form. Now <b>${n}</b>.` },
+  invited: { show: pct, flow: (x) => `${pct(x)} of forms get an invite`, say: (u, n) => `Usually <b>${u}</b> of forms get an invite. Now <b>${n}</b>.` },
+  paid: { show: pct, flow: (x) => `${pct(x)} of invites pay`, say: (u, n) => `Usually <b>${u}</b> of invites pay. Now <b>${n}</b>.` },
+  came: { flow: (x) => `${pct(Math.min(x, 9.99))} of paid came` },
+};
+
+async function load() {
+  const url = SAMPLE ? `sample-${days}.json` : `${API}/api/funnel?d=${days}`;
+  const r = await fetch(url, SAMPLE ? {} : { headers: { "x-key": key() } });
+  if (r.status === 401) throw Object.assign(new Error("signed out"), { code: 401 });
+  if (r.status === 403) throw Object.assign(new Error("owner"), { code: 403 });
+  if (!r.ok) throw new Error("The funnel did not load. It tries again in two minutes.");
+  return r.json();
+}
+
+/* Eight weekly bars. The week in progress is lighter, a week before tracking is a dotted floor. */
+function bars(weekly, k, { target = null, cls = "" } = {}) {
+  const vals = weekly.map((w) => w[k]);
+  const max = Math.max(1, target || 0, ...vals.filter((v) => v != null));
+  const lastI = weekly.length - 1;
+  const t = target ? `<div class="t" style="bottom:${(target / max) * 100}%"><span>${target}</span></div>` : "";
+  return `<div class="weeks ${cls}">${t}${weekly.map((w, i) => {
+    const v = w[k];
+    const label = `Week of ${dateLabel(w.week)}${i === lastI ? " (so far)" : ""}: ${v == null ? "not tracked yet" : fmt(v)}`;
+    return `<div class="bar${v == null ? " none" : ""}${i === lastI ? " now" : ""}" data-tip="${esc(label)}"><i style="height:${v == null ? 0 : Math.max(2, (v / max) * 100)}%"></i></div>`;
+  }).join("")}</div>`;
+}
+
+/* Where now sits in the range of every past week: the shaded middle half, the usual week, and now. */
+function range(s) {
+  const b = s.bench; if (!b || s.value == null) return "";
+  const show = s.kind === "rate" ? RATE[s.k].show : (x) => fmt(Math.round(x));
+  const lo = Math.min(b.min, s.value), hi = Math.max(b.max, s.value), span = hi - lo || 1;
+  const at = (x) => `${((x - lo) / span) * 100}%`;
+  return `<div class="range" role="img" aria-label="Now ${show(s.value)}, usual ${show(b.usual)}, past weeks from ${show(b.min)} to ${show(b.max)}">
+    <div class="rail"></div><div class="mid" style="left:${at(b.low)};width:calc(${at(b.high)} - ${at(b.low)})"></div>
+    <div class="usual" style="left:${at(b.usual)}" data-tip="Usual week: ${show(b.usual)}"></div>
+    <div class="dot" style="left:${at(s.value)}" data-tip="Now: ${show(s.value)}"></div>
+    <div class="ends"><span>${show(lo)}</span><span>usual ${show(b.usual)}</span><span>${show(hi)}</span></div></div>`;
+}
+
+function sentence(s) {
+  const period = days === 7 ? "these 7 days" : "the last 30 days";
+  if (s.k === "came") return `Attendance is marked late and in bulk, so this step is judged room by room. See <b>Last rooms</b>.`;
+  if (s.status === "thin") return `Too few to judge in ${period}. A step needs enough people before it to mean something.`;
+  if (!s.bench) return `Not enough past weeks to judge this yet.`;
+  if (s.kind === "volume") {
+    const unit = s.k === "comments" ? "comments" : "website visits";
+    return `Usually <b>${fmt(Math.round(s.bench.usual))}</b> ${unit} a week. Now <b>${fmt(Math.round(s.value))}</b>${days === 30 ? " a week, on average over 30 days" : ""}.`;
+  }
+  const r = RATE[s.k];
+  return r.say(r.show(s.bench.usual), r.show(s.value));
+}
+
+function stageItem(s, i, weekly) {
+  const st = STATE[s.status] || STATE.none;
+  const before = days === 7 ? "the week before" : "the 30 days before";
+  const prev = s.prev == null ? "tracking began 5 Nov" : `${fmt(s.prev)} ${before}`;
+  const flow = i === 0 ? "" : s.k === "visits"
+    ? `<div class="flow"><span class="arrow">↓</span>${s.share == null ? "all sources" : `${s.share}% of visits came from Instagram`}</div>`
+    : `<div class="flow"><span class="arrow">↓</span>${s.rate == null ? "nothing to measure yet" : RATE[s.k].flow(s.rate)}${s.bench ? ` · usual ${RATE[s.k].show ? RATE[s.k].show(s.bench.usual) : ""}` : ""}</div>`;
+  const note = s.k === "paid" && s.comped ? `${s.comped} more on the house. ` : s.note ? `${s.note}. ` : "";
+  const early = s.bench && s.bench.weeks < 6 ? `<p class="early">Early read: judged on ${s.bench.weeks} weeks, because tracking began 5 Nov.</p>` : "";
+  const isOpen = open.has(s.k);
+  return `<li class="stage s-${s.status}${first ? " in" : ""}${isOpen ? " open" : ""}" style="--i:${i}" data-k="${s.k}">
+    ${flow}
+    <button class="band" aria-expanded="${isOpen}" aria-label="${esc(s.label)}: ${fmt(s.n)}. ${st.word}.">
+      <span class="shape"><span class="sign" aria-hidden="true">${st.sign}</span><span class="lab">${esc(s.label)}</span><span class="n num" data-n="${s.n}">${fmt(s.n)}</span><span class="chev" aria-hidden="true"></span></span>
+      ${s.status === "bad" ? `<span class="drop l"></span><span class="drop r"></span><span class="drop l l2"></span>` : ""}
+    </button>
+    <div class="more"><div><div class="detail">
+      <p class="say"><span class="sign ${s.status === "thin" ? "none" : s.status}" aria-hidden="true">${st.sign}</span> <b>${st.word}.</b> ${sentence(s)}</p>
+      ${range(s)}
+      <div class="row">${bars(weekly, s.k)}<div class="prev">${esc(note)}${esc(prev)}</div></div>
+      ${early}
+    </div></div></div>
+  </li>`;
+}
+
+function roomCard(r) {
+  const when = r.daysLeft === 0 ? "today" : r.daysLeft === 1 ? "tomorrow" : `in ${r.daysLeft} days`;
+  const stat = (n, l) => `<div><b class="num">${fmt(n)}</b><small>${l}</small></div>`;
+  const p = Math.min(100, (r.paid / data.hero.target) * 100);
+  return `<div class="room">
+    <div class="top"><span class="where">${esc(r.label)}</span><span class="when">${dateLabel(r.date, { weekday: "short", day: "numeric", month: "short" })} · ${when}</span></div>
+    <div class="stats">${stat(r.applied, "forms")}${stat(r.accepted, "said yes")}${stat(r.invited, "invited")}${stat(r.paid, "paid")}${stat(r.comped, "on the house")}</div>
+    <div class="meter" role="img" aria-label="${r.paid} paid of ${data.hero.target}"><b style="width:${p}%"></b></div>
+    <div class="meter-note">${r.paid} of ${data.hero.target} paid</div>
+  </div>`;
+}
+
+function render() {
+  const d = data, h = d.hero, w = d.weekly;
+  const heroPct = Math.min(100, (h.paid / h.target) * 100);
+  const views = d.context.views ? `From <b>${fmt(d.context.views)}</b> views on ${d.context.posts} post${d.context.posts === 1 ? "" : "s"} put up in these ${days} days.` : "";
+  const srcMax = Math.max(1, ...d.sources.map((s) => s.n));
+  let unmarked = false;
+  const turnout = (r) => {
+    const seats = r.paid + r.comped;
+    if (!seats) return "–";
+    if (!r.came) { unmarked = true; return "not marked*"; }
+    const p = Math.round((r.came / seats) * 100);
+    if (p < 50) { unmarked = true; return p + "%*"; }
+    return p + "%";
+  };
+  const past = d.rooms.past.map((r) => `<tr><td>${esc(r.label)} · ${dateLabel(r.date)}</td><td>${fmt(r.applied)}</td><td>${fmt(r.invited)}</td><td>${fmt(r.paid)}</td><td>${fmt(r.came)}</td><td>${turnout(r)}</td></tr>`).join("");
+  const soon = d.rooms.upcoming.filter((r) => r.daysLeft <= 30), later = d.rooms.upcoming.filter((r) => r.daysLeft > 30);
+  const weekTable = `<div class="scroll"><table><thead><tr><th>Week of</th><th>Comments</th><th>Clicks</th><th>Visits</th><th>Forms</th><th>Invites</th><th>Paid</th><th>Came</th></tr></thead><tbody>${
+    w.map((x) => `<tr><td>${dateLabel(x.week)}</td>${["comments", "clicks", "visits", "applied", "invited", "paid", "came"].map((k) => `<td class="num">${fmt(x[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const since = d.since ? dateLabel(d.since) : "the start";
+  const worst = d.stages.find((s) => s.status === "bad");
+
+  app.innerHTML = `
+  <header>
+    <a class="back" href="./" aria-label="Back to the team hub">← Hub</a>
+    <h1>Sales funnel</h1>
+    <span class="live" title="Refreshes every two minutes while open"><i></i>Live · ${timeLabel(d.at)}</span>
+    <div class="seg" role="group" aria-label="Period">
+      <button data-days="7" aria-pressed="${days === 7}">7 days</button><button data-days="30" aria-pressed="${days === 30}">30 days</button>
+    </div>
+  </header>
+  <div class="grid">
+    <div class="col">
+      <section class="card">
+        <div class="fun-top"><h2>From comment to seat, last ${days} days</h2></div>
+        <div class="key"><span><i class="sign good">✓</i>Going well</span><span><i class="sign watch">↓</i>Below usual</span><span><i class="sign bad">!</i>Needs attention</span></div>
+        <p class="views">Each step is judged against every week since ${since}. ${worst ? `Start with <b>${esc(worst.label.toLowerCase())}</b>.` : "Nothing is in its bottom quarter."} Tap a step for the detail.</p>
+        <ol class="funnel">${d.stages.map((s, i) => stageItem(s, i, w)).join("")}</ol>
+        <p class="views" style="margin-top:14px">${views}</p>
+        <button class="table-toggle" data-table>${showTable ? "Hide the weekly table" : "Show the weekly numbers as a table"}</button>
+        ${showTable ? weekTable : ""}
+      </section>
+    </div>
+    <div class="col">
+      <section class="card">
+        <h2>Paid this week</h2>
+        <div class="hero">
+          <div><span class="big num">${h.paid}</span> <span class="of">of ${h.target}</span></div>
+          ${bars(w, "paid", { target: h.target })}
+          <div class="meter" role="img" aria-label="${h.paid} of ${h.target} paid this week"><b style="width:${heroPct}%"></b></div>
+        </div>
+        <div class="sub">Week of ${dateLabel(h.week)}. Last week ${fmt(h.lastWeek)} paid.${h.usual != null ? ` A usual week is ${Math.round(h.usual)}, the best was ${h.best}.` : ""}</div>
+      </section>
+      <section class="card">
+        <h2>Rooms coming up</h2>
+        ${soon.length ? soon.map(roomCard).join("") : `<p class="sub">No room in the next 30 days has applications yet.</p>`}
+        ${later.length ? `<p class="sub later">Later: ${later.map((r) => `${esc(r.label)} ${dateLabel(r.date)} (${r.applied} form${r.applied === 1 ? "" : "s"})`).join(", ")}.</p>` : ""}
+      </section>
+      <section class="card">
+        <h2>Last rooms</h2>
+        <div class="scroll" style="margin-top:0"><table><thead><tr><th>Room</th><th>Forms</th><th>Invited</th><th>Paid</th><th>Came</th><th>Turnout</th></tr></thead><tbody>${past}</tbody></table></div>
+        ${unmarked ? `<p class="sub foot">* Fewer than half the seats are marked as came. Attendance is probably not marked in the CRM yet.</p>` : ""}
+      </section>
+      <section class="card">
+        <h2>Where website visits came from, last ${days} days</h2>
+        ${d.sources.map((s) => `<div class="src"><span>${esc(SRC[s.name] || s.name)}</span><div class="track"><b style="width:${(s.n / srcMax) * 100}%"></b></div><span class="k">${fmt(s.n)}</span></div>`).join("")}
+      </section>
+    </div>
+  </div>
+  <footer>
+    Instagram synced ${ago(d.fresh.instagram)} (every hour). Website and CRM are read live; the last website visit was ${ago(d.fresh.website)}.<br>
+    Each stage is counted on the day it happened. Comments and views belong to posts put up in the period. Paid counts paid seats; seats on the house are shown apart.<br>
+    Same visits, other screens: <a href="https://analytics.google.com/" target="_blank" rel="noopener">Google Analytics</a> · <a href="https://clarity.microsoft.com/projects/view/z8sy9me8i4/dashboard" target="_blank" rel="noopener">Microsoft Clarity recordings</a>
+  </footer>`;
+  motion();
+}
+
+/* Motion runs only when the browser draws frames. Without frames every number is already final. */
+function motion() {
+  const wasFirst = first; first = false;
+  requestAnimationFrame(() => {
+    document.body.classList.add("go");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll(".band .n").forEach((el, i) => {
+      const k = el.closest(".stage").dataset.k, to = Number(el.dataset.n);
+      if (!wasFirst) { if (last[k] != null && last[k] !== to) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); } last[k] = to; return; }
+      last[k] = to;
+      const t0 = performance.now() + i * 70, dur = 700;
+      const step = (t) => {
+        const p = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(Math.round(to * e));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      el.textContent = "0";
+      requestAnimationFrame(step);
+    });
+  });
+}
+
+function fail(e) {
+  if (e.code === 401) app.innerHTML = `<p class="msg">Sign in on the <a href="./">team hub</a> first, then come back here.</p>`;
+  else if (e.code === 403) app.innerHTML = `<p class="msg">This page is for Manav only. <a href="./">Back to the hub</a></p>`;
+  else if (!data) app.innerHTML = `<p class="msg">${esc(e.message)}</p>`;
+}
+
+async function refresh() {
+  clearTimeout(timer);
+  try { data = await load(); render(); } catch (e) { fail(e); }
+  if (document.visibilityState === "visible") timer = setTimeout(refresh, 120e3);
+}
+
+app.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-days]");
+  if (b) { days = Number(b.dataset.days); try { localStorage.setItem("funnel.days", days); } catch {} first = true; app.classList.add("skel"); refresh().then(() => app.classList.remove("skel")); return; }
+  if (e.target.closest("[data-table]")) { showTable = !showTable; render(); return; }
+  const band = e.target.closest(".band");
+  if (band) {
+    const li = band.closest(".stage"), k = li.dataset.k;
+    open.has(k) ? open.delete(k) : open.add(k);
+    li.classList.toggle("open", open.has(k));
+    band.setAttribute("aria-expanded", open.has(k));
+    return;
+  }
+  const bar = e.target.closest("[data-tip]");
+  if (bar) showTip(bar);
+});
+function showTip(el) {
+  const r = el.getBoundingClientRect();
+  tip.textContent = el.dataset.tip;
+  tip.style.left = Math.min(innerWidth - 90, Math.max(90, r.left + r.width / 2)) + "px";
+  tip.style.top = r.top + "px";
+  tip.classList.add("on");
+  document.querySelectorAll(".bar.hot").forEach((x) => x.classList.remove("hot"));
+  el.classList.add("hot");
+}
+app.addEventListener("pointerover", (e) => { const b = e.target.closest("[data-tip]"); if (b && e.pointerType === "mouse") showTip(b); });
+app.addEventListener("pointerout", (e) => { const b = e.target.closest("[data-tip]"); if (b && e.pointerType === "mouse") { tip.classList.remove("on"); b.classList.remove("hot"); } });
+addEventListener("scroll", () => tip.classList.remove("on"), { passive: true });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); else clearTimeout(timer); });
+refresh();
+</script>
+</body>
+</html>

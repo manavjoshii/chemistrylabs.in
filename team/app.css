@@ -266,6 +266,7 @@ label.f span { display: block; font-size: 13px; color: var(--steel); margin-bott
 .secret.shown { letter-spacing: normal; }
 
 /* Website tile and page */
+.tile.funnel { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; text-decoration: none; color: var(--paper); }
 .tile.website { display: flex; flex-direction: column; gap: 8px; height: auto; min-height: calc(var(--u) * 2 + var(--gap)); }
 .web-nums { display: flex; gap: 18px; position: relative; z-index: 2; color: var(--paper); }
 .web-nums span { display: flex; flex-direction: column; gap: 2px; }
