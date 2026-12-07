@@ -3,6 +3,7 @@
 # This rebuilds it, copies only what is published, and pushes. Run it after every change.
 # time/ is the Pass the turn timer, kept only in this repo.
 # studio-*/ is the private Creative Studio link (redirect to claude.ai); kept like team/.
+# studio/ is the public Creative Studio download (source ~/social-studio/download); kept like team/.
 # identity/, tools/ and DESIGN.md stay private. team/ is the team hub (~/team-hub/public);
 # this script never touches it.
 set -e
@@ -14,7 +15,7 @@ cd "$(dirname "$0")"
 git pull -q --rebase --autostash origin main
 python3 "$SRC/tools/build.py" > /dev/null
 KEEP=$(for d in */; do if [ -f "$d.reaction" ]; then printf ' ! -name %s' "${d%/}"; fi; done)
-eval "find . -mindepth 1 -maxdepth 1 ! -name .git ! -name sync.sh ! -name CNAME ! -name README.md ! -name team ! -name jomo ! -name time ! -name 'studio-*' $KEEP -exec rm -rf {} +"
+eval "find . -mindepth 1 -maxdepth 1 ! -name .git ! -name sync.sh ! -name CNAME ! -name README.md ! -name team ! -name jomo ! -name time ! -name studio ! -name 'studio-*' $KEEP -exec rm -rf {} +"
 for d in index.html 404.html robots.txt sitemap.xml apply build-club practicals venture-catalyst calendar who-shows-up terms refunds privacy contact css fonts img; do cp -R "$SRC/$d" .; done
 mkdir -p js && cp "$SRC/js/v3.js" "$SRC/js/s.js" js/
 # The date tables stay on manavjoshi.com, one source of truth, so a date changed there shows here too.

@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="only light"><title>Creative Studio download</title>
+<link rel="icon" href="/img/favicon.svg">
+<style>
+@font-face{font-family:HND;src:url(/fonts/HelveticaNowDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:HND;src:url(/fonts/HelveticaNowDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:HND;src:url(/fonts/HelveticaNowDisplay-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 17px/1.5 HND,Helvetica,Arial,sans-serif;color:#141414;background:#fff;padding:32px 16px 64px}
+main{max-width:560px;margin:0 auto}
+.logo{display:block;width:104px;margin-bottom:48px}.logo img{width:100%}
+h1{font-weight:900;font-size:clamp(34px,8vw,48px);line-height:1.02;letter-spacing:-.02em;margin-bottom:14px}
+.lede{color:#555;margin-bottom:28px}
+.btn{display:block;width:100%;text-align:center;font:700 18px HND,Helvetica,sans-serif;border:0;border-radius:999px;padding:17px;cursor:pointer;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.97)}.btn:focus-visible{outline:3px solid #141414;outline-offset:3px}
+.go{background:#17823f;color:#fff}.alt{background:#f1f1ee;color:#141414}
+h2{font-size:22px;margin:44px 0 12px}
+ol{padding-left:22px}li{margin-bottom:10px}a{color:#17823f}
+p.note{color:#555;font-size:15px;margin-top:12px}
+</style></head><body><main>
+<a class="logo" href="/" aria-label="Chemistry Labs, go to the home page"><img src="/img/logo.svg" alt=""></a>
+<h1>Download your Creative Studio</h1>
+<p class="lede">It adds a skill to your own Claude that plans, writes and checks Instagram posts for your brand.</p>
+<a class="btn go" href="creative-studio.zip" download>Download the studio</a>
+<h2>Add it to Claude</h2>
+<ol>
+<li>Open <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>, go to Customize, then Skills.</li>
+<li>Choose Upload a skill and pick creative-studio.zip from your downloads.</li>
+<li>Start a new chat, attach your brand file and ask for next month's posts.</li>
+</ol>
+<p class="note">If Claude asks, turn on code execution and file creation in Settings, under Capabilities.</p>
+<h2>No brand file yet?</h2>
+<p>Copy this prompt into the Claude or ChatGPT that knows your work. It asks you a few questions and writes the file.</p>
+<p style="margin-top:14px"><button class="btn alt" id="copy" type="button">Copy the brand file prompt</button></p>
+</main>
+<script>
+const PROMPT = "I'm setting up a creative studio skill in Claude that writes my brand's Instagram. It needs one file about my brand. Please make it for me.\n\nWork from what you already know about me and my brand from our chats, plus anything I paste below. Then ask me, in one short list, for anything important that's missing. Never invent facts, numbers, offers or quotes. If you're unsure, write \"unknown\".\n\nLeave out anything private: names of customers, clients or friends, phone numbers, emails, addresses, bank or payment details, private links, and the terms of any deal. Public prices and public links are fine.\n\nWhen we're done, give me one Markdown file called brand-context.md with these headings:\n\n# [Brand name]\n\n## What it is\nWhat the brand does, in two or three plain sentences. Where it operates.\n\n## Why we post\nWhat our Instagram is for (for example: sell seats, find clients, build trust) and the one action that proves a post worked.\n\n## Who it's for\nOne person we can picture: who they are, what they already know about us, and what they want.\n\n## What's going on inside them\nTheir pain, the moment it shows up (when, where, with whom), the feeling under it, and what stops them. In their own words where possible, from real comments, messages or reviews. Mark guesses as guesses.\n\n## What we offer\nProducts or services, with public prices, dates and places.\n\n## Proof\nReal results, numbers, reviews or moments we can point to. Only true ones.\n\n## Voice\nHow we write and talk, as short rules (one per line), plus three to five lines we've actually written that sound most like us.\n\n## Never\nWords, topics, claims or styles we never use.\n\n## Content pillars\nThree to six themes we post about, each with one line on why.\n\n## What has worked\nPosts, reels or lines that did well, and what we think made them work.\n\n## Look\nColours (hex codes if known), fonts, photo style, and accounts whose look we admire.\n\n## Links\nWebsite and public social links.\n";
+const b = document.getElementById("copy");
+b.onclick = async () => {
+  try { await navigator.clipboard.writeText(PROMPT); }
+  catch { const t = document.createElement("textarea"); t.value = PROMPT; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+  b.textContent = "Copied. Now paste it."; setTimeout(() => (b.textContent = "Copy the brand file prompt"), 2500);
+};
+</script>
+<script defer src="/js/s.js"></script>
+</body></html>
