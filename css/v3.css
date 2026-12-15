@@ -928,3 +928,62 @@ html[data-to="club"] .nudge{display:block}
 .quotes{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .qc2 blockquote{font-size:1.1rem}
 @media (prefers-reduced-motion:reduce){.js .fb,.js .fb__row{opacity:1;transform:none;transition:none}}
+/* "React with the most ambitious people around you." (12 Dec): on a phone the first photo goes full width so the laughing reads. */
+@media (max-width:700px){.react .rooms3{grid-template-columns:1fr 1fr}.react .rooms3 img:first-child{grid-column:1/-1}}
+
+/* Careers, 15 Dec 2026, second brief: the vision told in chapters, one screen each (a full-sentence title, a line or two,
+   at most one picture), then the open roles as cards, then the form on ink */
+.jobs{position:relative;z-index:1}
+.jc{position:relative;min-height:86svh;display:grid;align-content:center;justify-items:start;gap:clamp(14px,2.4vh,24px);padding:clamp(72px,11vh,130px) var(--rail)}
+.jc--hero{min-height:100svh;padding-top:calc(var(--bar) + clamp(30px,6vh,70px));padding-bottom:calc(var(--tabs) + 40px)}
+.jc--green{background:var(--green);color:var(--paper)}
+.jc--ink{background:var(--ink);color:var(--paper)}
+.jc--paper{background:var(--paper);color:var(--ink)}
+.jc__say{display:grid;gap:clamp(14px,2.4vh,22px);justify-items:start;max-width:880px}
+.jc__t{margin:0;max-width:19ch;font:900 clamp(2rem,min(4.8vw,8.6vh),4.4rem)/.98 var(--text);text-transform:uppercase;letter-spacing:-.035em;text-wrap:balance}
+.jc--hero .jc__t{max-width:17ch;font-size:clamp(2.4rem,min(6.2vw,10.5vh),5.8rem);line-height:.94}
+.jc__p{margin:0;max-width:34em;font:500 clamp(1.08rem,min(1.6vw,3vh),1.45rem)/1.34 var(--text);letter-spacing:-.012em}
+.jc--green .jc__p,.jc--ink .jc__p{color:rgba(253,248,240,.9)}
+.jc--paper .jc__p{color:rgba(16,13,9,.82)}
+.jc--hero .btn{margin-top:clamp(6px,1.6vh,16px)}
+.jc--split{gap:clamp(28px,5vw,72px)}
+@media (min-width:900px){.jc--split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}}
+.jc__see{margin:0;justify-self:stretch}
+.jc__photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;box-shadow:0 16px 36px rgba(0,0,0,.28)}
+.jc__stamp{display:grid;place-items:center}
+.jc__stamp .stamp{width:clamp(180px,26vw,320px);transform:rotate(-12deg)}
+.jc--ink .jc__stamp .stamp{color:var(--paper)}
+/* the direction switcher, on the _preview drafts only */
+.dirs{position:fixed;top:clamp(12px,2vh,20px);right:var(--rail);z-index:70;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.22);font:700 .78rem/1 var(--text)}
+.dirs span{letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.dirs a{display:grid;place-items:center;width:28px;height:28px;border:1.5px solid rgba(16,13,9,.2);border-radius:4px;color:var(--ink);text-decoration:none}
+.dirs a[aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dirs em{font-style:normal;font-weight:500;opacity:.7;padding-left:4px}
+@media (max-width:900px){.dirs em,.dirs span{display:none}.dirs{padding:5px}}
+.jobs__roles{background:var(--paper);color:var(--ink);padding:clamp(64px,9vw,120px) var(--rail);display:grid;gap:clamp(12px,2vh,18px)}
+.jobs__roles .roles{margin-top:clamp(10px,2vh,22px)}
+.jc--paper+.jobs__roles,.credits+.jc--paper,.jc--paper+.credits{border-top:1px solid rgba(16,13,9,.12)}
+.roles{list-style:none;margin:clamp(18px,3vh,30px) 0 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.role{display:grid;align-content:start;gap:10px;background:#fff;border:1.5px solid rgba(16,13,9,.16);border-radius:6px;padding:22px 22px 24px;box-shadow:0 6px 16px rgba(16,13,9,.06);transition:border-color .15s,box-shadow .2s}
+.role:hover{border-color:var(--ink);box-shadow:0 10px 24px rgba(16,13,9,.1)}
+.role__where{margin:0;font:700 .74rem/1.2 var(--text);letter-spacing:.09em;text-transform:uppercase;color:var(--green-deep)}
+.role__name{margin:0;font:900 clamp(1.35rem,1.9vw,1.7rem)/1 var(--text);text-transform:uppercase;letter-spacing:-.03em}
+.role__say{margin:0 0 8px;font:400 1rem/1.4 var(--text);color:rgba(16,13,9,.75)}
+.role--else{background:transparent;border-style:dashed;box-shadow:none}
+/* one choice, drawn as a tick box, because he asked for checkboxes that allow one */
+.role-pick{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+.oneform .role-pick label{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px}
+.role-pick label span:last-child{display:grid;gap:3px}
+.role-pick b{font:800 1rem/1.15 var(--text);letter-spacing:-.01em}
+.role-pick small{font:500 .8rem/1.2 var(--text);opacity:.7}
+.rbox{flex:0 0 22px;height:22px;display:grid;place-items:center;border:1.5px solid rgba(16,13,9,.42);border-radius:4px;background:#fff}
+.rbox svg{width:15px;height:15px;fill:none;stroke:var(--ink);stroke-width:2.2;opacity:0}
+.role-pick input:checked+label .rbox{border-color:var(--paper)}
+.role-pick input:checked+label .rbox svg{opacity:1}
+.role-pick input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+.oneform .role-pick.bad label{border-color:var(--redpen)}
+@media (max-width:479px){.role-pick{grid-template-columns:1fr}}
+.jobs__done{display:grid;gap:14px;color:var(--ink)}
+.jobs__done[hidden]{display:none}
+.jobs__done p{margin:0;font:400 1.05rem/1.45 var(--text)}
+.jobs__done:focus{outline:0}

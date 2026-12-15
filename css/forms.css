@@ -232,3 +232,10 @@ html[data-to="club"] .oneform .nudge--room{display:grid}
 /* red means an error on this form, so the tick is drawn in ink */
 .oneform .check .box svg{stroke:var(--ink)}
 .oneform .pick-d input:checked+label i{color:var(--ink)}
+
+/* brand audit, 15 Dec 2026: the error sits under its field (the line under Send hides while it does),
+   two fields per row only where both fit, and the floating logo scrolls away instead of covering the form */
+.oneform .fld-err{margin:8px 0 0;font:600 .93rem/1.3 var(--text);color:var(--redpen)}
+.oneform .form-note.at-field{display:none}
+@media (max-width:479px){.oneform .duo,.oneform .pair{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:759px){body:has(.oneform) .flogo{position:absolute}}
