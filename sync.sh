@@ -16,11 +16,10 @@ git pull -q --rebase --autostash origin main
 python3 "$SRC/tools/build.py" > /dev/null
 KEEP=$(for d in */; do if [ -f "$d.reaction" ]; then printf ' ! -name %s' "${d%/}"; fi; done)
 eval "find . -mindepth 1 -maxdepth 1 ! -name .git ! -name sync.sh ! -name CNAME ! -name README.md ! -name team ! -name jomo ! -name time ! -name studio ! -name 'studio-*' $KEEP -exec rm -rf {} +"
-for d in index.html 404.html robots.txt sitemap.xml apply build-club practicals venture-catalyst calendar who-shows-up careers terms refunds privacy contact css fonts img; do cp -R "$SRC/$d" .; done
-mkdir -p js && cp "$SRC/js/v3.js" "$SRC/js/s.js" js/
-# The date tables stay on manavjoshi.com, one source of truth, so a date changed there shows here too.
-find index.html apply build-club practicals venture-catalyst calendar who-shows-up careers -name index.html -exec \
-  sed -i '' -E 's#src="/js/(smbc-cities|practicals|city-wheel)\.js#src="https://manavjoshi.com/js/\1.js#g' {} +
+for d in index.html 404.html robots.txt sitemap.xml apply build-club practicals venture-catalyst calendar who-shows-up careers seat terms refunds privacy contact css fonts img; do cp -R "$SRC/$d" .; done
+mkdir -p js && cp "$SRC/js/v3.js" "$SRC/js/s.js" "$SRC/js/smbc-cities.js" "$SRC/js/practicals.js" "$SRC/js/city-wheel.js" js/
+# The date tables (js/smbc-cities.js, practicals.js, city-wheel.js) live here since 15 Dec 2026.
+# Source: ~/chemistry-labs-site/js. manavjoshi.com/js only forwards to these.
 touch .nojekyll
 git add -A
 git commit -qm "${1:-Sync from chemistry-labs-site}" || echo "Nothing changed."

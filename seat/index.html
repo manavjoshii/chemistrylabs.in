@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your seat, Sunday Morning Build Club</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#e9e6e1">
+<meta name="color-scheme" content="dark">
+<style>
+/* the seat page. one screen, one decision, a clock running on it.
+   Brand v2.2 (15 Dec 2026): warm grey paper, ink type in Helvetica Now, the
+   stacked logo with its red full stop, and flat ink buttons. No glass, no glow,
+   no shadow. Lemon carries the one piece of pressure, the clock, because lemon
+   is Build Club's colour. Every class and id the script uses is unchanged. */
+@font-face{font-family:"HND";src:url(/fonts/HelveticaNowDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"HND";src:url(/fonts/HelveticaNowDisplay-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"HND";src:url(/fonts/HelveticaNowDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"HND";src:url(/fonts/HelveticaNowDisplay-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{
+  --paper:#e9e6e1;--ink:#100d09;--red:#e81c3f;--lemon:#f0e722;--grey:#adacaa;
+  --font:"HND","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--paper);color-scheme:only light}
+body{
+  margin:0;min-height:100svh;color:var(--ink);background:var(--paper);
+  font:400 17px/1.5 var(--font);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;
+  padding:clamp(22px,5vw,44px) clamp(20px,5vw,44px) max(28px,env(safe-area-inset-bottom));
+}
+h1,h2,p,ul{margin:0}
+.fact{font-size:.8rem;font-weight:500}
+.truth{font-style:normal}
+.wrap{width:100%;max-width:520px;margin:auto}
+
+.logo{display:block;width:112px;color:var(--ink);margin-bottom:clamp(22px,5vh,40px)}
+.logo svg{display:block;width:100%;height:auto}
+.mark{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:.95rem;margin-bottom:18px}
+.mark b{font-weight:700}
+
+.state{display:none}
+.state.on{display:block}
+
+.tag{font-size:.85rem;font-weight:700}
+h1{margin-top:6px;font-weight:900;letter-spacing:-.03em;line-height:1;font-size:clamp(2.3rem,9.4vw,3.4rem);text-wrap:balance}
+h1 em{font-style:normal;color:var(--red);display:block}
+.lead{margin-top:16px;max-width:38ch}
+
+/* the running clock. the one piece of pressure on this page. */
+.clock{margin-top:24px;display:flex;align-items:center;gap:12px;background:var(--lemon);padding:14px 16px;border-radius:4px}
+.clock .dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 2s infinite;flex:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.clock .dot{animation:none}}
+.clock b{font-weight:900;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.clock span{font-size:.8rem;font-weight:500;margin-left:auto;text-align:right}
+
+.facts{margin-top:24px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);display:flex;flex-wrap:wrap}
+.facts div{flex:1 1 50%;padding:16px 14px;border-right:1px solid var(--grey)}
+.facts div:first-child{padding-left:0}
+.facts div:last-child{padding-right:0;border-right:0}
+.facts b{display:block;font-weight:700;font-size:1.05rem;white-space:nowrap}
+/* direct children only: the price lives in a <span class="amtv"> inside the <b> */
+.facts>div>span{display:block;margin-top:4px;font-size:.8rem}
+
+/* pay */
+.pay{margin-top:26px}
+.upi{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1.5px dashed var(--ink);border-radius:4px;padding:8px 8px 8px 16px}
+.upi .id{flex:1;font-size:1rem;font-weight:500;word-break:break-all}
+.copy{min-height:44px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 .88rem/1 var(--font);padding:0 16px;border-radius:4px;cursor:pointer;transition:background .2s,color .2s}
+.copy:hover{background:var(--ink);color:var(--paper)}
+
+.btns{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.split{height:1px;background:var(--grey);margin:9px 2px 7px}
+.cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;
+  background:var(--ink);color:var(--paper);text-decoration:none;border:0;cursor:pointer;
+  font:800 1.05rem/1 var(--font);padding:0 26px;border-radius:4px;transition:background .2s var(--ease);
+}
+.cta:hover{background:var(--red)}
+.cta[disabled]{opacity:.45;cursor:default}
+.cta[disabled]:hover{background:var(--ink)}
+.ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;text-decoration:none;
+  border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;
+  font:700 1rem/1 var(--font);padding:0 24px;border-radius:4px;transition:background .2s,color .2s;
+}
+.ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* the named apps. On an iPhone this row IS the pay button, see hold(). */
+.apps{display:flex;flex-wrap:wrap;gap:8px}
+.apps a{
+  flex:1 1 calc(50% - 4px);min-width:0;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+  border:1.5px solid var(--ink);color:var(--ink);background:transparent;
+  font:700 .92rem/1 var(--font);padding:0 6px;border-radius:4px;transition:background .2s,color .2s;
+}
+.apps a:hover{background:var(--ink);color:var(--paper)}
+.apps.lead a{background:var(--ink);color:var(--paper);min-height:56px;font-size:1rem}
+.apps.lead a:hover{background:var(--red)}
+
+/* the one path that cannot fail: a person */
+.rescue{margin-top:10px;text-align:center;font-size:.9rem}
+.rescue a{display:inline-block;padding:12px 6px;color:var(--ink);font-weight:700;text-underline-offset:3px}
+
+/* the QR is the only route that works on a laptop */
+.qrbox{display:none;margin:12px auto 2px;width:216px;padding:14px;background:var(--paper);border:1.5px solid var(--ink);border-radius:4px}
+.qrbox.on{display:block}
+.qrbox svg{display:block;width:100%;height:auto;shape-rendering:crispEdges}
+
+.hint{margin-top:16px;font-size:.9rem;max-width:38ch}
+.err{color:var(--red);font-size:.95rem;font-weight:700;margin-top:14px;min-height:1.2em}
+
+/* the address, only after paying */
+.addr{margin-top:24px;border:1.5px solid var(--ink);border-radius:4px;padding:18px}
+.addr .fact{font-weight:700}
+.addr p{margin-top:9px;font-size:1.05rem;line-height:1.45}
+.addr a{color:var(--ink);font-weight:700;text-underline-offset:3px;display:inline-block;margin-top:4px;padding:10px 0;font-size:.95rem}
+
+.foot{margin-top:clamp(26px,5vh,40px);font-size:.88rem;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.foot a{color:inherit;display:inline-block;padding:12px 0;text-underline-offset:3px}
+.spin{opacity:.6}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="logo" href="https://chemistrylabs.in/" aria-label="Chemistry Labs"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4326.0 1774.0">
+<g transform="translate(-28.0 712.0) scale(1 -1)">
+<g fill="currentColor"><path d="M283 -12Q169 -12 98 62Q28 135 28 258Q28 382 98 455Q167 528 283 528Q384 528 448.0 474.5Q512 421 523 330H397Q388 375 358.0 399.0Q328 423 283 423Q224 423 190.5 380.5Q157 338 157.0 258.0Q157 178 191.0 135.5Q225 93 283 93Q329 93 360.5 118.5Q392 144 399 192H525Q515 99 449.0 43.5Q383 -12 283 -12Z" transform="translate(0.00 0.00)"/><path d="M334 528Q418 528 466.5 479.5Q515 431 515 342V0H389V321Q389 419 292 419Q244 419 210.5 384.5Q177 350 177 289V0H51V712H177V447Q236 528 334 528Z" transform="translate(523.00 0.00)"/><path d="M538 249V219H152Q159 153 193.5 119.5Q228 86 286 86Q372 86 404 160H525Q505 81 441.0 34.5Q377 -12 285 -12Q170 -12 99.0 62.0Q28 136 28.0 258.0Q28 380 98 454Q169 528 283 528Q400 528 469.0 451.0Q538 374 538 249ZM282 430Q171 430 153 307H412Q404 364 370.0 397.0Q336 430 282 430Z" transform="translate(1069.00 0.00)"/><path d="M640 528Q725 528 772.5 478.0Q820 428 820 341V0H694V321Q694 419 605 419Q557 419 527.5 384.5Q498 350 498 284V0H373V321Q373 419 283 419Q236 419 206.5 384.5Q177 350 177 284V0H51V516H173V442Q226 528 320 528Q438 528 480 432Q538 528 640 528Z" transform="translate(1617.00 0.00)"/><path d="M176 583H52V701H176ZM177 0H51V516H177Z" transform="translate(2468.00 0.00)"/><path d="M254 -14Q28 -14 18 164H141Q146 116 172.5 96.0Q199 76 256 76Q358 76 358 138Q358 166 336.0 181.0Q314 196 257 206L198 216Q29 244 29 372Q29 445 85.0 486.5Q141 528 243 528Q464 528 471 353H352Q350 399 323.0 418.5Q296 438 243 438Q153 438 153 378Q153 352 173.0 337.5Q193 323 239 315L304 305Q398 288 440.5 251.0Q483 214 483 148Q483 70 423.0 28.0Q363 -14 254 -14Z" transform="translate(2676.00 0.00)"/><path d="M320 516V420H218V141Q218 116 231.5 106.0Q245 96 277 96H320V0Q279 -4 254 -4Q170 -4 131.5 27.5Q93 59 93 128V420H13V516H93V666H218V516Z" transform="translate(3147.00 0.00)"/><path d="M327 524Q344 524 358 522V406H326Q254 406 215.5 369.5Q177 333 177 262V0H51V516H173V424Q216 524 327 524Z" transform="translate(3470.00 0.00)"/><path d="M346 386 388 516H520L321 -42Q289 -130 241 -163Q192 -197 99 -197Q68 -197 44 -194V-95H92Q133 -95 155.0 -72.0Q177 -49 177.0 -12.0Q177 25 153 92L3 516H139L181 387Q225 249 263 99Q293 212 346 386Z" transform="translate(3834.00 0.00)"/></g>
+<g fill="currentColor"><path d="M177 0H51V712H177Z" transform="translate(0.00 -1050.00)"/><path d="M515 0H389Q380 16 375 63Q323 -12 209 -12Q124 -12 73.5 29.0Q23 70 23 143Q23 284 221 304L299 311Q338 316 355.0 329.5Q372 343 372 370Q372 403 350.5 418.5Q329 434 278 434Q223 434 199.0 415.5Q175 397 171 352H47Q58 528 279 528Q494 528 494 373V98Q494 30 515 0ZM239 78Q298 78 335.0 110.5Q372 143 372 204V251Q354 235 313 230L245 222Q195 216 173.5 198.5Q152 181 152.0 148.0Q152 115 174.5 96.5Q197 78 239 78Z" transform="translate(208.00 -1050.00)"/><path d="M337 528Q443 528 506 455Q568 381 568 258Q568 136 506 62Q443 -12 337 -12Q228 -12 172 74V0H51V712H177V449Q232 528 337 528ZM210 135Q244 92 307 92Q369 92 405 137Q440 181 440 262Q440 341 405.5 382.5Q371 424 307 424Q244 424 209.0 381.0Q174 338 174 258Q174 177 210 135Z" transform="translate(724.00 -1050.00)"/><path d="M254 -14Q28 -14 18 164H141Q146 116 172.5 96.0Q199 76 256 76Q358 76 358 138Q358 166 336.0 181.0Q314 196 257 206L198 216Q29 244 29 372Q29 445 85.0 486.5Q141 528 243 528Q464 528 471 353H352Q350 399 323.0 418.5Q296 438 243 438Q153 438 153 378Q153 352 173.0 337.5Q193 323 239 315L304 305Q398 288 440.5 251.0Q483 214 483 148Q483 70 423.0 28.0Q363 -14 254 -14Z" transform="translate(1294.00 -1050.00)"/></g>
+<g fill="currentColor"><path d="M185 0H38V143H185Z" transform="translate(1793.00 -1050.00)" style="fill:var(--red)"/></g>
+</g>
+</svg></a>
+  <p class="mark"><b>Sunday Morning Build Club</b><span id="mCity"></span></p>
+
+  <!-- loading -->
+  <section class="state on" id="sLoad"><p class="fact spin">Checking your seat…</p></section>
+
+  <!-- 1. seat is held, not yet paid -->
+  <section class="state" id="sHold">
+    <p class="tag">You're in</p>
+    <h1>Seat held for <em id="hName">you</em></h1>
+
+    <div class="clock">
+      <span class="dot"></span>
+      <b id="hLeft">24h 00m</b>
+      <span>left on<br>this link</span>
+    </div>
+
+    <div class="facts">
+      <div><b id="hSunday">Sunday</b><span>10 to 2</span></div>
+      <div><b id="hCity">&mdash;</b><span>address with<br>your confirmation</span></div>
+    </div>
+
+    <div class="pay">
+      <div class="upi">
+        <span class="id" id="hUpi">loading</span>
+        <button class="copy" id="hCopy" type="button">Copy</button>
+      </div>
+      <div class="btns">
+        <a class="cta" id="hPayBtn" href="#"><span>Pay &#8377;<span class="amtv">449</span></span><span aria-hidden="true">&rarr;</span></a>
+        <div class="apps" id="hApps">
+          <a id="hGpay" href="#">GPay</a>
+          <a id="hPhonePe" href="#">PhonePe</a>
+          <a id="hPaytm" href="#">Paytm</a>
+          <a id="hBhim" href="#">BHIM</a>
+        </div>
+        <button class="ghost" id="hScan" type="button">Show QR code</button>
+        <div class="qrbox" id="hQr"></div>
+        <div class="split"></div>
+        <button class="ghost" id="hPaid" type="button">I've paid, show the address</button>
+      </div>
+      <p class="rescue" id="hRescue">Stuck? <a id="hWa" href="#" target="_blank" rel="noopener">WhatsApp me</a></p>
+      <p class="err" id="hErr" role="status"></p>
+    </div>
+  </section>
+
+  <!-- 2. confirmed -->
+  <section class="state" id="sDone">
+    <p class="tag">Seat confirmed</p>
+    <h1>See you <em id="dSunday">Sunday</em></h1>
+    <p class="lead">Bring whatever you build with, and the one project you've been avoiding.</p>
+
+    <div class="addr">
+      <p class="fact">Where</p>
+      <p id="dAddr">&nbsp;</p>
+      <a id="dMap" href="#" target="_blank" rel="noopener">Open in Maps &rarr;</a>
+    </div>
+
+    <div class="facts" style="margin-top:22px">
+      <div><b>10:00</b><span>Starts on time</span></div>
+      <div><b>1:00</b><span>Ends, then open</span></div>
+      <div><b>8</b><span>In the room</span></div>
+    </div>
+
+    <div class="btns">
+      <a class="ghost" id="dSave" href="/seat/manav.vcf">Save my number</a>
+    </div>
+    <p class="hint">If something comes up, tell me before Sunday and the seat rolls to a later one.</p>
+  </section>
+
+  <!-- 3. link ran out -->
+  <section class="state" id="sGone">
+    <p class="tag">Link expired</p>
+    <h1>The 24 hours ran out.</h1>
+    <p class="lead">The seat went to the next person in line. Your request stays with us and you don't have to apply again, so you're already in for the Sunday after.</p>
+    <div class="btns"><a class="ghost" href="/build-club/">Back to the club</a></div>
+  </section>
+
+  <!-- 4. that Sunday filled -->
+  <section class="state" id="sFull">
+    <p class="tag">Sunday full</p>
+    <h1>This Sunday is full.</h1>
+    <p class="lead">It filled before you got here, and I'm sorry you had to find out this way. Your request carries forward on its own, ahead of anyone new, so you're in line for the next Sunday without doing anything at all.</p>
+    <div class="btns"><a class="ghost" href="/build-club/">Back to the club</a></div>
+  </section>
+
+  <!-- 5. bad link -->
+  <section class="state" id="sBad">
+    <p class="tag">Link not recognised</p>
+    <h1>This link doesn't open anything.</h1>
+    <p class="lead">It may have been retyped or cut short. Open the original message and tap the link there, or reply to it and I'll send a new one.</p>
+    <div class="btns"><a class="ghost" href="/build-club/">Back to the club</a></div>
+  </section>
+
+  <div class="foot">
+    <span>Sunday Morning Build Club</span>
+    <a href="https://chemistrylabs.in/build-club/">chemistrylabs.in/build-club</a>
+  </div>
+</main>
+
+<script src="/js/smbc-cities.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* No community link here on purpose. The group is gated behind having
+     been on a Sunday; a confirmed seat is not the same thing. The only
+     invite lives on /build-club/feedback/. */
+
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyIdrCDzYTx7XQQ5l8ByaFW6FsGuSIJJvwTkN449Fhq20HrZjIYTnZpOWI4qs8-2uP5gw/exec';
+  var UPI_ID   = '9925978977@hdfc';   // overridable by the seat response — see hold()
+  var UPI_NAME = 'Manav Joshi';
+  var WA_NUM   = '919925978977';
+  var PRICE    = 699;            // fallback only; the seat response carries the real one
+
+  /* `upi://` is an Android intent scheme. On iOS it resolves to nothing and the
+     tap dies silently, so iPhones are given the named app schemes instead. */
+  var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var payUrl = '';
+
+  /* ── building a UPI link that every app will actually resolve ────────────
+     Three rules, each one a real failure we hit:
+
+     1. `pa` is written raw. encodeURIComponent escapes `@` to `%40`, and the
+        apps that don't decode it before calling NPCI resolve the literal
+        string `9925978977%40pz` — which is the "cannot verify UPI ID" error.
+        A VPA has no characters that need escaping, so it goes in untouched.
+     2. `am` carries two decimals. Some PSPs reject a bare integer amount.
+     3. `pn` and `tn` are reduced to letters, digits and spaces before they
+        are encoded. Punctuation in the note — the hyphens in an ISO date,
+        most of all — is rejected by parts of the network, and the note is
+        the field that survives into the bank statement, so it has to be
+        both safe and readable. */
+
+  var VPA_RE = /^[A-Za-z0-9.\-_]{2,256}@[A-Za-z][A-Za-z0-9]{1,63}$/;
+
+  function safeText(v, max) {
+    return String(v || '')
+      .replace(/[^A-Za-z0-9 ]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, max);
+  }
+
+  function upiQuery(vpa, name, amount, note) {
+    return 'pa=' + vpa +
+           '&pn=' + encodeURIComponent(safeText(name, 50) || 'Manav Joshi') +
+           '&am=' + Number(amount).toFixed(2) +
+           '&cu=INR' +
+           '&tn=' + encodeURIComponent(safeText(note, 40) || 'SMBC');
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var key = (location.search.match(/[?&]k=([^&]+)/) || [])[1] || '';
+
+  function show(id) {
+    ['sLoad','sHold','sDone','sGone','sFull','sBad'].forEach(function (s) {
+      $(s).classList.toggle('on', s === id);
+    });
+  }
+
+  /* Apps Script can't answer a cross-origin fetch with readable headers,
+     so every read goes out as JSONP. One callback per call, cleaned up after. */
+  var n = 0;
+  function call(params, then) {
+    var cb = '__smbc' + (++n);
+    var done = false;
+    var t = setTimeout(function () { if (!done) { done = true; then(null); } }, 12000);
+    window[cb] = function (data) {
+      if (done) return;
+      done = true; clearTimeout(t);
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      then(data);
+    };
+    var q = [];
+    for (var k in params) q.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+    q.push('callback=' + cb);
+    var s = document.createElement('script');
+    s.src = ENDPOINT + '?' + q.join('&');
+    s.onerror = function () { if (!done) { done = true; clearTimeout(t); then(null); } };
+    document.head.appendChild(s);
+  }
+
+  if (!key) { show('sBad'); return; }
+
+  /* ── load the seat ──────────────────────────────────────────────────── */
+  call({ action: 'seat', k: key }, function (d) {
+    if (!d)          return show('sBad');
+    if (d.status === 'confirmed') return confirmed(d);
+    if (!d.ok) {
+      if (d.reason === 'expired') return show('sGone');
+      if (d.reason === 'full')    return show('sFull');
+      return show('sBad');
+    }
+    hold(d);
+  });
+
+  var expiresAt = 0, ticker = null;
+
+  /* The city belongs to the Sunday, not to the club, and one table answers for
+     every page: /js/smbc-cities.js, the same file the invite page reads. If it
+     does not arrive, this says nothing rather than naming the wrong city. */
+  function cityOf(iso) { return window.SMBC_CITY ? window.SMBC_CITY.at(iso) : ''; }
+  function setCity(iso) {
+    var c = cityOf(iso);
+    $('mCity').textContent = c;
+    $('hCity').textContent = c || '\u2014';
+  }
+
+  function hold(d) {
+    /* The sheet is the authority on price — a seat can be priced by hand.
+       Hardcoding it here meant a changed price silently disagreed with itself. */
+    PRICE = (window.SMBC_CITY && window.SMBC_CITY.priceAt(d.sunday)) || Number(d.price) || PRICE;
+    Array.prototype.forEach.call(document.querySelectorAll('.amtv'), function (el) {
+      el.textContent = PRICE;
+    });
+
+    $('hName').textContent   = d.name || 'you';
+    $('hSunday').textContent = d.sundayPretty || 'Sunday';
+    setCity(d.sunday);
+
+    /* The sheet can move the collecting address. A UPI handle can be retired
+       by its provider with no warning, and when that happens the button, the
+       app links and the QR all break together — they are one address wearing
+       three coats. Reading it from the seat response means that outage is a
+       cell in a spreadsheet, not a redeploy. */
+    if (d.upi && VPA_RE.test(String(d.upi).trim())) UPI_ID = String(d.upi).trim();
+
+    $('hUpi').textContent = UPI_ID;
+    $('hWa').href = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(
+      'Hi Manav — trying to pay for ' + (d.sundayPretty || 'Sunday') +
+      ' and UPI is not going through.');
+
+    var q = upiQuery(UPI_ID, UPI_NAME, PRICE, 'SMBC ' + safeText(d.sunday, 20));
+
+    payUrl = 'upi://pay?' + q;
+    $('hPayBtn').href  = payUrl;
+    $('hGpay').href    = 'tez://upi/pay?' + q;
+    $('hPhonePe').href = 'phonepe://pay?' + q;
+    $('hPaytm').href   = 'paytmmp://pay?' + q;
+    $('hBhim').href    = 'bhim://pay?' + q;
+
+    /* A malformed address would send someone into an app to be told the id
+       cannot be verified. Better to never offer the tap. */
+    if (!VPA_RE.test(UPI_ID)) {
+      $('hPayBtn').style.display = 'none';
+      $('hApps').style.display   = 'none';
+      $('hScan').style.display   = 'none';
+      $('hRescue').innerHTML     = 'Payment address needs fixing at my end. <a href="' +
+        $('hWa').href + '" target="_blank" rel="noopener">WhatsApp me</a>';
+      return finishHold(d);
+    }
+
+    if (IOS) {
+      $('hPayBtn').style.display = 'none';
+      $('hApps').classList.add('lead');
+    }
+
+    /* A laptop can follow none of these schemes, so the code is the only route
+       it has. Open it rather than making someone go looking for the button. */
+    if (!('ontouchstart' in window) && !navigator.maxTouchPoints) openQr();
+
+    return finishHold(d);
+  }
+
+  function finishHold(d) {
+    expiresAt = Number(d.expiresAt || 0);
+    countdown();
+    ticker = setInterval(countdown, 30000);
+    show('sHold');
+  }
+
+  function countdown() {
+    var ms = expiresAt - Date.now();
+    if (ms <= 0) { clearInterval(ticker); return show('sGone'); }
+    var mins = Math.floor(ms / 60000);
+    var h = Math.floor(mins / 60), m = mins % 60;
+    $('hLeft').textContent = h + 'h ' + (m < 10 ? '0' : '') + m + 'm';
+  }
+
+  function confirmed(d) {
+    if (ticker) clearInterval(ticker);
+    $('dSunday').textContent = d.sundayPretty || 'Sunday';
+    setCity(d.sunday);
+    /* The sheet's address wins when it has one; it is the only thing that knows
+       the room. Without it the city is still true, and true beats blank. */
+    $('dAddr').textContent = d.address || cityOf(d.sunday);
+    if (d.map) $('dMap').href = d.map; else $('dMap').style.display = 'none';
+    show('sDone');
+  }
+
+  /* ── copy the UPI id ────────────────────────────────────────────────── */
+  $('hCopy').addEventListener('click', function () {
+    var btn = this;
+    var write = navigator.clipboard && navigator.clipboard.writeText
+      ? navigator.clipboard.writeText(UPI_ID)
+      : Promise.reject();
+    write.then(ok, function () {
+      /* older mobile browsers with no clipboard API: select it instead */
+      var r = document.createRange();
+      r.selectNodeContents($('hUpi'));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      btn.textContent = 'Select & copy';
+    });
+    function ok() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 2200); }
+  });
+
+  /* ── the QR ─────────────────────────────────────────────────────────────
+     The encoder is 56KB and a phone tapping the pay button never needs it,
+     so it is fetched the first time the code is actually going to be shown. */
+  var qrReady = false;
+
+  function openQr() {
+    var btn = $('hScan'), box = $('hQr');
+    if (!payUrl) return;
+    btn.textContent = 'Loading…';
+    loadQr(function (ok) {
+      if (!ok) { btn.textContent = 'QR unavailable'; return; }
+      if (!box.innerHTML) {
+        var qr = qrcode(0, 'M');
+        qr.addData(payUrl);
+        qr.make();
+        box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+      }
+      box.classList.add('on');
+      btn.textContent = 'Hide QR code';
+    });
+  }
+
+  $('hScan').addEventListener('click', function () {
+    var box = $('hQr');
+    if (!box.classList.contains('on')) return openQr();
+    box.classList.remove('on');
+    this.textContent = 'Show QR code';
+  });
+
+  function loadQr(then) {
+    if (qrReady) return then(true);
+    var s = document.createElement('script');
+    s.src = 'qrcode.js';
+    s.onload  = function () { qrReady = true; then(true); };
+    s.onerror = function () { then(false); };
+    document.head.appendChild(s);
+  }
+
+  /* ── "I've paid" ────────────────────────────────────────────────────── */
+  $('hPaid').addEventListener('click', function () {
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = 'Confirming…';
+    $('hErr').textContent = '';
+
+    call({ action: 'paid', k: key }, function (d) {
+      if (d && d.ok) return confirmed(d);
+      btn.disabled = false;
+      btn.textContent = "I've paid";
+      if (d && d.reason === 'expired') return show('sGone');
+      if (d && d.reason === 'full')    return show('sFull');
+      $('hErr').textContent = "That didn't go through. Try once more, or just reply on WhatsApp and I'll mark it.";
+    });
+  });
+})();
+</script>
+</body>
+</html>

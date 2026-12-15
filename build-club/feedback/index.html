@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sunday Morning Build Club — tell us about you</title>
+  <meta name="description" content="So we can make you meet people you'll have chemistry with.">
+  <meta name="theme-color" content="#f3efe4">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/favicon.svg">
+  <link rel="preload" as="image" href="/img/build-club/hero.jpg" fetchpriority="high">
+  <script>document.documentElement.className += ' js';</script>
+  <style>
+    /* Brand v2.2 (15 Dec 2026): paper, ink, Helvetica Now, the stacked logo, flat ink buttons.
+       No glass, no shadow, no sheen. Lemon marks the levels below a rating. */
+    @font-face { font-family: "HND"; src: url(/fonts/HelveticaNowDisplay-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "HND"; src: url(/fonts/HelveticaNowDisplay-Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "HND"; src: url(/fonts/HelveticaNowDisplay-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "HND"; src: url(/fonts/HelveticaNowDisplay-Black.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    :root {
+      --cream:      #e9e6e1;
+      --paper:      #e9e6e1;
+      --green:      #100d09;
+      --green-deep: #100d09;
+      --ink:        #100d09;
+      --ink-soft:   #100d09;
+      --ink-faint:  #100d09;
+      --rule:       #adacaa;
+      --dash:       #adacaa;
+      --error:      #e81c3f;
+      --placeholder:#adacaa;
+      --mono: 'HND', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --disp: 'HND', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --serif: 'HND', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --scrim: 0;
+      --panel-max: 560px;
+      --lemon: #f0e722;
+    }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--cream); color: var(--ink); font-family: var(--mono);
+      font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+      color-scheme: only light;
+      overflow-x: hidden;
+    }
+    ::selection { background: var(--green); color: var(--cream); }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 3px; }
+
+    .scrollbar { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 70; background: var(--green); pointer-events: none; transition: width .08s linear; }
+
+    /* ══ backdrop — the dog clocked in at the bottom of the frame. it sits
+       under the glass and dissolves upward into cream, so the photo is never
+       something the form has to fight to be read over ══ */
+    .backdrop { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: var(--cream); }
+    .backdrop-inner {
+      position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: min(100vw, 900px); height: clamp(300px, 52vh, 600px);
+    }
+    /* contain, not cover — the dog and the laptop are the whole picture, so the
+       frame is never allowed to crop them off the sides */
+    .backdrop-inner img {
+      width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; display: block;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.5) 20%, #000 50%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.5) 20%, #000 50%);
+    }
+    /* wider than the photo, cream closes the side edges rather than a hard seam */
+    .backdrop-inner::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to right,
+        var(--cream), rgba(233,230,225,0) 11%, rgba(233,230,225,0) 89%, var(--cream));
+    }
+    .backdrop::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(35,39,31,.10), rgba(35,39,31,.30));
+      opacity: var(--scrim); transition: opacity .25s linear;
+    }
+
+    /* ══ masthead — compact. the reader was in the room yesterday; they
+       do not need a full screen re-introducing the event to them. ══ */
+    .masthead {
+      position: relative; text-align: center;
+      padding: clamp(22px, 5vh, 34px) 22px clamp(16px, 3vh, 22px);
+    }
+    /* a cream wash so type reads on the wall without touching the TV below */
+    .masthead::before {
+      content: ''; position: absolute; inset: -10px 0 0 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(to bottom,
+        var(--cream) 0%, rgba(233,230,225,.94) 55%, rgba(233,230,225,.62) 82%, rgba(233,230,225,0) 100%);
+    }
+    .logo { display: block; width: 104px; margin: 0 auto 4px; color: var(--ink); }
+    .logo svg { display: block; width: 100%; height: auto; }
+    .wordmark { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .wordmark a { color: inherit; text-decoration: none; display: inline-block; padding: 12px 0; }
+    .eyebrow { font-size: 14px; font-weight: 400; color: var(--ink); margin-top: 2px; }
+    h1 {
+      font-family: var(--disp); font-weight: 900; font-size: clamp(1.9rem,7.4vw,2.6rem);
+      line-height: 1; color: var(--ink); letter-spacing: -.03em; margin-top: 10px;
+    }
+    .masthead-sub { margin-top: 8px; font-size: 15px; color: var(--ink); }
+    /* past the entry point the masthead stops re-introducing the event */
+    .masthead.compact { padding-top: clamp(11px, 2.2vh, 16px); padding-bottom: 7px; }
+    .masthead.compact h1, .masthead.compact .masthead-sub { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .js .masthead > * { opacity: 0; transform: translateY(12px); animation: rise .6s var(--ease) forwards; }
+      .masthead > :nth-child(1) { animation-delay: .04s; }
+      .masthead > :nth-child(2) { animation-delay: .12s; }
+      .masthead > :nth-child(3) { animation-delay: .20s; }
+      .masthead > :nth-child(4) { animation-delay: .30s; }
+    }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    /* ══ one panel — three sections of chrome became one ══ */
+    main { padding: 0 clamp(12px, 3.5vw, 24px) 20px; }
+    .panel {
+      max-width: var(--panel-max); margin: 0 auto;
+      padding: clamp(18px, 4.4vw, 30px) clamp(18px, 4.6vw, 30px);
+      border-radius: 4px;
+      /* was frosted glass over the photo; now flat paper. lighter frosting than the invite page: there is a photo behind this one
+         and it should still be legible as a photo, not a brown smear */
+      background: var(--cream);
+      border: 0;
+    }
+    
+
+    .tag {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 15px; font-weight: 700; color: var(--ink);
+    }
+    .tag .done {
+      font-size: 12px; opacity: 0; transform: scale(.5);
+      transition: opacity .3s var(--ease), transform .3s var(--ease);
+    }
+    .tag .done.on { opacity: 1; transform: none; }
+    .rule { border: 0; border-top: 1px dashed var(--dash); margin: 15px 0 11px; }
+
+    /* ══ two steps, each sized to fit one screen — the point is that
+       nothing scrolls, not that the form got shorter ══ */
+    .steps-bar { display: flex; gap: 6px; max-width: var(--panel-max); margin: 0 auto 10px; padding: 0 clamp(12px, 3.5vw, 24px); }
+    .steps-bar i {
+      flex: 1; height: 3px; border-radius: 2px; background: var(--rule);
+      transition: background .35s var(--ease);
+    }
+    .steps-bar i.on { background: var(--green); }
+    .step { display: none; }
+    .step.on { display: block; }
+    @media (prefers-reduced-motion: no-preference) {
+      .step.on { animation: stepIn .38s var(--ease) both; }
+    }
+    @keyframes stepIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .step-foot { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+    .step-foot .cta { margin-top: 0; }
+    .back {
+      flex: none; font-family: var(--mono); font-size: 13px; color: var(--ink-soft);
+      background: none; border: 0; cursor: pointer; padding: 0 6px; min-height: 44px;
+      text-decoration: underline; text-underline-offset: 3px;
+      transition: color .2s ease;
+    }
+    .back:hover { color: #e81c3f; }
+
+    /* ══ ratings — 0 to 10. eleven targets can't sit beside a label, so every
+       row gets its own full-width strip and keeps a thumb-sized tap area ══ */
+    .scale-hint { font-size: 14px; color: var(--ink); margin-top: 6px; }
+    .rate { padding: 11px 0 12px; border-bottom: 1px dashed var(--dash); }
+    .rate:first-of-type { border-top: 1px dashed var(--dash); margin-top: 10px; }
+    .rate:last-of-type { border-bottom: 0; }
+    .rate-name { display: block; font-size: 16px; font-weight: 500; color: var(--ink); line-height: 1.35; }
+    .scale { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; margin-top: 9px; }
+    @media (max-width: 560px) { .scale { grid-template-columns: repeat(6, 1fr); gap: 6px; } }
+    .dot {
+      height: 44px; padding: 0;
+      border: 1.5px solid var(--rule); border-radius: 4px;
+      background: transparent; color: var(--ink);
+      font-family: var(--mono); font-size: 15px; font-weight: 500; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .12s var(--ease), background .16s ease, color .16s ease, border-color .16s ease;
+    }
+    .dot:hover { border-color: var(--ink); }
+    .dot:active { transform: scale(.88); }
+    /* everything below the pick tints, so the row still reads as a level at a glance */
+    .dot.trail { background: var(--lemon); border-color: var(--lemon); color: var(--ink); }
+    .dot.on { background: var(--green); border-color: var(--green-deep); color: var(--paper); font-weight: 700; }
+    @media (prefers-reduced-motion: no-preference) { .dot.on { animation: pop .3s var(--ease); } }
+    @keyframes pop { 0% { transform: scale(.7) rotate(-8deg); } 60% { transform: scale(1.18) rotate(4deg); } 100% { transform: none; } }
+    .rate-err .scale .dot { border-color: var(--error); }
+    /* a bare 0-10 means nothing without its ends named */
+    .scale-ends {
+      display: flex; justify-content: space-between; gap: 10px;
+      margin-top: 6px; font-size: 13px; color: var(--ink);
+    }
+
+    /* ══ fields ══ */
+    .field { margin-top: 12px; }
+    .field > label { display: block; font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+    .field > label small { color: var(--ink-faint); font-size: 12px; }
+    .field input[type=text], .field input[type=tel] {
+      width: 100%; font-family: var(--mono); font-size: 16px; color: var(--ink);
+      background: transparent; border: 1.5px solid var(--rule); border-radius: 4px;
+      padding: 11px 13px; transition: border-color .2s ease, background .2s ease;
+    }
+    .field input:focus { outline: none; border-color: var(--ink); }
+    .field input::placeholder { color: var(--placeholder); }
+
+    .phone-row { display: flex; gap: 8px; }
+    .phone-row .prefix {
+      display: flex; align-items: center; font-size: 15px; color: var(--ink-soft);
+      border: 1.5px solid var(--rule); border-radius: 4px; padding: 0 11px; background: transparent;
+    }
+    .phone-row input { flex: 1; }
+
+    /* ══ pills — same component, tighter ══ */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { position: relative; }
+    .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .chip span {
+      display: block; font-family: var(--mono); font-size: 14px; color: var(--ink);
+      background: transparent; border: 1.5px solid var(--rule); border-radius: 4px;
+      padding: 12px 12px; min-height: 44px; cursor: pointer; user-select: none;
+      transition: background .16s ease, color .16s ease, border-color .16s ease, transform .16s var(--ease);
+    }
+    .chip span:hover { border-color: var(--ink); }
+    .chip span:active { transform: translateY(1px) scale(.97); }
+    .chip input:checked + span { color: var(--paper); background: var(--green); border-color: var(--green-deep); }
+    @media (prefers-reduced-motion: no-preference) { .chip input:checked + span { animation: pick .3s var(--ease); } }
+    @keyframes pick { 0% { transform: scale(.9); } 55% { transform: scale(1.07); } 100% { transform: none; } }
+    .chip input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 2px; }
+    .chip-other { margin-top: 9px; }
+
+    .field-err { font-size: 15px; font-weight: 700; color: var(--error); margin-top: 12px; }
+
+    /* ══ button — same component ══ */
+    .cta {
+      display: block; width: 100%; font-family: var(--mono); font-size: 16px; font-weight: 800;
+      text-align: center; color: var(--paper); background: var(--ink); border: none;
+      border-radius: 4px; padding: 0 24px; min-height: 54px; cursor: pointer;
+      transition: background .2s var(--ease);
+      margin-top: 18px; position: relative; overflow: hidden;
+    }
+    .cta:hover { background: #e81c3f; }
+    .micro { font-size: 14px; color: var(--ink); margin-top: 11px; text-align: center; }
+    .micro a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+
+    #thanks { text-align: center; padding: 12px 0; }
+    #thanks .stamp {
+      display: inline-block; font-family: var(--mono); font-weight: 900; font-size: clamp(18px,5vw,22px);
+      color: var(--ink); border: 3px solid var(--ink); border-radius: 4px; padding: 10px 18px;
+      transform: rotate(-3deg); margin-bottom: 16px;
+    }
+    @media (prefers-reduced-motion: no-preference) { #thanks .stamp { animation: stampIn .5s cubic-bezier(.18,1.4,.4,1) both; } }
+    @keyframes stampIn { 0% { opacity: 0; transform: rotate(-15deg) scale(1.7); } 100% { opacity: 1; transform: rotate(-3deg) scale(1); } }
+    #thanks p { color: var(--ink); max-width: 40ch; margin: 0 auto; }
+    #thanks p + p { margin-top: 8px; }
+    #thanks .cta { text-decoration: none; max-width: 320px; margin: 20px auto 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .masthead > * { opacity: 1; transform: none; animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="scrollbar" id="scrollbar" aria-hidden="true"></div>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="backdrop-inner">
+    <img src="/img/build-club/feedback-room.webp" alt="" fetchpriority="high" onerror="this.style.display='none'">
+  </div>
+</div>
+
+<header class="masthead">
+  <a class="logo" href="https://chemistrylabs.in/" aria-label="Chemistry Labs"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4326.0 1774.0">
+<g transform="translate(-28.0 712.0) scale(1 -1)">
+<g fill="currentColor"><path d="M283 -12Q169 -12 98 62Q28 135 28 258Q28 382 98 455Q167 528 283 528Q384 528 448.0 474.5Q512 421 523 330H397Q388 375 358.0 399.0Q328 423 283 423Q224 423 190.5 380.5Q157 338 157.0 258.0Q157 178 191.0 135.5Q225 93 283 93Q329 93 360.5 118.5Q392 144 399 192H525Q515 99 449.0 43.5Q383 -12 283 -12Z" transform="translate(0.00 0.00)"/><path d="M334 528Q418 528 466.5 479.5Q515 431 515 342V0H389V321Q389 419 292 419Q244 419 210.5 384.5Q177 350 177 289V0H51V712H177V447Q236 528 334 528Z" transform="translate(523.00 0.00)"/><path d="M538 249V219H152Q159 153 193.5 119.5Q228 86 286 86Q372 86 404 160H525Q505 81 441.0 34.5Q377 -12 285 -12Q170 -12 99.0 62.0Q28 136 28.0 258.0Q28 380 98 454Q169 528 283 528Q400 528 469.0 451.0Q538 374 538 249ZM282 430Q171 430 153 307H412Q404 364 370.0 397.0Q336 430 282 430Z" transform="translate(1069.00 0.00)"/><path d="M640 528Q725 528 772.5 478.0Q820 428 820 341V0H694V321Q694 419 605 419Q557 419 527.5 384.5Q498 350 498 284V0H373V321Q373 419 283 419Q236 419 206.5 384.5Q177 350 177 284V0H51V516H173V442Q226 528 320 528Q438 528 480 432Q538 528 640 528Z" transform="translate(1617.00 0.00)"/><path d="M176 583H52V701H176ZM177 0H51V516H177Z" transform="translate(2468.00 0.00)"/><path d="M254 -14Q28 -14 18 164H141Q146 116 172.5 96.0Q199 76 256 76Q358 76 358 138Q358 166 336.0 181.0Q314 196 257 206L198 216Q29 244 29 372Q29 445 85.0 486.5Q141 528 243 528Q464 528 471 353H352Q350 399 323.0 418.5Q296 438 243 438Q153 438 153 378Q153 352 173.0 337.5Q193 323 239 315L304 305Q398 288 440.5 251.0Q483 214 483 148Q483 70 423.0 28.0Q363 -14 254 -14Z" transform="translate(2676.00 0.00)"/><path d="M320 516V420H218V141Q218 116 231.5 106.0Q245 96 277 96H320V0Q279 -4 254 -4Q170 -4 131.5 27.5Q93 59 93 128V420H13V516H93V666H218V516Z" transform="translate(3147.00 0.00)"/><path d="M327 524Q344 524 358 522V406H326Q254 406 215.5 369.5Q177 333 177 262V0H51V516H173V424Q216 524 327 524Z" transform="translate(3470.00 0.00)"/><path d="M346 386 388 516H520L321 -42Q289 -130 241 -163Q192 -197 99 -197Q68 -197 44 -194V-95H92Q133 -95 155.0 -72.0Q177 -49 177.0 -12.0Q177 25 153 92L3 516H139L181 387Q225 249 263 99Q293 212 346 386Z" transform="translate(3834.00 0.00)"/></g>
+<g fill="currentColor"><path d="M177 0H51V712H177Z" transform="translate(0.00 -1050.00)"/><path d="M515 0H389Q380 16 375 63Q323 -12 209 -12Q124 -12 73.5 29.0Q23 70 23 143Q23 284 221 304L299 311Q338 316 355.0 329.5Q372 343 372 370Q372 403 350.5 418.5Q329 434 278 434Q223 434 199.0 415.5Q175 397 171 352H47Q58 528 279 528Q494 528 494 373V98Q494 30 515 0ZM239 78Q298 78 335.0 110.5Q372 143 372 204V251Q354 235 313 230L245 222Q195 216 173.5 198.5Q152 181 152.0 148.0Q152 115 174.5 96.5Q197 78 239 78Z" transform="translate(208.00 -1050.00)"/><path d="M337 528Q443 528 506 455Q568 381 568 258Q568 136 506 62Q443 -12 337 -12Q228 -12 172 74V0H51V712H177V449Q232 528 337 528ZM210 135Q244 92 307 92Q369 92 405 137Q440 181 440 262Q440 341 405.5 382.5Q371 424 307 424Q244 424 209.0 381.0Q174 338 174 258Q174 177 210 135Z" transform="translate(724.00 -1050.00)"/><path d="M254 -14Q28 -14 18 164H141Q146 116 172.5 96.0Q199 76 256 76Q358 76 358 138Q358 166 336.0 181.0Q314 196 257 206L198 216Q29 244 29 372Q29 445 85.0 486.5Q141 528 243 528Q464 528 471 353H352Q350 399 323.0 418.5Q296 438 243 438Q153 438 153 378Q153 352 173.0 337.5Q193 323 239 315L304 305Q398 288 440.5 251.0Q483 214 483 148Q483 70 423.0 28.0Q363 -14 254 -14Z" transform="translate(1294.00 -1050.00)"/></g>
+<g fill="currentColor"><path d="M185 0H38V143H185Z" transform="translate(1793.00 -1050.00)" style="fill:#e81c3f"/></g>
+</g>
+</svg></a>
+  <p class="wordmark"><a href="https://chemistrylabs.in/build-club/">Sunday Morning Build Club</a></p>
+  <p class="eyebrow" id="eyebrow">debrief</p>
+  <h1>Tell us about you</h1>
+  <p class="masthead-sub">So we can make you meet people you'll have chemistry with.</p>
+</header>
+
+<main>
+  <div class="steps-bar" aria-hidden="true"><i class="on" id="bar1"></i><i id="bar2"></i></div>
+
+  <form id="fbForm" novalidate>
+    <div class="panel">
+
+      <!-- ═══ step 1: the card (13 Dec 2026: joining the community is the purpose) ═══ -->
+      <div class="step on" id="step1">
+        <p class="tag">About you</p>
+
+        <div class="field" style="margin-top:0">
+          <label for="does">What do you do?</label>
+          <input id="does" type="text" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="comeFor">What should someone come to you for?</label>
+          <input id="comeFor" type="text" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="helpWith">What can someone help you with?</label>
+          <input id="helpWith" type="text" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label>What do you do when you're not working? <small>Pick up to three</small></label>
+          <div class="chips" id="offChips">
+            <label class="chip"><input type="checkbox" value="Games"><span>Games</span></label>
+            <label class="chip"><input type="checkbox" value="Sport"><span>Sport</span></label>
+            <label class="chip"><input type="checkbox" value="Fitness"><span>Fitness</span></label>
+            <label class="chip"><input type="checkbox" value="Travel"><span>Travel</span></label>
+            <label class="chip"><input type="checkbox" value="Shows and festivals"><span>Shows and festivals</span></label>
+            <label class="chip"><input type="checkbox" value="Food and nights out"><span>Food and nights out</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Would you like to be invited to plans with other members?</label>
+          <div class="chips" id="plansChips">
+            <label class="chip"><input type="radio" name="plans" value="yes"><span>Yes</span></label>
+            <label class="chip"><input type="radio" name="plans" value="no"><span>No</span></label>
+          </div>
+        </div>
+
+        <div class="field" id="whenField" hidden>
+          <label>When should we invite you?</label>
+          <div class="chips" id="whenChips">
+            <label class="chip"><input type="checkbox" value="weekday evenings"><span>weekday evenings</span></label>
+            <label class="chip"><input type="checkbox" value="weekend mornings"><span>weekend mornings</span></label>
+            <label class="chip"><input type="checkbox" value="weekend evenings"><span>weekend evenings</span></label>
+          </div>
+        </div>
+
+        <button type="button" class="cta" id="toStep2">Next</button>
+      </div>
+
+      <!-- ═══ step 2: your Sunday, then sign off ═══ -->
+      <div class="step" id="step2">
+        <p class="tag">Your Sunday<span class="done" id="readDone">&#10003;</span></p>
+        <p class="scale-hint">Tap one number on each row.</p>
+        <div id="ratings"></div>
+
+        <div class="field">
+          <label for="oneline">One line to sum up your experience</label>
+          <input id="oneline" type="text" autocomplete="off">
+        </div>
+        <p class="micro">No sugarcoating. That's how the next Sunday gets better.</p>
+
+      <hr class="rule">
+
+      <p class="tag">Sign off</p>
+
+      <div class="field">
+        <label for="name">your name <small>optional</small></label>
+        <input id="name" type="text" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="phone">WhatsApp number</label>
+        <div class="phone-row">
+          <span class="prefix">+91</span>
+          <input id="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national">
+        </div>
+      </div>
+
+      <p class="field-err" id="err" role="alert" hidden></p>
+      <div class="step-foot">
+        <button type="button" class="back" id="toStep1">&larr; back</button>
+        <button type="submit" class="cta">Send it</button>
+      </div>
+      <noscript><p class="micro">This form needs JavaScript. WhatsApp your feedback to <a href="https://wa.me/+919925978977">+91 99259 78977</a> instead.</p></noscript>
+      </div>
+    </div>
+
+    <div class="panel" id="thanks" hidden tabindex="-1">
+      <span class="stamp">Filed</span>
+      <p>Thank you &#10024;</p>
+      <div id="reactWrap" hidden>
+        <p>You can now discover community members or start a reaction.</p>
+        <a class="cta" id="openReactions" href="#">chemistrylabs.in/reactions</a>
+      </div>
+      <div id="joinWrap" hidden>
+        <p>Or just be a part of one.</p>
+        <a class="cta" id="joinCommunity" href="#" target="_blank" rel="noopener">Join our WhatsApp community</a>
+        <p class="micro">Reactions hosted by other community members show up here.</p>
+      </div>
+    </div>
+  </form>
+</main>
+
+<script>
+const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyIdrCDzYTx7XQQ5l8ByaFW6FsGuSIJJvwTkN449Fhq20HrZjIYTnZpOWI4qs8-2uP5gw/exec';
+/* The CRM's own door, added 28 September 2026. The sheet stays exactly as it is:
+   it is the archive, and it is the backstop for anything this call loses. This
+   one exists because the sheet was the ONLY place feedback went, and the CRM
+   read applications out of it and nothing else — so the newest answer the app
+   had ever seen was 23 August while the room kept running every Sunday. Now an
+   answer is in the app before the person has put their phone away.
+
+   Two posts, both fire-and-forget, neither one able to keep the other from
+   sending or the thank-you screen from appearing. */
+const CRM_ENDPOINT = 'https://smbc-crm2.manavjoshi01.workers.dev/api/feedback';
+/* COMMUNITY_URL — the open WhatsApp group invite link (chat.whatsapp.com/…).
+   It appears on the thank-you screen the moment feedback is sent.
+   Leave it blank and the join block hides itself. */
+const COMMUNITY_URL = 'https://chat.whatsapp.com/DTMSCINfd09F5gMjuxipZ1';
+/* REACTIONS_URL — the members page: search members, or start a reaction
+   (his call, 13 Dec 2026). Blank hides the block. It must be live before this
+   page ships, or the first thing a new member taps is a dead link. */
+const REACTIONS_URL = 'https://chemistrylabs.in/reactions/';
+const $ = id => document.getElementById(id);
+
+addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  $('scrollbar').style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%';
+}, { passive: true });
+
+/* ── the edition this debrief is for: most recent Sunday, including today ── */
+const now = new Date();
+const lastSunday = new Date(now);
+lastSunday.setDate(now.getDate() - now.getDay());
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const pad = n => (n < 10 ? '0' : '') + n;
+const editionISO = lastSunday.getFullYear() + '-' + pad(lastSunday.getMonth() + 1) + '-' + pad(lastSunday.getDate());
+$('eyebrow').textContent = MONTHS[lastSunday.getMonth()] + ' ' + lastSunday.getDate();
+
+/* ── the 4 rating rows ── */
+const PARAMS = [
+  { k: 'process',   name: 'the process',        lo: 'meh',        hi: 'loved it' },
+  { k: 'people',    name: 'the people',         lo: 'meh',        hi: 'loved it' },
+  { k: 'vibe',      name: 'the space and vibe', lo: 'meh',        hi: 'loved it' },
+  { k: 'recommend', name: 'How likely are you to recommend Build Club to someone you love?',
+                                                lo: 'not likely', hi: 'absolutely' },
+];
+const ratings = {};
+/* 0 is a real answer, so presence — not truthiness — is what counts as rated */
+const rated = k => ratings[k] !== undefined;
+const ratingsWrap = $('ratings');
+PARAMS.forEach(p => {
+  const row = document.createElement('div');
+  row.className = 'rate'; row.dataset.k = p.k;
+  const lab = document.createElement('span');
+  lab.className = 'rate-name'; lab.innerHTML = p.name;
+  const scale = document.createElement('div');
+  scale.className = 'scale'; scale.setAttribute('role', 'radiogroup');
+  scale.setAttribute('aria-label', p.name.replace(/<br>/g, ' '));
+  for (let v = 0; v <= 10; v++) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'dot'; b.dataset.v = v; b.textContent = v;
+    b.setAttribute('role', 'radio'); b.setAttribute('aria-label', v + ' out of 10'); b.setAttribute('aria-checked', 'false');
+    b.addEventListener('click', () => setRating(p.k, v));
+    scale.appendChild(b);
+  }
+  const ends = document.createElement('div');
+  ends.className = 'scale-ends';
+  const lo = document.createElement('span'); lo.textContent = '0 · ' + p.lo;
+  const hi = document.createElement('span'); hi.textContent = p.hi + ' · 10';
+  ends.appendChild(lo); ends.appendChild(hi);
+  row.appendChild(lab); row.appendChild(scale); row.appendChild(ends);
+  ratingsWrap.appendChild(row);
+});
+function setRating(k, v) {
+  ratings[k] = v;
+  const row = ratingsWrap.querySelector('.rate[data-k="' + k + '"]');
+  row.classList.remove('rate-err');
+  row.querySelectorAll('.dot').forEach((d, i) => {
+    d.classList.toggle('on', i === v);
+    d.classList.toggle('trail', i < v);
+    d.setAttribute('aria-checked', i === v ? 'true' : 'false');
+  });
+  /* quiet confirmation that this section is done — no scrolling back to check */
+  $('readDone').classList.toggle('on', PARAMS.every(p => rated(p.k)));
+}
+
+/* ── chip groups: "something else" reveals a field ── */
+function wireChipOther(toggleId, otherId) {
+  const toggle = $(toggleId), other = $(otherId);
+  if (!toggle) return;
+  toggle.addEventListener('change', () => {
+    other.hidden = !toggle.checked;
+    if (toggle.checked) other.focus(); else other.value = '';
+  });
+}
+/* Up to three: a fourth tap is undone, quietly — the label already says three. */
+document.querySelectorAll('#offChips input').forEach(i => i.addEventListener('change', () => {
+  if (i.checked && document.querySelectorAll('#offChips input:checked').length > 3) i.checked = false;
+}));
+/* "When" only matters after a yes. */
+document.querySelectorAll('#plansChips input').forEach(i => i.addEventListener('change', () => {
+  const yes = document.querySelector('#plansChips input:checked')?.value === 'yes';
+  $('whenField').hidden = !yes;
+  if (!yes) document.querySelectorAll('#whenChips input').forEach(w => { w.checked = false; });
+}));
+function collectChips(chipsId, otherToggleId, otherId) {
+  const picked = [...document.querySelectorAll('#' + chipsId + ' input:checked')]
+    .map(i => i.value).filter(v => v !== '__other');
+  if (otherToggleId) {
+    const other = $(otherId).value.trim();
+    if ($(otherToggleId).checked && other) picked.push(other);
+  }
+  return picked.join(', ');
+}
+
+function postRow(data) {
+  if (!SHEET_ENDPOINT || SHEET_ENDPOINT.startsWith('PASTE')) { console.warn('SHEET_ENDPOINT not set:', JSON.stringify(data)); return; }
+  fetch(SHEET_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) }).catch(() => {});
+  /* `text/plain` and not JSON, deliberately: it is a CORS-safelisted content
+     type, so this flies without a preflight round trip. The worker parses the
+     text. It answers 200 to everything, including a refusal — a person who just
+     wrote three paragraphs about his Sunday is never shown a database error. */
+  if (CRM_ENDPOINT) fetch(CRM_ENDPOINT, { method: 'POST',
+    headers: { 'content-type': 'text/plain' }, body: JSON.stringify(data) }).catch(() => {});
+}
+
+/* ── steps ── */
+function showStep(n) {
+  $('step1').classList.toggle('on', n === 1);
+  $('step2').classList.toggle('on', n === 2);
+  $('bar1').classList.toggle('on', true);
+  $('bar2').classList.toggle('on', n === 2);
+  document.querySelector('.masthead').classList.toggle('compact', n === 2);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('toStep2').addEventListener('click', () => showStep(2));
+$('toStep1').addEventListener('click', () => showStep(1));
+
+/* ── the community link waits inside the (hidden) thank-you panel ── */
+if (COMMUNITY_URL) { $('joinCommunity').href = COMMUNITY_URL; $('joinWrap').hidden = false; }
+if (REACTIONS_URL) { $('openReactions').href = REACTIONS_URL; $('reactWrap').hidden = false; }
+
+$('fbForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const err = $('err');
+  const missing = PARAMS.filter(p => !rated(p.k));
+  if (missing.length) {
+    missing.forEach(p => ratingsWrap.querySelector('.rate[data-k="' + p.k + '"]').classList.add('rate-err'));
+    err.textContent = 'Rate all four first — one tap each, that’s it.'; err.hidden = false; return;
+  }
+  const digits = $('phone').value.replace(/\D/g, '');
+  if (digits.length !== 10) { err.textContent = 'We need your 10-digit WhatsApp number.'; err.hidden = false; $('phone').focus(); return; }
+  err.hidden = true;
+
+  const does     = $('does').value.trim();
+  const come_for = $('comeFor').value.trim();
+  const help_with = $('helpWith').value.trim();
+  const off      = collectChips('offChips');
+  const plans    = document.querySelector('#plansChips input:checked')?.value || '';
+  const when     = plans === 'yes' ? collectChips('whenChips') : '';
+  const oneline = $('oneline').value.trim();
+  const name    = $('name').value.trim();
+
+  const bundle = 'smbc-feedback · edition ' + editionISO
+    + (name ? ' | ' + name : '')
+    + ' | process ' + ratings.process + '/10, people ' + ratings.people + '/10, space and vibe ' + ratings.vibe + '/10, recommend ' + ratings.recommend + '/10'
+    + (does ? ' | does: ' + does : '')
+    + (come_for ? ' | come to them for: ' + come_for : '')
+    + (help_with ? ' | can be helped with: ' + help_with : '')
+    + (off ? ' | off work: ' + off : '')
+    + (plans ? ' | plan invites: ' + plans + (when ? ' (' + when + ')' : '') : '')
+    + (oneline ? ' | "' + oneline + '"' : '');
+
+  postRow({
+    form: 'smbc-feedback',
+    edition: editionISO,
+    name,
+    phone: '+91' + digits,
+    process: ratings.process, people: ratings.people, vibe: ratings.vibe, recommend: ratings.recommend,
+    oneline, does, come_for, help_with, off, plans, when,
+    why: bundle,
+  });
+
+  $('fbForm').querySelector('.panel').hidden = true;
+  document.querySelector('.steps-bar').hidden = true;
+  const t = $('thanks'); t.hidden = false; t.focus();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ── scrim tracks scroll so glass keeps contrast ── */
+var ticking = false;
+function paintScrim() {
+  var t = Math.min(1, window.scrollY / (window.innerHeight * 0.5));
+  document.documentElement.style.setProperty('--scrim', t.toFixed(3));
+  ticking = false;
+}
+window.addEventListener('scroll', function () {
+  if (!ticking) { ticking = true; requestAnimationFrame(paintScrim); }
+}, { passive: true });
+paintScrim();
+</script>
+
+</body>
+</html>
