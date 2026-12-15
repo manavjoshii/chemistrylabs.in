@@ -211,7 +211,9 @@
 /* proof: the quote, then the score as a number */
 .oneform .nudge{margin:0;padding-left:14px;border-left:1.5px solid var(--line-hi);font-size:.93rem}
 .oneform .nudge--room{display:none;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 16px;padding:16px 18px;border:1.5px solid var(--line);border-radius:6px;background:#fff}
-html[data-to="club"] .oneform .nudge--room{display:grid}
+/* brand audit A6, 15 Dec 2026: the "9.5 out of 10 people" box no longer shows. A score is not a headcount,
+   and nobody asked for the number. Its markup still sits in the build script and can go next time it is open. */
+html[data-to] .oneform .nudge--room{display:none}
 .nudge--room .score{grid-row:span 2;margin:0;font:900 2.6rem/1 var(--print);letter-spacing:-.04em;color:var(--ink)}
 .nudge--room .score b{font-weight:900}
 .nudge--room .score small{font-size:.42em;font-weight:700;letter-spacing:0;color:var(--muted)}

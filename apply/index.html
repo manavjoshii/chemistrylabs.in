@@ -3,7 +3,7 @@
 <title>Request an invite | Chemistry Labs</title><meta name="description" content="One form for every Chemistry Labs experience."><meta name="theme-color" content="#100d09">
 <link rel="canonical" href="https://chemistrylabs.in/apply/"><meta property="og:url" content="https://chemistrylabs.in/apply/"><meta property="og:title" content="Request an invite | Chemistry Labs"><meta property="og:description" content="One form for every Chemistry Labs experience."><meta property="og:type" content="website"><meta property="og:site_name" content="Chemistry Labs"><meta property="og:locale" content="en_IN"><meta property="og:image" content="https://chemistrylabs.in/img/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Request an invite | Chemistry Labs"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="/img/favicon.png" type="image/png" sizes="64x64"><link rel="preload" href="/fonts/HelveticaNowDisplay-Black.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/img/things/flask-sm.webp" as="image">
-<link rel="stylesheet" href="/css/v3.css"><link rel="stylesheet" href="/css/forms.css?v=ea245502">
+<link rel="stylesheet" href="/css/v3.css"><link rel="stylesheet" href="/css/forms.css?v=6cd410cb">
 <style>.curtain{position:fixed;inset:0;z-index:200;background:#17823f;color:#fdf8f0;display:grid;place-items:center;--r:0px;-webkit-mask:radial-gradient(circle at 50% calc(50% - 15vh),transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at 50% calc(50% - 15vh),transparent var(--r),#000 calc(var(--r) + 1px));animation:curtainGone .01s 5s forwards}
 .curtain-late .curtain{opacity:0;animation:curtainShow .15s .5s forwards,curtainGone .01s 5s forwards}
 .curtain__logo{position:absolute;left:clamp(26px,6vw,96px);top:clamp(12px,2vh,20px);width:clamp(92px,9.2vw,136px)}
@@ -102,7 +102,7 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
         <label for="fProject">What are you building?</label>
         
         <div class="talk-wrap">
-          <textarea id="fProject" maxlength="600" placeholder="Don't use AI, just tell us what it is."></textarea>
+          <textarea id="fProject" maxlength="600" placeholder="In your own words."></textarea>
           <button type="button" class="mic" data-for="fProject" hidden aria-label="speak your answer">
             <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
           </button>
@@ -931,8 +931,7 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
         var lab = document.createElement('label');
         lab.setAttribute('for', id);
         var city = rooms[j];
-        lab.innerHTML = '<s>' + pad(k + 1) + '</s>' +
-                        '<b>' + pad(d.getDate()) + '</b>' +
+        lab.innerHTML = '<b>' + pad(d.getDate()) + '</b>' +
                         '<u>' + MONTHS[d.getMonth()].slice(0, 3) + '</u>' +
                         '<em>' + city + '</em>' +
                         '<i class="' + tone + '">' + (state || 'Open') + '</i>';
@@ -1227,7 +1226,7 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
     if (TO === 'content') {
       data.form = 'contentlab'; data.slug = 'contentlab'; data.city = FC_RUN.city || 'Ahmedabad'; data.fee = FC_FEE;
       var d = fluid ? null : new Date(otherISO + 'T12:00:00');
-      waText = 'Hey, I have requested an invite to Content Lab - ' + (fluid ? 'date fluid' : d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3)) + ' - ' + data.city;
+      waText = 'Hey, I have requested an invite to the Founder Content Practical - ' + (fluid ? 'date fluid' : d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3)) + ' - ' + data.city;
     } else {
       data.form = 'catalyst'; data.city = ''; data.plan = VC_TERMS; data.fee = '';
       var m = fluid ? null : new Date(otherISO + 'T00:00:00Z');

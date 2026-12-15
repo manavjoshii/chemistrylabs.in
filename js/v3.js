@@ -407,7 +407,7 @@
   /* ── Dates come from the same files the forms read ───── */
   var IST = 5.5 * 36e5;
   function nice(iso, opts) { return new Date(iso + 'T06:00:00Z').toLocaleDateString('en-GB', Object.assign({ timeZone: 'Asia/Kolkata' }, opts)).replace(',', ''); }
-  var NAMES = { content: 'Founder Content', gtm: 'Go-to-market', capital: 'Raising Capital', app: 'Vibe Coding an App' }, FC = '/practicals/founder-content/';
+  var NAMES = { content: 'Founder Content Practical', gtm: 'Go-to-market Practical', capital: 'Raising Capital Practical', app: 'Vibe Coding Practical' }, FC = '/practicals/founder-content/';
   try {
     var now = new Date(Date.now() + IST), day = now.getUTCDay(), first = day === 0 && now.getUTCHours() < 10 ? 0 : (7 - day) % 7 || 7, today = now.toISOString().slice(0, 10);
     var CITY = window.SMBC_CITY, PR = window.CHEM_PRACTICALS || [];
@@ -434,7 +434,7 @@
     var cal = document.querySelector('[data-calendar]');
     if (cal && CITY) {
       var SYM = { Ahmedabad: 'Ah', Mumbai: 'Mu', Jaipur: 'Ja', Surat: 'Su', content: 'Fc', gtm: 'Gt', capital: 'Rc', app: 'Vb', pricing: 'Pr', hiring: 'Hi' };
-      var COL = { club: ['var(--sun)', 'var(--ink)'], practical: ['var(--pink)', 'var(--ink)'], vc: ['var(--copper)', 'var(--ink)'], re: ['var(--sky)', 'var(--ink)'] };
+      var COL = { club: ['var(--sun)', 'var(--ink)'], practical: ['var(--pink)', 'var(--paper)'], vc: ['var(--copper)', 'var(--paper)'], re: ['var(--ink)', 'var(--paper)'] };
       var POS = [[1, 1], [1, 2], [2, 2], [7, 2], [8, 2], [1, 3], [2, 3], [7, 3], [8, 3], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 4], [8, 4]];
       var els = [];
       sundaysFrom(13).forEach(function (d, w) { var cs = citiesOn(d); if (!cs.length && w < 4 && !CITY.closedAt(d)) { els.push({ d: d, kind: 'club', s: 'Bc', name: 'Build Club', sub: 'City soon, 10 AM', href: '/apply/?to=club&date=' + d }); return; } if (cs.length) els.push({ d: d, kind: 'club', s: SYM[cs[0]] || cs[0].slice(0, 2), name: 'Build Club', sub: cs.join(' & ') + ', 10 AM', href: '/apply/?to=club&date=' + d, first: cs[0] }); });
@@ -480,6 +480,10 @@
           document.querySelectorAll('.el').forEach(function (e) { e.classList.toggle('dim', b.dataset.filter !== 'all' && e.dataset.kind !== b.dataset.filter && e.dataset.kind !== 're'); });
         });
       });
+    }
+    if (cal && !CITY) {
+      var none = document.createElement('p'); none.className = 'pt__empty'; none.textContent = "The dates didn't load. Refresh the page to see them.";
+      cal.appendChild(none); var soonBox = document.querySelector('[data-soon]'); if (soonBox) soonBox.style.display = 'none';
     }
     if (window.requestAnimationFrame) requestAnimationFrame(function () { if (typeof measure === 'function' && hero) { measure(); kick(); } });
   } catch (e) { /* the page still reads without the dates */ }
