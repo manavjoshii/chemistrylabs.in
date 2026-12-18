@@ -536,11 +536,13 @@ html{scroll-snap-type:y proximity}
 .foot__legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:10px;border-top:1px solid rgba(16,13,9,.12);font-size:.76rem;color:rgba(16,13,9,.66)}
 .foot__legal a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .foot__legal a:hover{color:var(--ink)}
+.foot__co{margin-left:auto}
 @media (max-width:760px){
   .foot{grid-template-columns:minmax(0,1fr)}
   .foot__list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
   .foot__list a{min-height:34px;font-size:.88rem}
   .foot__legal a{padding-block:4px}
+  .foot__co{margin-left:0;flex-basis:100%;padding-top:4px}
 }
 
 /* Terms, refunds, privacy and contact: a title and words to read, nothing else */
