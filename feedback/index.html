@@ -320,14 +320,6 @@
         </div>
         <p class="micro">No sugarcoating. That's how the next one gets better.</p>
 
-        <div class="field">
-          <label>Your first time with us?</label>
-          <div class="chips" id="firstChips">
-            <label class="chip"><input type="radio" name="first" value="yes"><span>First time</span></label>
-            <label class="chip"><input type="radio" name="first" value="no"><span>Been before</span></label>
-          </div>
-        </div>
-
         <p class="field-err" id="err1" role="alert" hidden></p>
         <button type="button" class="cta" id="toStep2">Next</button>
       </div>
@@ -336,6 +328,14 @@
       <div class="step" id="step2">
         <p class="tag">About you</p>
         <p class="scale-hint">So we can make you meet people you'll have chemistry with.</p>
+
+        <div class="field">
+          <label>Your first time with us?</label>
+          <div class="chips" id="firstChips">
+            <label class="chip"><input type="radio" name="first" value="yes"><span>First time</span></label>
+            <label class="chip"><input type="radio" name="first" value="no"><span>Been before</span></label>
+          </div>
+        </div>
 
         <div class="field">
           <label for="does">What do you do?</label>
@@ -435,10 +435,12 @@ const REACTIONS_URL = 'https://chemistrylabs.in/reactions/';
    only takes Build Club answers, so other formats go to the sheet alone.
    `photo` is optional: the backdrop behind the form. `weekly: 0` means the date
    defaults to the most recent Sunday (0 = Sunday … 6 = Saturday). */
+/* `labels` is optional: renames a rating row for one format only. */
 const EXPERIENCES = [
   { key: 'build-club', name: 'Sunday Morning Build Club', url: '/build-club/', weekly: 0,
     photo: '/img/build-club/feedback-room.webp',
-    crm: 'https://smbc-crm2.manavjoshi01.workers.dev/api/feedback' },
+    crm: 'https://smbc-crm2.manavjoshi01.workers.dev/api/feedback',
+    labels: { process: 'the process' } },
   { key: 'practicals',       name: 'Practicals',            url: '/practicals/' },
   { key: 'venture-catalyst', name: 'Venture Catalyst',      url: '/venture-catalyst/' },
   { key: 'gamenight',        name: 'Thursday Mafia Night',  url: '/gamenight/', weekly: 4 },
@@ -465,6 +467,12 @@ function applyExperience(x) {
   const img = $('backdropImg');
   if (x && x.photo) { img.src = x.photo; img.style.display = ''; } else { img.removeAttribute('src'); img.style.display = 'none'; }
   setDate(x);
+  PARAMS.forEach(p => {
+    const label = (x && x.labels && x.labels[p.k]) || p.name;
+    const row = ratingsWrap.querySelector('.rate[data-k="' + p.k + '"]');
+    row.querySelector('.rate-name').textContent = label;
+    row.querySelector('.scale').setAttribute('aria-label', label);
+  });
 }
 
 if (!fromLink) {
@@ -482,6 +490,10 @@ if (!fromLink) {
     });
     wrap.appendChild(l);
   });
+  $('whichOther').addEventListener('input', () => {
+    $('wordmark').textContent = $('whichOther').value.trim();
+    $('wordmarkP').hidden = !$('whichOther').value.trim();
+  });
   $('whichField').hidden = false;
 }
 
@@ -494,10 +506,11 @@ function setDate(x) {
   const dp = qs.get('d');
   if (dp && /^\d{4}-\d{2}-\d{2}$/.test(dp)) d = new Date(dp + 'T12:00:00');
   else if (x && typeof x.weekly === 'number') d.setDate(d.getDate() - ((d.getDay() - x.weekly + 7) % 7));
+  /* a one-off with no date in its link: record none rather than guess today */
+  else { editionISO = ''; $('eyebrow').textContent = 'debrief'; return; }
   editionISO = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   $('eyebrow').textContent = MONTHS[d.getMonth()] + ' ' + d.getDate();
 }
-applyExperience(picked);
 
 /* ── the 4 rating rows. Keys stay as before so the sheet's columns line up:
    `process` now holds "the experience itself". ── */
@@ -535,6 +548,8 @@ PARAMS.forEach(p => {
   row.appendChild(lab); row.appendChild(scale); row.appendChild(ends);
   ratingsWrap.appendChild(row);
 });
+applyExperience(picked);
+
 function setRating(k, v) {
   ratings[k] = v;
   const row = ratingsWrap.querySelector('.rate[data-k="' + k + '"]');
@@ -620,9 +635,10 @@ $('fbForm').addEventListener('submit', e => {
   const when      = plans === 'yes' ? collectChips('whenChips') : '';
   const name      = $('name').value.trim();
 
-  const bundle = 'cl-feedback · ' + experience + ' · ' + editionISO
+  const form = experience_key === 'build-club' ? 'smbc-feedback' : 'cl-feedback';
+  const bundle = form + ' · ' + experience + (editionISO ? ' · ' + editionISO : '')
     + (name ? ' | ' + name : '')
-    + ' | experience ' + ratings.process + '/10, people ' + ratings.people + '/10, space and vibe ' + ratings.vibe + '/10, recommend ' + ratings.recommend + '/10'
+    + ' | ' + (form === 'smbc-feedback' ? 'process ' : 'experience ') + ratings.process + '/10, people ' + ratings.people + '/10, space and vibe ' + ratings.vibe + '/10, recommend ' + ratings.recommend + '/10'
     + (first_time ? ' | first time: ' + first_time : '')
     + (oneline ? ' | "' + oneline + '"' : '')
     + (change ? ' | change: ' + change : '')
@@ -633,7 +649,7 @@ $('fbForm').addEventListener('submit', e => {
     + (plans ? ' | plan invites: ' + plans + (when ? ' (' + when + ')' : '') : '');
 
   postRow({
-    form: experience_key === 'build-club' ? 'smbc-feedback' : 'cl-feedback',
+    form,
     experience, experience_key,
     edition: editionISO,
     name,
