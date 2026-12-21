@@ -12,11 +12,12 @@ SRC=~/chemistry-labs-site
 # reactions-door worker. Each such folder holds a .reaction file, and this script never touches it.
 # jomo/ is the JOMO application form (source ~/nothingness/form/index.html); kept like team/.
 # feedback/ is the general feedback form for every experience (made in this repo); kept like team/.
+# claude-hour/ is the Claude Hour RSVP form, 23 Dec 2026 (made in this repo); kept like team/.
 cd "$(dirname "$0")"
 git pull -q --rebase --autostash origin main
 python3 "$SRC/tools/build.py" > /dev/null
 KEEP=$(for d in */; do if [ -f "$d.reaction" ]; then printf ' ! -name %s' "${d%/}"; fi; done)
-eval "find . -mindepth 1 -maxdepth 1 ! -name .git ! -name sync.sh ! -name CNAME ! -name README.md ! -name team ! -name jomo ! -name feedback ! -name time ! -name studio ! -name 'studio-*' $KEEP -exec rm -rf {} +"
+eval "find . -mindepth 1 -maxdepth 1 ! -name .git ! -name sync.sh ! -name CNAME ! -name README.md ! -name team ! -name jomo ! -name feedback ! -name claude-hour ! -name time ! -name studio ! -name 'studio-*' $KEEP -exec rm -rf {} +"
 for d in index.html 404.html robots.txt sitemap.xml apply build-club practicals venture-catalyst calendar who-shows-up careers seat terms refunds privacy contact css fonts img; do cp -R "$SRC/$d" .; done
 mkdir -p js && cp "$SRC/js/v3.js" "$SRC/js/s.js" "$SRC/js/smbc-cities.js" "$SRC/js/practicals.js" "$SRC/js/city-wheel.js" js/
 # The date tables (js/smbc-cities.js, practicals.js, city-wheel.js) live here since 15 Dec 2026.

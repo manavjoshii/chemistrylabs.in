@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Hour | Practicals by Chemistry Labs</title>
+<meta name="description" content="8 PM, Wednesday, December 23, Vastrapur. Members only.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a2620">
+<meta name="color-scheme" content="only light">
+<meta property="og:title" content="Claude Hour | Practicals by Chemistry Labs">
+<meta property="og:description" content="8 PM, Wednesday, December 23, Vastrapur. Members only.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chemistry Labs">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://chemistrylabs.in/claude-hour/">
+<meta property="og:image" content="https://chemistrylabs.in/claude-hour/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Claude Hour, a members-only event">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon.png" type="image/png" sizes="64x64">
+<link rel="preload" href="/claude-hour/office.webp" as="image" fetchpriority="high">
+<!--
+  BRIEF
+  Reader     a member who tapped the link under the Claude Hour poster on WhatsApp. Already knows what it is; wants to say yes.
+  Tone       deadpan, warm.
+  Direction  the poster itself. Its photo is the page, and its cream bar grows into the form, standing where the desk stands.
+  Type       Helvetica Now, the site's own. The title is the poster's lettering, inside the picture.
+  Signature  sparks come off the burning desk. They burst when you RSVP.
+
+  MESSAGE  this page keeps every promise in the invite he sends (vault pairs/2026-12-21 claude hour invite message.md):
+  the date, the ₹500 cover charge, "tell us how you use it", and members only with an invite link for everyone else.
+
+  FLOW  number, checked against the CRM by the reactions-door worker (read only) as soon as ten digits are in; the full
+  name only if the number isn't found; one question; RSVP. The row lands in the rsvps tab, slug claude-hour. Then ₹500 on
+  his payment link page (~/paylink). Nothing here knows who has paid: he checks his UPI app, where the note says Claude Hour.
+  If the door is down, the page takes name and number and files the row marked unchecked, and asks for no money.
+  It closes itself when the event starts ("closes" in the config at the foot). To close it sooner, set "closed": true.
+-->
+<style>
+@font-face{font-family:"HND";src:url(/fonts/HelveticaNowDisplay-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"HND";src:url(/fonts/HelveticaNowDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"HND";src:url(/fonts/HelveticaNowDisplay-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{
+  color-scheme:only light;
+  --cream:#fffaea;--field:#fffefa;--ink:#17110d;--soft:#6d6057;--line:#d9cdb8;
+  --red:#a80f16;--red-deep:#7d090f;--carpet:#5e0608;--carpet-deep:#1f0102;
+  --text:"HND","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --edge:16px;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--carpet-deep);-webkit-text-size-adjust:100%}
+body{min-height:100svh;font:500 1.0625rem/1.4 var(--text);color:var(--ink);background:linear-gradient(var(--carpet),var(--carpet-deep));overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit;border-radius:0;-webkit-appearance:none;appearance:none}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+
+/* the picture */
+.pic{position:relative;aspect-ratio:1200/1646}
+.pic .shot{display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.pic canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.unit{position:absolute;z-index:2;top:max(16px,env(safe-area-inset-top));left:20px;display:grid;gap:6px;color:var(--cream);text-decoration:none}
+.unit b{font:900 1rem/1 var(--text);text-transform:uppercase}
+.unit img{display:block;width:46px;height:auto}
+
+/* the slab: the poster's cream bar, grown into the form */
+.slab{position:relative;z-index:1;width:min(480px,100% - var(--edge)*2);margin:-16.5% auto 0;padding:18px 20px 24px;background:var(--cream);box-shadow:0 30px 50px -26px rgba(0,0,0,.8)}
+.when{display:flex;flex-wrap:wrap;gap:0 .45em;font:700 .95rem/1.35 var(--text);text-transform:uppercase}
+.when i{font-style:normal}
+@media (max-width:479px){.when i+span+i{display:none}.when span:last-child{flex-basis:100%}}
+@media (max-width:350px){.when{font-size:.84rem}}
+.jam{margin-top:4px;color:var(--soft);line-height:1.32}
+.cover{margin-top:6px;font-weight:700;line-height:1.32}
+.body{margin-top:16px;padding-top:16px;border-top:2px solid var(--ink)}
+.fld{display:grid;gap:8px}
+.fld label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;line-height:1.25}
+.box{display:flex;align-items:center;background:var(--field);border:2px solid var(--ink);transition:border-color .25s,background .25s}
+.box:focus-within{border-color:var(--red)}
+.box input,.box textarea{flex:1;min-width:0;width:100%;border:0;outline:0;background:none;padding:14px;font-size:1.125rem;line-height:1.35}
+.box textarea{display:block;min-height:104px;resize:vertical}
+.box ::placeholder{color:var(--soft);opacity:.75}
+.cc{padding-left:14px;margin-right:-6px;font-size:1.125rem;color:var(--soft)}
+.tick{width:24px;height:24px;flex:none;margin-right:12px;opacity:0}
+.tick path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26}
+.box.ok .tick{opacity:1}
+.box.ok .tick path{stroke-dashoffset:0;transition:stroke-dashoffset .4s .05s var(--ease)}
+.box.no{border-color:var(--red)}
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .35s,visibility 0s .5s}
+.fold>div{overflow:hidden;min-height:0}
+.fold.open{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .5s var(--ease),opacity .35s .08s,visibility 0s}
+.fold .fld{padding-top:18px}
+.note{padding-top:12px;font-weight:700}
+.err{margin-top:10px;font-weight:700;line-height:1.3;color:var(--red)}
+.err:empty{display:none}
+
+.btn{scroll-margin-bottom:24px;display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:16px;padding:0 18px;border:0;background:var(--red);color:var(--cream);font:700 1.125rem/1 var(--text);text-decoration:none;cursor:pointer;transition:background .2s,transform .12s}
+.btn:hover{background:var(--red-deep)}
+.btn:active{transform:scale(.985)}
+.btn[aria-busy=true]{pointer-events:none}
+.btn[aria-busy=true] span{animation:pulse .8s infinite alternate ease-in-out}
+@keyframes pulse{to{opacity:.4}}
+.link{padding:6px 0;margin-top:12px;border:0;background:none;color:var(--ink);font:700 1rem/1.3 var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+.links{display:flex;flex-wrap:wrap;gap:0 22px}
+.h2{font:900 clamp(1.75rem,8.6vw,2.25rem)/1 var(--text);letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance}
+.p{margin-top:10px;font-size:1.125rem}
+.foot{height:max(36px,calc(env(safe-area-inset-bottom) + 24px))}
+.shake{animation:shake .42s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.slab{animation:rise .7s .1s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+
+@media (min-width:860px){
+  body{background:linear-gradient(90deg,var(--carpet-deep),var(--carpet))}
+  .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;min-height:100svh}
+  .pic{height:100svh;min-height:600px;max-width:54vw}
+  .pic .shot{object-fit:cover;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+  .slab{margin:32px auto;padding:28px 30px 30px;width:min(480px,100% - 64px)}
+  .foot{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="sr">Claude Hour, a members-only event</h1>
+  <div class="pic" id="pic">
+    <a class="unit" href="/" aria-label="Practicals by Chemistry Labs. Go to the home page"><b>Practicals</b><img src="/img/logo.svg" alt="" width="46" height="19"></a>
+    <img class="shot" src="/claude-hour/office.webp" width="1200" height="1646" alt="Someone lies across their desk with an iced coffee and a laptop, one boot in the air, while the office burns behind them.">
+    <canvas id="sparks" aria-hidden="true"></canvas>
+  </div>
+
+  <section class="slab" id="slab" aria-label="RSVP for Claude Hour">
+    <p class="when"><span>Wednesday, December 23</span><i aria-hidden="true">·</i><span>8 PM</span><i aria-hidden="true">·</i><span>Vastrapur</span></p>
+    <p class="jam" id="jam">Jam on crazy use cases of Claude and other AI tools, and take home everyone else's best ideas.</p>
+    <p class="cover">₹500 cover charge to avoid <span style="white-space:nowrap">no-shows.</span></p>
+
+    <div class="body">
+      <form id="form" novalidate>
+        <div class="fld">
+          <label for="phone">Your WhatsApp number</label>
+          <div class="box" id="bPhone"><span class="cc" id="cc" aria-hidden="true">+91</span><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" maxlength="20"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5 9-11"/></svg></div>
+        </div>
+        <div class="fold" id="foldName"><div>
+          <p class="note" id="note" role="status"></p>
+          <div class="fld">
+            <label for="name">Your full name</label>
+            <div class="box" id="bName"><input id="name" name="name" type="text" autocomplete="name" placeholder="First and last" maxlength="80"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5 9-11"/></svg></div>
+          </div>
+          <a class="link" id="notYet" href="/apply/">Not a member yet? Request an invite</a>
+        </div></div>
+        <div class="fold" id="foldWhy"><div>
+          <div class="fld">
+            <label for="why">How do you use Claude or other AI tools?</label>
+            <div class="box" id="bWhy"><textarea id="why" name="why" placeholder="Write down your first thoughts." maxlength="3000"></textarea></div>
+          </div>
+        </div></div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" id="go" type="submit"><span id="goText">Continue</span></button>
+      </form>
+
+      <div id="lost" tabindex="-1" hidden>
+        <h2 class="h2">We couldn't find you</h2>
+        <p class="p" id="lostSay"></p>
+        <a class="btn" id="invite" href="/apply/"><span>Request an invite</span></a>
+        <p class="links"><a class="link" id="wa" href="https://wa.me/917862948874" target="_blank" rel="noopener">Already a member? Message us</a><button class="link" type="button" data-reset>Try again</button></p>
+      </div>
+
+      <div id="pay" tabindex="-1" hidden>
+        <h2 class="h2">Lock your seat</h2>
+        <p class="p">Please complete the payment to lock your seat.</p>
+        <a class="btn" id="payGo" href="https://paylink.manavjoshi01.workers.dev/?a=500&amp;f=Claude%20Hour"><span>Pay ₹500</span></a>
+        <p class="p" id="paid" hidden>Already paid? There's nothing more to do.</p>
+        <p class="p">I'm excited to jam with you. See you on Wednesday 🌻</p>
+        <p class="links"><a class="link" href="/refunds/">Refunds and cancellations</a><button class="link" type="button" data-reset id="again" hidden>Not you? Start again</button></p>
+      </div>
+
+      <div id="held" tabindex="-1" hidden>
+        <h2 class="h2">Got it</h2>
+        <p class="p">Our member list isn't loading right now. We'll check your number and send you the payment link on WhatsApp.</p>
+      </div>
+
+      <div id="closed" hidden>
+        <h2 class="h2">RSVPs are closed</h2>
+        <p class="p">Thank you for wanting to come. See you at the next one.</p>
+      </div>
+    </div>
+  </section>
+  <div class="foot"></div>
+</main>
+
+<script type="application/json" id="cfg">{"slug":"claude-hour","edition":"2026-12-23","closed":false,"closes":"2026-12-23T20:00:00+05:30","pay":"https://paylink.manavjoshi01.workers.dev/?a=500&f=Claude%20Hour","door":"https://reactions-door.manavjoshi01.workers.dev","sheet":"https://script.google.com/macros/s/AKfycbyIdrCDzYTx7XQQ5l8ByaFW6FsGuSIJJvwTkN449Fhq20HrZjIYTnZpOWI4qs8-2uP5gw/exec"}</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var C = JSON.parse($('cfg').textContent), KEY = 'rsvp:' + C.slug + ':' + C.edition;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phone = $('phone'), name = $('name'), why = $('why'), go = $('go'), err = $('err');
+
+  /* who = null until the door says yes. unchecked = the door is down, so the page takes both. */
+  var who = null, unchecked = false, busy = false, tried = '';
+
+  /* ── small things ── */
+  function shake(el) { if (calm) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+  function setBusy(on) { busy = on; go.setAttribute('aria-busy', String(on)); }
+  function fold(id, open) { $(id).classList.toggle('open', open); }
+  function show(id) {
+    ['form', 'lost', 'pay', 'held', 'closed'].forEach(function (x) { $(x).hidden = x !== id; });
+    $('jam').hidden = id !== 'form';   /* they've read it; the next button matters more */
+    if (!calm && $(id).animate) $(id).animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
+  function fail(box, input, text) { err.textContent = text; box.classList.add('no'); shake(box); input.focus({ preventScroll: true }); }
+
+  /* ── the number, read the way the CRM reads it ── */
+  function digits() { return phone.value.replace(/\D/g, ''); }
+  function abroad() { return /^\s*\+/.test(phone.value) && !/^\s*\+\s*91/.test(phone.value); }
+  function ready() { var d = digits(); return abroad() ? d.length >= 8 : d.replace(/^0+|^91(?=\d{10}$)/, '').length === 10; }
+
+  function ask(path, data) {
+    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 8000);
+    return fetch(C.door + path, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data), signal: ctl.signal })
+      .then(function (r) { clearTimeout(t); if (r.status >= 500 || r.status === 429) throw new Error(r.status); return r.json(); });
+  }
+
+  function found(by) {
+    who = by;
+    (by.name ? $('bName') : $('bPhone')).classList.add('ok');
+    try { navigator.vibrate && navigator.vibrate(12); } catch (e) {}
+    $('goText').textContent = 'RSVP';
+    fold('foldWhy', true);
+    /* Put the phone keyboard away and bring the button into view, so saying yes is one tap. */
+    if (matchMedia('(pointer: coarse)').matches) { phone.blur(); name.blur(); }
+    setTimeout(function () { if (who) go.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' }); }, 520);
+  }
+  /* A changed number or name means a new person: check again before anything is sent. */
+  function unfind() {
+    who = null; err.textContent = '';
+    ['bPhone', 'bName'].forEach(function (b) { $(b).classList.remove('ok', 'no'); });
+    if (!unchecked) { $('goText').textContent = 'Continue'; fold('foldWhy', false); }
+  }
+
+  function checkPhone() {
+    if (busy) return;
+    tried = digits(); setBusy(true);
+    var sent = phone.value;
+    ask('/check', { phone: sent.trim() }).then(function (r) {
+      setBusy(false);
+      if (phone.value !== sent) return;
+      if (r.member) { fold('foldName', false); return found({ phone: sent.trim() }); }
+      $('bPhone').classList.add('no'); shake($('bPhone'));
+      $('note').textContent = "We couldn't find that number. Try your name.";
+      fold('foldName', true);
+      setTimeout(function () { name.focus({ preventScroll: true }); }, calm ? 0 : 300);
+    }).catch(doorDown);
+  }
+  function checkName() {
+    if (busy) return;
+    if (name.value.trim().length < 2) return fail($('bName'), name, 'Your full name, first.');
+    setBusy(true);
+    var sent = name.value;
+    ask('/check', { name: sent.trim() }).then(function (r) {
+      setBusy(false);
+      if (name.value !== sent) return;
+      if (r.member) return found({ name: sent.trim() });
+      lost(r.why);
+    }).catch(doorDown);
+  }
+  function lost(reason) {
+    $('lostSay').textContent = reason === 'many'
+      ? "More than one member has that name. Message us and we'll sort it out."
+      : 'This is a members-only event. If you are not a community member yet, request an invite to a Chemistry Labs experience first.';
+    $('invite').hidden = reason === 'many';
+    $('wa').href = 'https://wa.me/917862948874?text=' + encodeURIComponent("Hi, I tried to RSVP for Claude Hour and the page couldn't find me." + (name.value.trim() ? ' My name is ' + name.value.trim() + '.' : ''));
+    show('lost'); $('lost').focus({ preventScroll: true });
+  }
+  function doorDown() {
+    setBusy(false); unchecked = true;
+    $('note').textContent = ''; $('goText').textContent = 'RSVP';
+    fold('foldName', true); fold('foldWhy', true);
+  }
+
+  phone.addEventListener('input', function () {
+    $('cc').hidden = /^\s*\+/.test(phone.value);
+    unfind();
+    if (!unchecked && !abroad() && ready() && digits() !== tried) setTimeout(function () { if (ready() && !who) checkPhone(); }, 250);
+  });
+  name.addEventListener('input', unfind);
+
+  /* ── send ── */
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    err.textContent = '';
+    if (unchecked) {
+      if (!why.value.trim() && ready() && name.value.trim().length > 1) return fail($('bWhy'), why, 'Write your first thoughts.');
+      if (!ready()) return fail($('bPhone'), phone, 'A 10-digit number I can reach you on.');
+      if (name.value.trim().length < 2) return fail($('bName'), name, 'Your full name, first.');
+      setBusy(true); return direct('unchecked');
+    }
+    if (!who) {
+      if ($('foldName').classList.contains('open') && name.value.trim()) return checkName();
+      if (!ready()) return fail($('bPhone'), phone, 'A 10-digit number I can reach you on.');
+      return checkPhone();
+    }
+    if (!why.value.trim()) return fail($('bWhy'), why, 'Write your first thoughts.');
+    setBusy(true);
+    ask('/join', Object.assign({ slug: C.slug, edition: C.edition, why: why.value.trim() }, who)).then(function (r) {
+      if (r.ok) return finish();
+      setBusy(false);
+      if (r.closed) return show('closed');
+      if (r.member === false) return lost(r.why);
+      setBusy(true); direct('checked');
+    }).catch(function () { direct('checked'); });
+  });
+  why.addEventListener('input', function () { err.textContent = ''; $('bWhy').classList.remove('no'); });
+
+  /* The door could not file it: send it to the Sheet from the page, with what the page has. */
+  function direct(member) {
+    fetch(C.sheet, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ step: 'claim', slug: C.slug, edition: C.edition, name: name.value.trim(), phone: digits().slice(-10), why: why.value.trim(), status: 'new', via: 'page', member: member })
+    }).then(finish, function () { setBusy(false); err.textContent = "That didn't go through. Check your internet and tap again."; });
+  }
+
+  /* Filed. A member goes on to pay; someone the page couldn't check is never asked for money. */
+  function finish() {
+    setBusy(false);
+    var view = unchecked ? 'held' : 'pay';
+    if (!unchecked) {
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      /* A name they typed goes into the UPI note. The door never tells the page a name for a number. */
+      if (who && who.name) $('payGo').href = C.pay + '&n=' + encodeURIComponent(who.name.split(/\s+/)[0]);
+      $('again').hidden = $('paid').hidden = true;
+    }
+    show(view); $(view).focus({ preventScroll: true });
+    scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    setTimeout(burst, calm ? 0 : 350);
+  }
+  document.querySelectorAll('[data-reset]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      $('form').reset(); $('payGo').href = C.pay; tried = ''; unchecked = false; unfind(); $('cc').hidden = false; $('note').textContent = '';
+      fold('foldName', false); show('form'); phone.focus({ preventScroll: true });
+    });
+  });
+
+  var been = false; try { been = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (C.closed || Date.now() >= Date.parse(C.closes)) show('closed');
+  else if (been) { $('again').hidden = $('paid').hidden = false; show('pay'); }
+
+  /* ── sparks off the burning desk ── */
+  var cv = $('sparks'), cx = cv.getContext('2d'), W = 0, H = 0, list = [], on = false, last = 0, owed = 0;
+  function size() { var r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  function spark(big) {
+    var k = W / 390;
+    list.push({ x: W * (.54 + Math.random() * .24), y: H * (.5 + Math.random() * .14), vx: (Math.random() - .5) * (big ? 240 : 26) * k, vy: -(big ? 150 + Math.random() * 330 : 34 + Math.random() * 60) * k,
+      r: (.7 + Math.random() * (big ? 2 : 1.1)) * k, t: 0, life: big ? 1.1 + Math.random() * 1.3 : 1.6 + Math.random() * 1.8, w: Math.random() * 6.3 });
+  }
+  function frame(now) {
+    if (!on) return;
+    var dt = Math.min(.05, (now - last) / 1000 || 0); last = now; owed += dt * 11;
+    while (owed > 1) { owed--; spark(false); }
+    cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter';
+    list = list.filter(function (s) {
+      s.t += dt; if (s.t > s.life) return false;
+      s.x += (s.vx + Math.sin(s.w + s.t * 4) * 14) * dt; s.y += s.vy * dt; s.vx *= 1 - .9 * dt; s.vy *= 1 - .45 * dt;
+      var a = 1 - s.t / s.life;
+      cx.fillStyle = 'rgba(255,' + Math.round(90 + 130 * a) + ',' + Math.round(20 + 70 * a) + ',' + a.toFixed(2) + ')';
+      cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.3); cx.fill(); return true;
+    });
+    requestAnimationFrame(frame);
+  }
+  function burst() { if (!calm) for (var i = 0; i < 130; i++) spark(true); }
+  if (!calm) {
+    size(); addEventListener('resize', size);
+    new IntersectionObserver(function (es) {
+      var seen = es[es.length - 1].isIntersecting;
+      if (seen && !on) { on = true; last = performance.now(); requestAnimationFrame(frame); } else if (!seen) on = false;
+    }).observe(cv);
+  }
+})();
+</script>
+</body>
+</html>
