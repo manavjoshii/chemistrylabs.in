@@ -31,7 +31,8 @@
   Signature  sparks come off the burning desk. They burst when you RSVP.
 
   MESSAGE  this page keeps every promise in the invite he sends (vault pairs/2026-12-21 claude hour invite message.md):
-  the date, the ₹500 cover charge, "tell us how you use it", and members only with an invite link for everyone else.
+  the date, the ₹500 cover charge (on the last screen only, his call 21 Dec), "tell us how you use it", and members only
+  with an invite link for everyone else.
 
   FLOW  number, checked against the CRM by the reactions-door worker (read only) as soon as ten digits are in; the full
   name only if the number isn't found; one question; RSVP. The row lands in the rsvps tab, slug claude-hour. Then ₹500 on
@@ -75,7 +76,7 @@ button,input,textarea{font:inherit;color:inherit;border-radius:0;-webkit-appeara
 @media (max-width:479px){.when i+span+i{display:none}.when span:last-child{flex-basis:100%}}
 @media (max-width:350px){.when{font-size:.84rem}}
 .jam{margin-top:4px;color:var(--soft);line-height:1.32}
-.cover{margin-top:6px;font-weight:700;line-height:1.32}
+.cover{margin-top:10px;font-size:1.125rem;font-weight:700;line-height:1.32}
 .body{margin-top:16px;padding-top:16px;border-top:2px solid var(--ink)}
 .fld{display:grid;gap:8px}
 .fld label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;line-height:1.25}
@@ -137,7 +138,6 @@ button,input,textarea{font:inherit;color:inherit;border-radius:0;-webkit-appeara
   <section class="slab" id="slab" aria-label="RSVP for Claude Hour">
     <p class="when"><span>Wednesday, December 23</span><i aria-hidden="true">·</i><span>8 PM</span><i aria-hidden="true">·</i><span>Vastrapur</span></p>
     <p class="jam" id="jam">Jam on crazy use cases of Claude and other AI tools, and take home everyone else's best ideas.</p>
-    <p class="cover">₹500 cover charge to avoid <span style="white-space:nowrap">no-shows.</span></p>
 
     <div class="body">
       <form id="form" novalidate>
@@ -172,6 +172,7 @@ button,input,textarea{font:inherit;color:inherit;border-radius:0;-webkit-appeara
 
       <div id="pay" tabindex="-1" hidden>
         <h2 class="h2">Lock your seat</h2>
+        <p class="cover">₹500 cover charge to avoid <span style="white-space:nowrap">no-shows.</span></p>
         <p class="p">Please complete the payment to lock your seat.</p>
         <a class="btn" id="payGo" href="https://paylink.manavjoshi01.workers.dev/?a=500&amp;f=Claude%20Hour"><span>Pay ₹500</span></a>
         <p class="p" id="paid" hidden>Already paid? There's nothing more to do.</p>
@@ -181,7 +182,7 @@ button,input,textarea{font:inherit;color:inherit;border-radius:0;-webkit-appeara
 
       <div id="held" tabindex="-1" hidden>
         <h2 class="h2">Got it</h2>
-        <p class="p">Our member list isn't loading right now. We'll check your number and send you the payment link on WhatsApp.</p>
+        <p class="p">Our member list isn't loading right now. We'll check your number and send you the payment link for the ₹500 cover charge on WhatsApp.</p>
       </div>
 
       <div id="closed" hidden>
