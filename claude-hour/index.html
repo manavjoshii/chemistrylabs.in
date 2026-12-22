@@ -194,7 +194,7 @@ button,input,textarea{font:inherit;color:inherit;border-radius:0;-webkit-appeara
   <div class="foot"></div>
 </main>
 
-<script type="application/json" id="cfg">{"slug":"claude-hour","edition":"2026-12-23","closed":false,"closes":"2026-12-23T20:00:00+05:30","pay":"https://paylink.manavjoshi01.workers.dev/?a=500&f=Claude%20Hour","door":"https://reactions-door.manavjoshi01.workers.dev","sheet":"https://script.google.com/macros/s/AKfycbyIdrCDzYTx7XQQ5l8ByaFW6FsGuSIJJvwTkN449Fhq20HrZjIYTnZpOWI4qs8-2uP5gw/exec"}</script>
+<script type="application/json" id="cfg">{"slug":"claude-hour","edition":"2026-12-23","closed":false,"closes":"2026-12-23T20:00:00+05:30","pay":"https://paylink.manavjoshi01.workers.dev/?a=500&f=Claude%20Hour","door":"https://reactions-door.manavjoshi01.workers.dev","crm":"https://smbc-crm2.manavjoshi01.workers.dev/api/apply","sheet":"https://script.google.com/macros/s/AKfycbyIdrCDzYTx7XQQ5l8ByaFW6FsGuSIJJvwTkN449Fhq20HrZjIYTnZpOWI4qs8-2uP5gw/exec"}</script>
 <script>
 (function () {
   'use strict';
@@ -330,6 +330,11 @@ button,input,textarea{font:inherit;color:inherit;border-radius:0;-webkit-appeara
   /* Filed. A member goes on to pay; someone the page couldn't check is never asked for money. */
   function finish() {
     setBusy(false);
+    /* The same RSVP into the CRM, under Practicals. The Sheet stays the copy that counts if this one fails. */
+    try {
+      navigator.sendBeacon(C.crm, new Blob([JSON.stringify(Object.assign({ form: 'claudehour', date: C.edition, why: why.value.trim() },
+        who || { phone: phone.value.trim(), name: name.value.trim() }))], { type: 'text/plain' }));
+    } catch (e) {}
     var view = unchecked ? 'held' : 'pay';
     if (!unchecked) {
       try { localStorage.setItem(KEY, '1'); } catch (e) {}
