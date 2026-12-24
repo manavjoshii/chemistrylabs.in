@@ -96,7 +96,7 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21M12 3C9.5 5.6 8.2 8.7 8.2 12s1.3 6.4 3.8 9"/></svg>
           </button>
         </div>
-        <input type="text" id="fLink" inputmode="url" maxlength="200" placeholder="instagram.com/&hellip;">
+        <input type="text" id="fLink" inputmode="url" maxlength="200" placeholder="@yourhandle, or any link">
         <div class="opt2"><input type="text" id="fLink2" inputmode="url" maxlength="200" placeholder="one more"></div>
       </div><div class="pair pair--wide"><div class="fld">
         <label for="fProject">What are you building?</label>
@@ -1066,7 +1066,7 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
     { el: 'fEmail',   msg: 'An email that reaches you.', test: function (v) { return /^\S+@\S+\.\S+$/.test(v); } },
     { el: 'fGender',  msg: 'Pick one. “Prefer not to say” is a real answer.' },
     { el: 'fAge',     msg: 'Which bracket are you in?' },
-    { el: 'fLink',    msg: 'One link. Anywhere you exist.' },
+    { el: 'fLink',    msg: 'Add your Instagram handle, or any link.' },
     { el: 'fProject', msg: 'This is the one we read closest.' },
     { el: 'fWhy',     msg: 'Your honest first thoughts.' },
     { el: 'fPick',    msg: 'How did this reach you?', pick: 'found' }
@@ -1244,7 +1244,10 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
     $('dPick2').addEventListener('change', function (e) { if (e.target && e.target.value) { otherISO = e.target.value; tickOther(); } });
     var qs = new URLSearchParams(location.search), to = qs.get('to'), when = qs.get('date');
     if (qs.get('for') === 'reactions') $('toNote').style.display = '';
-    if (to === 'club' || to === 'content') {
+    /* Build Club is chosen until they choose something else. In four weeks 36 people pressed Send
+       and were stopped by this question, and 19 of them never got through (25 Dec 2026). */
+    if (to !== 'club' && to !== 'content') to = 'club';
+    {
       setTo(to);
       if (when) {
         var name = to === 'club' ? 'sunday_pick' : 'other_pick', all = [].slice.call(document.querySelectorAll('input[name="' + name + '"]'));
