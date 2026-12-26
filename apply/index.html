@@ -241,6 +241,9 @@ addEventListener('load',lift);setTimeout(lift,1000)})()</script>
     var c = window.SMBC_CITY && window.SMBC_CITY.cities ? window.SMBC_CITY.cities(iso) : null;
     return c && c.length ? c : [cityFor(iso)];
   }
+  /* A Sunday is on when the table names its city. One with no city is not
+     offered: Manav, 25 December 2026, nothing is scheduled until he says so. */
+  function isOn(iso) { return !!citiesOn(iso)[0]; }
 
   /* One writer for both halves of the tick line, so the city and the date can
      never disagree with each other or with the tile that is lit. */
@@ -862,11 +865,13 @@ addEventListener('load',lift);setTimeout(lift,1000)})()</script>
   var HORIZON = 12, SHOWN = 4;
 
   (function dates() {
-    var wrap = $('dPick');
+    var wrap = $('dPick'), offered = 0;
     for (var k = 0; k < HORIZON; k++) {
       var d = new Date(sunday); d.setDate(sunday.getDate() + 7 * k);
       if (isClosed(d)) continue;
       var iso = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      if (!isOn(iso)) continue;
+      offered++;
       /* One tile per room: a Sunday two cities share is two tiles, each
          carrying its city, so picking the date IS picking the room. */
       var rooms = citiesOn(iso);
@@ -886,7 +891,7 @@ addEventListener('load',lift);setTimeout(lift,1000)})()</script>
                         '<u>' + MONTHS[d.getMonth()].slice(0, 3) + '</u>' +
                         '<em>' + city + '</em>' +
                         '<i class="' + tone + '">' + (state || 'Open') + '</i>';
-        if (k >= SHOWN) { inp.hidden = true; lab.hidden = true; }
+        if (offered > SHOWN) { inp.hidden = true; lab.hidden = true; }
         wrap.appendChild(inp); wrap.appendChild(lab);
       }
     }
@@ -911,7 +916,7 @@ addEventListener('load',lift);setTimeout(lift,1000)})()</script>
     fll.setAttribute('for', 'dFluid');
     fll.innerHTML = '<b>Any</b><u>Sunday</u><em>I&rsquo;m date fluid</em><i class="plain">Open</i>';
     wrap.appendChild(fl); wrap.appendChild(fll);
-    wrap.appendChild(more);
+    if (offered > SHOWN) wrap.appendChild(more);
     if (!wrap.querySelector('input:checked')) {
       var first = wrap.querySelector('input:not(:disabled)');
       if (first) { first.checked = true; chosenISO = first.value; setTick(chosenISO); }
@@ -959,12 +964,19 @@ addEventListener('load',lift);setTimeout(lift,1000)})()</script>
      against a Sunday and its automated messages print that Sunday, so a blank
      one would send an invite with no date in it. A fluid applicant goes on the
      first open Sunday in their own city, else the first open Sunday at all,
-     and date_fluid=yes tells him they would take any other. */
+     and date_fluid=yes tells him they would take any other.
+
+     WHEN NO SUNDAY IS ON they go on the last Sunday that ran. The CRM lists
+     them under Bring back, by city, and sends them nothing. A blank date would
+     save the person but show them on no screen, and the next Sunday on the
+     calendar would be a room that is not happening. */
   function fluidSunday(home) {
     var open = Array.prototype.filter.call(document.querySelectorAll('input[name="sunday_pick"]'),
       function (i) { return i.value !== 'fluid' && !i.disabled; });
     for (var i = 0; i < open.length; i++) if (home && cityFor(open[i].value) === home) return open[i].value;
-    return open.length ? open[0].value : sundayISO;
+    if (open.length) return open[0].value;
+    var T = window.SMBC_CITY, today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+    return isOn(sundayISO) ? sundayISO : (T && T.lastRun && T.lastRun(today)) || sundayISO;
   }
 
   /* ── voice typing ── */
@@ -1099,6 +1111,9 @@ addEventListener('load',lift);setTimeout(lift,1000)})()</script>
      The saved answers are never shown. Anybody can type somebody else's
      number, and this page must not read out who they are. */
   var KNOWN = false;
+  /* The short form books a real Sunday. With none on, a known number gets the
+     full form, where Any Sunday can be sent. */
+  function hasSunday() { return !!document.querySelector('input[name="sunday_pick"]:not([value="fluid"])'); }
   function aSunday() {
     if (chosenISO !== 'fluid') return;
     var first = document.querySelector('input[name="sunday_pick"]:not([value="fluid"]):not(:disabled)');
@@ -1126,7 +1141,7 @@ addEventListener('load',lift);setTimeout(lift,1000)})()</script>
     }
     /* Somebody already writing their answers keeps the form they are writing in. */
     function writing() { return ['fLink', 'fProject'].some(function (id) { return $(id).value.trim(); }); }
-    function apply(n) { if (n === whole()) setKnown(!!answers[n] && !writing()); }
+    function apply(n) { if (n === whole()) setKnown(!!answers[n] && !writing() && (TO !== 'club' || hasSunday())); }
     function look() {
       var n = whole();
       if (n === last) return;
@@ -1203,6 +1218,7 @@ addEventListener('load',lift);setTimeout(lift,1000)})()</script>
     $('dFld').style.display = ''; $('checks').style.display = '';
     if (club) { $('tickOther').style.display = 'none'; $('tickFixed').style.display = ''; if (KNOWN) aSunday(); setTick(chosenISO); }
     else { buildOther(); tickOther(); }
+    if (KNOWN && club && !hasSunday()) setKnown(false);
     if (KNOWN) sayKnown();
   }
   function sendOther(data, waURL) {
@@ -1242,6 +1258,8 @@ addEventListener('load',lift);setTimeout(lift,1000)})()</script>
       if (when) {
         var name = to === 'club' ? 'sunday_pick' : 'other_pick', all = [].slice.call(document.querySelectorAll('input[name="' + name + '"]'));
         var hit = all.filter(function (i) { return i.value === when; })[0] || all.filter(function (i) { return i.value.split('@')[0] === when; })[0];
+        /* a link to a Sunday that is not on lands on Any Sunday */
+        if (!hit && to === 'club' && when > sundayISO) hit = $('dFluid');
         if (hit) {
           if (hit.hidden) { var more = document.querySelector('.more-d'); if (more) more.click(); }
           if (!hit.disabled) { hit.checked = true; try { hit.dispatchEvent(new Event('change', { bubbles: true })); } catch (err) {} }
