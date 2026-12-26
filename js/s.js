@@ -1,6 +1,7 @@
 /* What people do on chemistrylabs.in. Sends to the collector in ~/chemistry-labs-signal.
    Never reads what anyone types. The one exception is the phone number on an application,
-   which the collector turns into a keyed hash and never stores.
+   which the collector turns into a keyed hash and never stores. Which experience is ticked on the
+   apply form is kept too (26 Dec 2026), because it is a choice of ours and says nothing about them.
    Open any page with ?cl-me=1 to switch this off on your own device, ?cl-me=0 to undo. */
 (function () {
   var GA = 'G-L1BGC45RJ5';  // Google Analytics measurement ID
@@ -173,24 +174,25 @@
   /* Forms. Field names and timing only. */
   var began = {}, lastField = {}, entered = {}, applied = false, tried = 0;
   function fname(el) { return el.type === 'radio' ? el.name : el.id || el.name || el.tagName.toLowerCase(); }
+  function want(form) { var r = form && form.querySelector('input[name=to]:checked'); return r ? r.value : ''; }
   function fid(el) { var f = el.closest('form'); return f ? (f.id || f.getAttribute('name') || 'form') : ''; }
   addEventListener('focusin', function (ev) {
     var f = fid(ev.target); if (!f || !ev.target.matches('input,select,textarea')) return;
-    if (!began[f]) { began[f] = 1; send('form_start', { f: f, first: fname(ev.target) }); }
+    if (!began[f]) { began[f] = 1; send('form_start', { f: f, first: fname(ev.target), to: want(ev.target.closest('form')) }); }
     lastField[f] = fname(ev.target); entered[fname(ev.target)] = Date.now();
   });
   addEventListener('focusout', function (ev) {
     var f = fid(ev.target); if (!f || !ev.target.matches('input,select,textarea')) return;
     var name = fname(ev.target), t = entered[name] ? Date.now() - entered[name] : 0;
     var el = ev.target, filled = el.type === 'checkbox' || el.type === 'radio' ? el.checked : !!el.value;
-    send('field', { f: f, field: name, filled: filled ? 1 : 0, ms: t });
+    send('field', { f: f, field: name, filled: filled ? 1 : 0, ms: t, to: want(el.closest('form')) });
   });
   addEventListener('submit', function (ev) {
     var form = ev.target; var f = form.id || 'form'; tried++;
-    send('form_try', { f: f, n: tried });
+    send('form_try', { f: f, n: tried, to: want(form) });
     setTimeout(function () {
       var bad = [].map.call(form.querySelectorAll('.bad,[aria-invalid=true]'), function (b) { return b.id || b.name || classOf(b); });
-      if (bad.length && !applied) send('form_bad', { f: f, bad: bad.slice(0, 12) });
+      if (bad.length && !applied) send('form_bad', { f: f, bad: bad.slice(0, 12), to: want(form) });
     }, 120);
   }, true);
 

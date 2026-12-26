@@ -43,10 +43,11 @@
 
   /* The cities he has announced or talked about, and no others. Today that
      is the Build Club tour (Jaipur, Mumbai, Jodhpur, Ahmedabad), Surat from
-     4 October, and the two the calendar lists as TBA (Hyderabad, Pune).
+     4 October, Vadodara from 6 December, and the two the calendar lists as
+     TBA (Hyderabad, Pune).
      Alphabetical, so the wheel is predictable. A new city goes in when it
      is announced, not before. */
-  var CITIES = ['Ahmedabad', 'Hyderabad', 'Jaipur', 'Jodhpur', 'Mumbai', 'Pune', 'Surat'];
+  var CITIES = ['Ahmedabad', 'Hyderabad', 'Jaipur', 'Jodhpur', 'Mumbai', 'Pune', 'Surat', 'Vadodara'];
   var OTHER = 'Somewhere else';
   var ROWS = CITIES.concat(OTHER);
   var TILT = 58;          // degrees a row rolls away per row from the line

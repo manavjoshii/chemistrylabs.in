@@ -3,7 +3,7 @@
 <title>Request an invite | Chemistry Labs</title><meta name="description" content="One form for every Chemistry Labs experience."><meta name="theme-color" content="#100d09">
 <link rel="canonical" href="https://chemistrylabs.in/apply/"><meta property="og:url" content="https://chemistrylabs.in/apply/"><meta property="og:title" content="Request an invite | Chemistry Labs"><meta property="og:description" content="One form for every Chemistry Labs experience."><meta property="og:type" content="website"><meta property="og:site_name" content="Chemistry Labs"><meta property="og:locale" content="en_IN"><meta property="og:image" content="https://chemistrylabs.in/img/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Request an invite | Chemistry Labs"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="/img/favicon.png" type="image/png" sizes="64x64"><link rel="preload" href="/fonts/HelveticaNowDisplay-Black.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/img/things/flask-sm.webp" as="image">
-<link rel="stylesheet" href="/css/v3.css"><link rel="stylesheet" href="/css/forms.css?v=6cd410cb">
+<link rel="stylesheet" href="/css/v3.css"><link rel="stylesheet" href="/css/forms.css?v=d50794fd">
 <style>.curtain{position:fixed;inset:0;z-index:200;background:#17823f;color:#fdf8f0;display:grid;place-items:center;--r:0px;-webkit-mask:radial-gradient(circle at 50% calc(50% - 15vh),transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at 50% calc(50% - 15vh),transparent var(--r),#000 calc(var(--r) + 1px));animation:curtainGone .01s 5s forwards}
 .curtain-late .curtain{opacity:0;animation:curtainShow .15s .5s forwards,curtainGone .01s 5s forwards}
 .curtain__logo{position:absolute;left:clamp(26px,6vw,96px);top:clamp(12px,2vh,20px);width:clamp(92px,9.2vw,136px)}
@@ -48,97 +48,51 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
 </svg></a><nav class="tabs" aria-label="Pages"><a href="/build-club/" data-tab="/build-club/" style="--c:var(--sun);--t:var(--ink)"><img class="tabs__e" src="/img/emoji/sun.webp" alt="" width="56" height="56" draggable="false"><span>Build Club</span></a><a href="/practicals/" data-tab="/practicals/" style="--c:var(--pink);--t:var(--ink)"><img class="tabs__e" src="/img/emoji/sunflower.webp" alt="" width="56" height="56" draggable="false"><span>Practicals</span></a><a href="/#reactions" data-tab="/#reactions" style="--c:var(--sky);--t:var(--ink)"><img class="tabs__e" src="/img/emoji/party.webp" alt="" width="56" height="56" draggable="false"><span>Reactions</span></a><a href="/venture-catalyst/" data-tab="/venture-catalyst/" style="--c:var(--copper);--t:var(--paper)"><img class="tabs__e" src="/img/emoji/rocket.webp" alt="" width="56" height="56" draggable="false"><span>Venture Catalyst</span></a><a href="/calendar/" data-tab="/calendar/" style="--c:var(--paper);--t:var(--ink)"><img class="tabs__e" src="/img/emoji/calendar.webp" alt="" width="56" height="56" draggable="false"><span>Calendar</span></a></nav>
 <main><section class="sec sec--ink apply" id="apply"><div class="ask-sheet"><h1 class="lg" id="askHead">Tell us what you're building.</h1>
 <p class="ask__for">We built these rooms for people who are serious about what they want to do.</p>
-    <!-- COMING AGAIN. Somebody who has been in the room does not fill this in
-         twice: name, number, a Sunday, the two ticks. The CRM knows the rest. -->
-    <p class="again-line" id="againLine">
-      <span id="againSay">Been to one before? You don't need to fill all this in again.</span>
-      <button type="button" class="again-btn" id="againBtn">Just pick a Sunday</button>
-    </p>
+    
 
     <form class="form oneform" id="f" novalidate>
+<section class="grp grp--you"><h3 class="grp__h">About you</h3><div class="grp__b"><div class="duo"><div class="fld">
+          <label for="fPhone">WhatsApp number</label>
+          <input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="98765 43210">
+          <p class="hint hint--under">Your invite comes here.</p>
+        </div><div class="fld">
+          <label for="fName">Name</label>
+          <input type="text" id="fName" autocomplete="name" maxlength="60" placeholder="your name">
+        </div></div><p class="known-line" id="knownLine" role="status"></p></div></section>
 <section class="grp grp--when"><h3 class="grp__h">What and when</h3><div class="grp__b"><div class="fld keep" id="toFld"><span class="lbl" id="lblTo">What do you want to come to?</span><div class="pick" id="toPick" role="radiogroup" aria-labelledby="lblTo"><input type="radio" name="to" id="to_club" value="club"><label for="to_club">Sunday Morning Build Club</label><input type="radio" name="to" id="to_content" value="content"><label for="to_content">Founder Content</label></div><p class="hint" id="toNote" style="display:none">Reactions opens after your first experience. Pick one to start.</p></div><div class="fld keep" id="dFld">
         <span class="lbl" id="lblD">Which Sunday?</span>
         <div class="pick pick-d" id="dPick" role="radiogroup" aria-labelledby="lblD"></div><div class="pick pick-d" id="dPick2" role="radiogroup" aria-labelledby="lblD" style="display:none"></div>
       </div><p class="nudge"><q>Worth cancelling a family lunch with the cousins I love btw!</q> <span>A personal care founder, Ahmedabad</span></p></div></section>
-<section class="grp grp--you"><h3 class="grp__h">About you</h3><div class="grp__b"><div class="duo">
-        <div class="fld">
-          <label for="fName">Name</label>
-          <input type="text" id="fName" autocomplete="name" maxlength="60" placeholder="your name">
-        </div>
-        <div class="fld">
-          <label for="fPhone">Contact number</label>
-          <input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="98765 43210">
-        </div>
-      </div><div class="pair"><div class="fld">
-        <label for="fEmail">Email</label>
-        <input type="email" id="fEmail" autocomplete="email" maxlength="120" placeholder="you@example.com">
-      </div><div class="fld">
+<section class="grp grp--more"><h3 class="grp__h">Your details</h3><div class="grp__b"><div class="fld">
         <label for="fCity">City you live in</label>
         <input type="text" id="fCity" data-city-wheel maxlength="60" placeholder="pick your city">
-      </div></div><div class="pair"><div class="fld"><label for="fGender">Gender</label><select id="fGender" required><option value="">Choose</option><option value="Woman">Woman</option><option value="Man">Man</option><option value="Transgender">Transgender</option><option value="Other">Other</option><option value="Prefer not to say">Prefer not to say</option></select></div><div class="fld"><label for="fAge">Age</label><select id="fAge" required><option value="">Choose</option><option value="Under 18">Under 18</option><option value="18-21">18&ndash;21</option><option value="22-26">22&ndash;26</option><option value="27-34">27&ndash;34</option><option value="35-44">35&ndash;44</option><option value="45+">45+</option></select></div></div></div></section>
+      </div><div class="pair"><div class="fld"><label for="fGender">Gender</label><select id="fGender" required><option value="">Choose</option><option value="Woman">Woman</option><option value="Man">Man</option><option value="Transgender">Transgender</option><option value="Other">Other</option><option value="Prefer not to say">Prefer not to say</option></select></div><div class="fld"><label for="fAge">Age</label><select id="fAge" required><option value="">Choose</option><option value="Under 18">Under 18</option><option value="18-21">18&ndash;21</option><option value="22-26">22&ndash;26</option><option value="27-34">27&ndash;34</option><option value="35-44">35&ndash;44</option><option value="45+">45+</option></select></div></div></div></section>
 <section class="grp grp--work"><h3 class="grp__h">Your work</h3><div class="grp__b"><div class="fld">
-        <label for="fLink">Social link</label>
-        <p class="hint">Share a public profile or website so we can see what you&rsquo;re building.</p>
-        <div class="socials" aria-label="tap one to start the link">
-          <button type="button" class="soc" data-base="instagram.com/" aria-label="Instagram">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg>
-          </button>
-          <button type="button" class="soc" data-base="linkedin.com/in/" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 8v.1M12 17v-4a2.2 2.2 0 0 1 4.4 0v4"/></svg>
-          </button>
-          <button type="button" class="soc" data-base="x.com/" aria-label="X">
-            <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>
-          </button>
-          <button type="button" class="soc" data-base="youtube.com/@" aria-label="YouTube">
-            <svg viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" stroke="none" d="M2 9a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z M10 9.2v5.6l4.8-2.8z"/></svg>
-          </button>
-          <button type="button" class="soc" data-base="" aria-label="Your website">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21M12 3C9.5 5.6 8.2 8.7 8.2 12s1.3 6.4 3.8 9"/></svg>
-          </button>
-        </div>
-        <input type="text" id="fLink" inputmode="url" maxlength="200" placeholder="@yourhandle, or any link">
-        <div class="opt2"><input type="text" id="fLink2" inputmode="url" maxlength="200" placeholder="one more"></div>
-      </div><div class="pair pair--wide"><div class="fld">
-        <label for="fProject">What are you building?</label>
+        <label for="fProject">What are you building, and what do you want from the room?</label>
         
         <div class="talk-wrap">
-          <textarea id="fProject" maxlength="600" placeholder="In your own words."></textarea>
+          <textarea id="fProject" maxlength="600" placeholder="Two or three lines is plenty."></textarea>
           <button type="button" class="mic" data-for="fProject" hidden aria-label="speak your answer">
             <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
           </button>
         </div>
-      </div><div class="fld">
-        <label for="fWhy">Why do you want to attend?</label>
-        <div class="talk-wrap">
-          <textarea id="fWhy" maxlength="600" placeholder="Write your honest first thoughts."></textarea>
-          <button type="button" class="mic" data-for="fWhy" hidden aria-label="speak your answer">
-            <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
-          </button>
-        </div>
-      </div></div><div class="fld">
-        <span class="lbl" id="lblF">How did you find us?</span>
-        <div class="pick" id="fPick" role="radiogroup" aria-labelledby="lblF">
-          <input type="radio" name="found" id="s1" value="Instagram"><label for="s1">Instagram</label>
-          <input type="radio" name="found" id="s2" value="LinkedIn"><label for="s2">LinkedIn</label>
-          <input type="radio" name="found" id="s3" value="A friend"><label for="s3">A friend</label>
-          <input type="radio" name="found" id="s6" value="A community member"><label for="s6">A community member</label>
-          <input type="radio" name="found" id="s4" value="Chemistry Labs"><label for="s4">Chemistry Labs</label>
-          <input type="radio" name="found" id="s5" value="Somewhere else"><label for="s5">Somewhere else</label>
-        </div>
-        <div class="opt2" id="refWho" hidden>
-          <input type="text" id="fRef" maxlength="60" placeholder="their name, and we&rsquo;ll thank them">
-        </div>
-      </div></div></section>
+      </div><div class="pair pair--wide"><div class="fld">
+        <label for="fLink">Your Instagram, or any link to your work</label>
+        <p class="hint" id="linkHint">The more links, the better. Keep them public: we can&rsquo;t say yes to a profile we can&rsquo;t open.</p>
+        <input type="text" id="fLink" aria-describedby="linkHint" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="url" maxlength="200" placeholder="@yourhandle">
+        <input type="text" id="fLink2" class="more-link" inputmode="url" maxlength="200" placeholder="another link" aria-label="Another link (optional)" autocapitalize="none" autocorrect="off" spellcheck="false" hidden>
+        <input type="text" id="fLink3" class="more-link" inputmode="url" maxlength="200" placeholder="another link" aria-label="Another link (optional)" autocapitalize="none" autocorrect="off" spellcheck="false" hidden>
+        <input type="text" id="fLink4" class="more-link" inputmode="url" maxlength="200" placeholder="another link" aria-label="Another link (optional)" autocapitalize="none" autocorrect="off" spellcheck="false" hidden>
+        <input type="text" id="fLink5" class="more-link" inputmode="url" maxlength="200" placeholder="another link" aria-label="Another link (optional)" autocapitalize="none" autocorrect="off" spellcheck="false" hidden>
+        
+      </div><div class="fld"><label for="fPick">How did you find us?</label><select id="fPick" required><option value="">Choose</option><option value="Instagram">Instagram</option><option value="LinkedIn">LinkedIn</option><option value="A friend">A friend</option><option value="A community member">A community member</option><option value="Chemistry Labs">Chemistry Labs</option><option value="Somewhere else">Somewhere else</option></select><div class="opt2" id="refWho" hidden>
+          <input type="text" id="fRef" maxlength="60" placeholder="their name (optional)">
+        </div></div></div></div></section>
 <section class="grp grp--send"><h3 class="grp__h">Confirm</h3><div class="grp__b"><div class="nudge nudge--room"><p class="score"><b>9.5</b></p><p class="score__say">out of 10 people said they would recommend it to someone they love.</p><a href="/build-club/#people" target="_blank" rel="noopener">What kind of people attend &rarr;</a></div><div class="checks" id="checks">
         <label class="check">
           <input type="checkbox" id="cOk">
           <span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6 12 13.5 4"/></svg></span>
-          <span id="tickFixed"><span id="tickIn">I am in <b id="tickCity">the city</b> on </span><span id="tickCan" style="display:none">I can make </span><b id="tickDate">Sunday</b></span><span id="tickFluid" style="display:none">I can make any Sunday<span id="tickFluidIn"> in <b id="tickFluidCity"></b></span></span><span id="tickOther" style="display:none"></span>
-        </label>
-        <label class="check">
-          <input type="checkbox" id="cFee">
-          <span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6 12 13.5 4"/></svg></span>
-          <span id="feeClub">I know the fee is &#8377;<b id="tickFee">1499</b>, paid after I'm invited</span><span id="feeOther" style="display:none">I know Venture Catalyst is paid in a fee or in equity, agreed when we talk</span>
+          <span><span id="tickFixed"><span id="tickIn">I am in <b id="tickCity">the city</b> on </span><span id="tickCan" style="display:none">I can make </span><b id="tickDate">Sunday</b></span><span id="tickFluid" style="display:none">I can make any Sunday<span id="tickFluidIn"> in <b id="tickFluidCity"></b></span></span><span id="tickOther" style="display:none"></span><span id="feeClub">, and I know the fee is &#8377;<b id="tickFee">1499</b>, paid after I'm invited</span><span id="feeOther" style="display:none">, and I know Venture Catalyst is paid in a fee or in equity, agreed when we talk</span></span>
         </label>
       </div><div class="send"><button class="cta" type="submit" id="sendBtn">Send request <span class="arw">&rarr;</span></button></div><p class="form-note" id="note" role="status"></p></div></section>
 <input type="text" name="website" id="fHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
@@ -1016,16 +970,6 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
     return open.length ? open[0].value : sundayISO;
   }
 
-  /* ── social prefill ── */
-  Array.prototype.forEach.call(document.querySelectorAll('.soc'), function (btn) {
-    btn.addEventListener('click', function () {
-      var base = btn.getAttribute('data-base'), l1 = $('fLink'), l2 = $('fLink2');
-      var target = (!l1.value.trim() || l1 === document.activeElement) ? l1 : (!l2.value.trim() ? l2 : l1);
-      target.value = base; target.focus();
-      target.setSelectionRange(target.value.length, target.value.length);
-    });
-  });
-
   /* ── voice typing ── */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (SR) {
@@ -1050,26 +994,18 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
 
   /* ── "a friend" / "a community member" opens a box for their name ── */
   var NAMED_REF = { 'A friend': 1, 'A community member': 1 };
-  Array.prototype.forEach.call(document.querySelectorAll('input[name="found"]'), function (r) {
-    r.addEventListener('change', function () {
-      var named = !!NAMED_REF[r.value];
-      $('refWho').hidden = !named;
-      if (named) $('fRef').focus();
-    });
-  });
+  $('fPick').addEventListener('change', function () { $('refWho').hidden = !NAMED_REF[this.value]; });
 
   /* ── submit ── */
   var FLDS = [
-    { el: 'toPick', pick: 'to', msg: 'Pick what you want to come to.' },
-    { el: 'fName',    msg: 'Your name first.' },
-    { el: 'fPhone',   msg: 'A number we can reach you on. The invite has nowhere to land without it.', test: function (v) { return v.replace(/\D/g, '').length >= 10; } },
-    { el: 'fEmail',   msg: 'An email that reaches you.', test: function (v) { return /^\S+@\S+\.\S+$/.test(v); } },
+    { el: 'fPhone', first: true, msg: 'A number we can reach you on. The invite has nowhere to land without it.', test: function (v) { return v.replace(/\D/g, '').length >= 10; } },
+    { el: 'fName', first: true, msg: 'Your name.' },
+    { el: 'toPick', first: true, pick: 'to', msg: 'Pick what you want to come to.' },
     { el: 'fGender',  msg: 'Pick one. “Prefer not to say” is a real answer.' },
     { el: 'fAge',     msg: 'Which bracket are you in?' },
-    { el: 'fLink',    msg: 'Add your Instagram handle, or any link.' },
     { el: 'fProject', msg: 'This is the one we read closest.' },
-    { el: 'fWhy',     msg: 'Your honest first thoughts.' },
-    { el: 'fPick',    msg: 'How did this reach you?', pick: 'found' }
+    { el: 'fLink',    msg: 'Add your Instagram handle, or any link.' },
+    { el: 'fPick',    msg: 'Pick one.' }
   ];
   /* ── COMING AGAIN ───────────────────────────────────────────────────────
      One switch, for registered numbers only (his ruling, 25 Oct 2026). The
@@ -1078,19 +1014,6 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
      somebody it has seen in a room goes straight to a yes, anybody else
      waits for Manav. */
   var AGAIN_API = 'https://smbc-crm2.manavjoshi01.workers.dev/api/again';
-  $('againBtn').addEventListener('click', function () {
-    var on = !$('f').classList.contains('again');
-    $('f').classList.toggle('again', on);
-    $('askHead').textContent = on ? 'Good to have you back.' : 'Tell us what you\u2019re building.';
-    $('againSay').textContent = on ? 'Use the number you came with last time.' : 'Been to one before? You don\u2019t need to fill all this in again.';
-    $('againBtn').textContent = on ? 'First time? Fill in the full form' : 'Just pick a Sunday';
-    if (on && chosenISO === 'fluid') {
-      var first = document.querySelector('input[name="sunday_pick"]:not([value="fluid"]):not(:disabled)');
-      if (first) { first.checked = true; chosenISO = first.value; setTick(chosenISO); }
-    }
-    $('note').classList.remove('on');
-    $('fName').focus({ preventScroll: true });
-  });
   function sendAgain() {
     var note = $('note');
     note.classList.remove('on');
@@ -1105,7 +1028,7 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
       $(bad[0]).scrollIntoView({ block: 'center', behavior: 'smooth' });
       return;
     }
-    if (!$('cOk').checked || !$('cFee').checked) { note.textContent = 'Tick both boxes if they\u2019re true.'; note.classList.add('on'); return; }
+    if (!$('cOk').checked) return unticked();
     if ($('fHp').value) return;
     $('sendBtn').disabled = true;
     $('sendBtn').textContent = 'Sending\u2026';
@@ -1126,11 +1049,10 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
                   fee_ok: 'yes', fee: String((window.SMBC_CITY && window.SMBC_CITY.priceAt(isoOf(chosenISO))) || 1499) };
       try { navigator.sendBeacon(ENDPOINT, new URLSearchParams(row)); } catch (e) {}
       var d = new Date(isoOf(chosenISO) + 'T00:00:00Z');
-      var waText = 'Hey, I have been to Sunday Morning Build Club before and I\u2019d like to come again - ' +
+      var waText = 'Hey, I have requested an invite to Sunday Morning Build Club - ' +
         d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()].slice(0, 3) + ' - ' + city;
       var waURL = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waText);
       $('f').style.display = 'none';
-      $('againLine').style.display = 'none';
       $('sentWaLink').href = waURL;
       $('sent').classList.add('on');
       window.location.href = waURL;
@@ -1147,7 +1069,7 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
         if (done) return;
         done = true; clearTimeout(timer);
         out = out || {};
-        if (out.unknown) return refuse('fPhone', 'We can\u2019t find this number. Try the one you used last time, or fill in the full form.');
+        if (out.unknown) { setKnown(false); return refuse('fPhone', 'We can\u2019t find this number, so we need the rest of the form.'); }
         if (out.full) return refuse('dPick', 'That Sunday is full. Pick another one.');
         if (out.error === 'sunday') return refuse('dPick', 'Pick another Sunday.');
         if (out.error === 'phone') return refuse('fPhone', 'The number you came with.');
@@ -1165,6 +1087,73 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
   var FC_FEE = '1999', VC_TERMS = 'Fee or equity, agreed after pick';
   var ONE_TODAY = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
   var CRM_APPLY = 'https://smbc-crm2.manavjoshi01.workers.dev/api/apply';
+
+  /* ── A NUMBER WE ALREADY HAVE (26 Dec 2026) ────────────────────────────
+     His words: "when the phone number matches, everything should get filled
+     easily, so the extra link at the top is not needed." The number is the
+     first field. Once it is whole, the page asks the CRM whether it is on
+     file, and if so the questions it has already answered go away.
+
+     The question is the coming-again door with no Sunday in it: a number on
+     file is told "sunday", one it has never had is told "unknown", and nothing
+     is written, because a booking needs a real Sunday (takeAgain, src/again.js
+     in the CRM). Any other answer, or none, leaves the full form as it was.
+
+     The saved answers are never shown. Anybody can type somebody else's
+     number, and this page must not read out who they are. */
+  var KNOWN = false;
+  function aSunday() {
+    if (chosenISO !== 'fluid') return;
+    var first = document.querySelector('input[name="sunday_pick"]:not([value="fluid"]):not(:disabled)');
+    if (first) { first.checked = true; chosenISO = first.value; }
+  }
+  function sayKnown() {
+    $('knownLine').textContent = !KNOWN ? '' : 'Good to have you back. We have your details, so just pick ' + (TO === 'content' ? 'a date' : 'your Sunday') + '. First time here? Check your number.';
+  }
+  function setKnown(on) {
+    if (on === KNOWN) return;
+    KNOWN = on;
+    $('f').classList.toggle('known', on);
+    if (on) {
+      if (TO === 'club') { aSunday(); setTick(chosenISO); }
+      [].forEach.call($('f').querySelectorAll('.bad'), function (b) { b.classList.remove('bad'); });
+      $('note').classList.remove('on'); $('note').textContent = '';
+    }
+    sayKnown();
+  }
+  (function knownNumber() {
+    var answers = {}, last = '';
+    function whole() {
+      var d = $('fPhone').value.replace(/\D/g, '').replace(/^0+/, '');
+      return d.length === 10 ? '91' + d : /^91\d{10}$/.test(d) ? d : '';
+    }
+    /* Somebody already writing their answers keeps the form they are writing in. */
+    function writing() { return ['fLink', 'fProject'].some(function (id) { return $(id).value.trim(); }); }
+    function apply(n) { if (n === whole()) setKnown(!!answers[n] && !writing()); }
+    function look() {
+      var n = whole();
+      if (n === last) return;
+      last = n; setKnown(false);
+      if (!n) return;
+      if (n in answers) return apply(n);
+      try {
+        fetch(AGAIN_API, { method: 'POST', body: JSON.stringify({ phone: n, sunday: '' }) })
+          .then(function (r) { return r.json(); })
+          .then(function (out) { answers[n] = !!out && out.ok === false && out.error === 'sunday'; apply(n); })
+          .catch(function () { /* the full form is the safe state */ });
+      } catch (e) {}
+    }
+    $('fPhone').addEventListener('input', look);
+    $('fPhone').addEventListener('change', look);
+    setTimeout(look, 0);   // a browser that puts the number back after a reload fires no event
+  })();
+
+  /* The one tick. A missing one goes red, so the eye finds it and the tracker counts it. */
+  function unticked() {
+    $('cOk').classList.add('bad');
+    $('note').textContent = 'Tick this if it\u2019s true.'; $('note').classList.add('on');
+    $('checks').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
 
   function otherTile(w, id, value, inner) {
     var i = document.createElement('input'); i.type = 'radio'; i.name = 'other_pick'; i.id = id; i.value = value;
@@ -1209,19 +1198,19 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
     document.documentElement.setAttribute('data-to', v);
     $('to_' + v).checked = true;
     var club = v === 'club';
-    if (!club && $('f').classList.contains('again')) $('againBtn').click();
-    $('againLine').style.display = club ? '' : 'none';
     $('dPick').style.display = club ? '' : 'none';
     $('dPick2').style.display = club ? 'none' : '';
     $('lblD').textContent = club ? 'Which Sunday?' : v === 'content' ? 'Which date?' : 'Which month would you start?';
     $('feeClub').style.display = v === 'catalyst' ? 'none' : '';
     $('feeOther').style.display = v === 'catalyst' ? '' : 'none';
     $('dFld').style.display = ''; $('checks').style.display = '';
-    if (club) { $('tickOther').style.display = 'none'; $('tickFixed').style.display = ''; setTick(chosenISO); }
+    if (club) { $('tickOther').style.display = 'none'; $('tickFixed').style.display = ''; if (KNOWN) aSunday(); setTick(chosenISO); }
     else { buildOther(); tickOther(); }
+    if (KNOWN) sayKnown();
   }
   function sendOther(data, waURL) {
     var fluid = otherISO === 'fluid', waText;
+    if (KNOWN) data.returning = 'yes';
     data.date = fluid ? '' : otherISO; data.date_fluid = fluid ? 'yes' : ''; data.fee_ok = 'yes';
     if (TO === 'content') {
       data.form = 'contentlab'; data.slug = 'contentlab'; data.city = FC_RUN.city || 'Ahmedabad'; data.fee = FC_FEE;
@@ -1239,7 +1228,7 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
     return { data: data, waURL: 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waText) };
   }
   (function oneForm() {
-    $('dFld').style.display = 'none'; $('checks').style.display = 'none'; $('againLine').style.display = 'none';
+    $('dFld').style.display = 'none'; $('checks').style.display = 'none';
     $('toPick').addEventListener('change', function (e) { if (e.target && e.target.name === 'to') setTo(e.target.value); });
     $('dPick2').addEventListener('change', function (e) { if (e.target && e.target.value) { otherISO = e.target.value; tickOther(); } });
     var qs = new URLSearchParams(location.search), to = qs.get('to'), when = qs.get('date');
@@ -1278,6 +1267,7 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
         return;
       }
       line.textContent = note.textContent;
+      if (bad.type === 'checkbox') bad = bad.closest('label');
       if (bad.nextSibling !== line) bad.insertAdjacentElement('afterend', line);
       /* only when it changes: classList.add writes the attribute even when the
          class is already there, and that would wake this observer forever */
@@ -1290,15 +1280,26 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
       if (host && (e.type === 'change' || (t.value || '').trim())) host.classList.remove('bad');
       if (form.querySelector('.bad')) { place(); return; }
       if (host) return clear();
-      if (t && t.type === 'checkbox' && note.classList.contains('on') && $('cOk').checked && $('cFee').checked) clear();
     }
     form.addEventListener('input', fixed);
     form.addEventListener('change', fixed);
   })();
 
+  /* MORE LINKS (his ruling, 26 Dec 2026): one box to begin with, and the next one shows up as soon as
+     the last one has something in it. Five at most. A box somebody empties again goes away, unless they
+     are standing in it. All of them travel in the one `work` field, split by a middle dot, as before. */
+  var LINKS = ['fLink', 'fLink2', 'fLink3', 'fLink4', 'fLink5'];
+  function moreLinks() {
+    var last = -1;
+    LINKS.forEach(function (id, i) { if ($(id).value.trim()) last = i; });
+    LINKS.forEach(function (id, i) { if (i) $(id).hidden = i > last + 1 && $(id) !== document.activeElement; });
+  }
+  LINKS.forEach(function (id) { $(id).addEventListener('input', moreLinks); $(id).addEventListener('change', moreLinks); });
+  setTimeout(moreLinks, 0);   // a browser that puts the links back after a reload fires no event
+
   $('f').addEventListener('submit', function (ev) {
     ev.preventDefault();
-    if ($('f').classList.contains('again')) return sendAgain();
+    if (KNOWN && TO === 'club') return sendAgain();
     var note = $('note');
     note.classList.remove('on');
     FLDS.forEach(function (f) { $(f.el).classList.remove('bad'); });
@@ -1306,6 +1307,7 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
     var picked = {};
     for (var i = 0; i < FLDS.length; i++) {
       var f = FLDS[i], ok, hit;
+      if (KNOWN && !f.first) continue;
       if (f.pick) {
         hit = $('f').querySelector('input[name="' + f.pick + '"]:checked');
         ok = !!hit;
@@ -1322,18 +1324,10 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
         return;
       }
     }
-    if (NAMED_REF[picked.found] && !$('fRef').value.trim()) {
-      $('fRef').classList.add('bad');
-      note.textContent = 'Their name — it’s how we thank them.'; note.classList.add('on');
-      $('fRef').focus({ preventScroll: false });
-      $('fRef').scrollIntoView({ block: 'center', behavior: 'smooth' });
-      return;
-    }
-    if (!$('cOk').checked || !$('cFee').checked) { note.textContent = 'Tick both boxes if they’re true.'; note.classList.add('on'); return; }
+    if (!$('cOk').checked) return unticked();
     if ($('fHp').value) return;
 
-    var links = $('fLink').value.trim();
-    if ($('fLink2').value.trim()) links += ' · ' + $('fLink2').value.trim();
+    var links = LINKS.map(function (id) { return $(id).value.trim(); }).filter(Boolean).join(' · ');
     $('sendBtn').disabled = true;
     $('sendBtn').textContent = 'Sending…';
     var fluid = chosenISO === 'fluid';
@@ -1343,16 +1337,16 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
       // Digits only. Typed as "+91 98765 43210" the number reaches the sheet as
       // a formula Sheets cannot parse, is stored as #ERROR!, and the CRM drops
       // the row for having no phone. Ten applicants went that way, Aug-Oct 2026.
-      name: $('fName').value.trim(), phone: $('fPhone').value.replace(/\D/g, ''), email: $('fEmail').value.trim(), from_city: $('fCity').value.trim(),
+      name: $('fName').value.trim(), phone: $('fPhone').value.replace(/\D/g, ''), email: '', from_city: $('fCity').value.trim(),
       work: links,
       // Two questions, two fields. They used to travel as one packed string,
       // which meant the sheet could not sort on either one and the CRM had to
       // guess where the first answer ended.
       project: $('fProject').value.trim(),
-      why: $('fWhy').value.trim(),
+      why: $('fProject').value.trim(),
       gender: $('fGender').value, age_group: $('fAge').value,
-      found: picked.found,
-      ref_name: NAMED_REF[picked.found] ? $('fRef').value.trim() : '',
+      found: $('fPick').value,
+      ref_name: NAMED_REF[$('fPick').value] ? $('fRef').value.trim() : '',
       city: cityFor(sendISO), date: isoOf(sendISO), date_fluid: fluid ? 'yes' : '',
       fee_ok: 'yes', fee: String((!fluid && window.SMBC_CITY && window.SMBC_CITY.priceAt(isoOf(sendISO))) || 1499)
     };
