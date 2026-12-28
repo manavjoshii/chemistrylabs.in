@@ -1232,7 +1232,11 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
     $('toPick').addEventListener('change', function (e) { if (e.target && e.target.name === 'to') setTo(e.target.value); });
     $('dPick2').addEventListener('change', function (e) { if (e.target && e.target.value) { otherISO = e.target.value; tickOther(); } });
     var qs = new URLSearchParams(location.search), to = qs.get('to'), when = qs.get('date');
-    if (qs.get('for') === 'reactions') $('toNote').style.display = '';
+    if (qs.get('for') === 'reactions') {
+      $('toNote').style.display = '';
+      /* The number they typed to sign in to Reactions (members.js), so nobody types it twice. */
+      try { var num = sessionStorage.getItem('cl-num'); sessionStorage.removeItem('cl-num'); if (num && !$('fPhone').value) { $('fPhone').value = num; $('fPhone').dispatchEvent(new Event('input')); } } catch (e) {}
+    }
     /* Build Club is chosen until they choose something else. In four weeks 36 people pressed Send
        and were stopped by this question, and 19 of them never got through (25 Dec 2026). */
     if (to !== 'club' && to !== 'content') to = 'club';
