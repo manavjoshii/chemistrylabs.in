@@ -32,9 +32,11 @@
   };
 
   /* Manav, 2026-11-04: no room on 8 November, it is Diwali. A Sunday here
-     shows these words on its tile and cannot be picked, whatever the CRM says. */
+     is left off the apply form and the calendar, whatever the CRM says. */
   var CLOSED_BY_SUNDAY = {
-    '2026-11-08': 'Diwali break'
+    '2026-11-08': 'Diwali break',
+    /* Manav, 29 December 2026: "Nothing that day." */
+    '2027-01-03': 'No Build Club'
   };
 
   /* Manav, 2026-11-04: Sundays after this one do not name a city in public.

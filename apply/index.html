@@ -219,6 +219,13 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
   sunday.setDate(now.getDate() + ((7 - now.getDay()) % 7));
   if (now.getDay() === 0 && now.getHours() >= 14) { sunday.setDate(sunday.getDate() + 7); }
   sunday.setHours(0, 0, 0, 0);
+  /* A Sunday with no Build Club (CLOSED_BY_SUNDAY in smbc-cities.js) is never
+     offered, so the form starts from the next one that is on. */
+  function isClosed(d) {
+    var T = window.SMBC_CITY, z = function (n) { return (n < 10 ? '0' : '') + n; };
+    return !!(T && T.closedAt && T.closedAt(d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate())));
+  }
+  for (var c = 0; c < 8 && isClosed(sunday); c++) sunday.setDate(sunday.getDate() + 7);
   var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var mon = MONTHS[sunday.getMonth()];
   var dateShort = sunday.getDate() + ' ' + mon.slice(0, 3);
@@ -869,6 +876,7 @@ addEventListener('load',lift);setTimeout(lift,first?2200:1800)})()</script>
     var wrap = $('dPick');
     for (var k = 0; k < HORIZON; k++) {
       var d = new Date(sunday); d.setDate(sunday.getDate() + 7 * k);
+      if (isClosed(d)) continue;
       var iso = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
       /* One tile per room: a Sunday two cities share is two tiles, each
          carrying its city, so picking the date IS picking the room. */
