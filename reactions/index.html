@@ -516,6 +516,92 @@ div.sq{width:min(300px,76vw);cursor:default}
 /* a phone on its side */
 @media (max-height:499px) and (min-width:560px){.mid{width:100%;gap:10px;padding:10px var(--pad) 14px;justify-self:start}.mid::before{inset:-10px 0}.mid h2{font-size:1.9rem;white-space:nowrap}.mid h2 span{display:inline}.bar{height:54px}.sqs{--sq:112px}.wk p b{font-size:1.1rem}.wk{--s:max(84px,(100vw - 232px)/7)}}
 @media (max-width:340px){.nm{padding-right:1cqw}.nm small{letter-spacing:-.05em}}
+
+/* ── THE WORLD ── karma, asks, offers, meeting and the first visit (world_page.py, world.js). Same ink, paper and type;
+   everything here is under .w, which the page gets only when the door has the world switched on. */
+.hd-k{align-self:start;justify-self:end;display:grid;justify-items:end;gap:3px;min-height:44px;margin:7px -3px 0 0;padding:2px 3px;border:0;background:none;color:var(--paper);font:500 1rem/1.26 var(--text);letter-spacing:-.012em;text-align:right;white-space:nowrap;cursor:pointer}
+.hd-k small{display:block;font:inherit;opacity:.8}
+.mb.w .hd-p{grid-column:1}.mb.w .hd-me{justify-items:end;margin-right:0}
+.mb-k{position:absolute;z-index:6;top:max(12px,env(safe-area-inset-top));right:62px;min-height:44px;padding:0 13px;border:0;border-radius:6px;background:var(--glass);color:var(--paper);font:500 1rem/1 var(--text);letter-spacing:-.012em;white-space:nowrap;cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hd-k.up,.mb-k.up{animation:kUp .7s var(--soft)}@keyframes kUp{30%{transform:scale(1.18)}}
+.mb.w .mb-sheet--full .mb-h2,.mb.w #mineH,.mb.w #youH{padding-right:138px}
+.mb.w .find-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}.find-top .mb-k{position:static;min-height:62px;padding:0 12px;border-radius:8px}
+.mb.w .bar--in input{text-overflow:ellipsis}
+/* the home is a little longer than the screen, so the asks under it can be seen to be there */
+.mb.w[data-view=app]{height:auto;min-height:100svh}.mb.w[data-view=app] #app{grid-template-rows:auto auto auto}
+.mb.w .mid{align-self:stretch;align-content:center;min-height:calc(100svh - 452px)}
+.waits{min-height:62px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.mb-row.waits b{font-size:1.06rem;letter-spacing:-.015em}.waits .ph{width:42px;height:42px}
+@media (hover:hover){.mb-row.waits:hover{background:rgba(16,14,11,.78)}}
+@media (min-height:760px) and (max-width:819px){.mb.w .sqs{--sq:min((100vw - 36px)/3.62,128px);grid-template-columns:repeat(var(--n,6),var(--sq))}}
+.wishes{display:grid;gap:14px;min-width:0;padding:14px var(--pad) max(34px,env(safe-area-inset-bottom))}.wishes>.mb-tl{justify-self:start;margin-top:10px}
+.wish-l{display:grid;margin:0 -12px}
+.wish{min-height:0;padding:13px 12px;align-items:start}.wish b{font-size:1.18rem;line-height:1.24;white-space:normal;text-wrap:pretty}.mb-row.wish small{margin:0 0 3px}.mb-row.wish small+b+small{margin:4px 0 0}
+#res .ask b{white-space:normal;font-size:1.24rem;letter-spacing:-.02em}
+@media (hover:hover){.wish:hover{background:rgba(245,241,232,.12)}}
+.mb.w .face{align-self:start}.face small{display:block;margin-top:1px;font:500 .84rem/1.2 var(--text);letter-spacing:-.01em;opacity:.8}
+
+/* karma: one number, and how far to the next mark */
+.kk{display:grid;gap:8px;margin:4px 0 0}.kk>b{margin-bottom:6px;font:500 clamp(5.6rem,30vw,8.6rem)/.8 var(--text);letter-spacing:-.065em;font-variant-numeric:tabular-nums}.kk span{font:500 1.14rem/1.25 var(--text);letter-spacing:-.01em}.kk .dim{font-size:1rem;opacity:.84}
+.k-to{height:6px;margin-top:14px;border-radius:3px;background:rgba(245,241,232,.2);overflow:hidden}.k-to i{display:block;height:100%;border-radius:3px;background:var(--paper)}
+#karmaIn .go--xl{margin-top:6px}#karmaIn .wish-l{margin-bottom:12px;grid-template-columns:minmax(0,1fr)}#karmaIn .ways{display:grid}#karmaIn .ways .go{background:rgba(245,241,232,.14);-webkit-backdrop-filter:none;backdrop-filter:none}
+.race{display:grid;margin:0 -12px;padding:0;list-style:none}.race li>*{display:grid;grid-template-columns:1.7em 42px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 12px;border:0;border-radius:8px;background:none;color:inherit;font:500 1.1rem/1.2 var(--text);letter-spacing:-.015em;text-align:left}.race button{cursor:pointer}
+.race i{font-style:normal;opacity:.8;font-variant-numeric:tabular-nums}.race .ph{width:42px;height:42px;border-radius:4px}.race span.ph{background:rgba(245,241,232,.14)}.race b{font-weight:500;font-size:1.24rem;font-variant-numeric:tabular-nums}.race .you>*{background:var(--paper);color:var(--ink)}.race+.mb-dim{margin-top:12px}
+@media (hover:hover){.race button:hover{background:rgba(245,241,232,.12)}}
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px;margin-top:10px}.sizes button{display:grid;gap:5px;justify-items:start;min-height:82px;padding:13px 14px;border:0;border-radius:8px;background:rgba(245,241,232,.15);color:var(--paper);font:500 1rem/1.1 var(--text);text-align:left;cursor:pointer}.sizes b{font-weight:500;font-size:1.9rem;line-height:.95;letter-spacing:-.045em}.sizes [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.talk .mb-quote small{display:block;margin-top:8px;font-size:1rem}
+#karmaIn,#youIn{display:grid;gap:22px}#karmaIn .mb-dim{max-width:30em}
+.w-sec{display:grid}.w-sec>h3{margin-bottom:12px;font-size:1.24rem;letter-spacing:-.02em}
+.w-it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:17px 0;border-top:1px solid var(--hair)}
+.w-it>.ph{grid-column:2;grid-row:1/span 3}
+.w-it>*{grid-column:1;min-width:0}.w-it h4{margin:0;font:500 1.24rem/1.2 var(--text);letter-spacing:-.02em;text-wrap:balance}.w-it p{margin:0;font:400 1rem/1.42 var(--text);overflow-wrap:anywhere}
+.w-it p.say{font-weight:500;font-size:1.08rem}.w-it p.dim{opacity:.84}
+.w-do{grid-column:1/-1!important;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.w-do .mb-save{display:inline-flex;align-items:center;text-decoration:none}.w-do .go{min-height:46px;border-radius:8px;background:rgba(245,241,232,.14);-webkit-backdrop-filter:none;backdrop-filter:none}.w-do .mb-tl{margin-left:8px;font-size:.94rem;opacity:.86}
+.w-it .faces{grid-column:1/-1;margin-top:10px}
+#youIn{gap:0;margin-top:20px}#youIn>.mb-dim{margin:-6px 0 20px}#youIn>h3{margin:26px 0 12px}
+.how{display:grid;gap:9px;margin:0;padding:0;list-style:none;font:400 1rem/1.42 var(--text)}
+.go--in{background:rgba(245,241,232,.16);color:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}.go--in:hover{background:rgba(245,241,232,.26)}
+
+/* one line to one person */
+.talk{display:grid;gap:20px}.talk header{display:grid;gap:12px}.talk .mb-quote{margin:0;font:500 1.14rem/1.36 var(--text);letter-spacing:-.01em}.mb-quote:empty,.talk .mb-dim:empty,.talk .rx-err:empty,.talk .mb-do:empty{display:none}
+.mb.w #talk .mb-h2{font-size:clamp(1.9rem,8vw,2.4rem);line-height:1.02}.mb.w #talk .mb-h2{padding-right:138px}
+#talk textarea,#tour textarea{min-height:58px}
+.tickbox{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font:500 1rem/1.3 var(--text)}.tickbox b{font-weight:500}
+.tickbox input{position:absolute;opacity:0}.tickbox span{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:4px;background:rgba(245,241,232,.2)}
+.tickbox input:checked+span{background:var(--paper)}.tickbox input:checked+span::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tickbox input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}
+.pick-q{margin:18px 0 22px}
+
+/* their page: the number, and what they chose to show */
+.mb-prof .mb-tok{font:500 1rem/1 var(--text)}.w-act{display:grid;gap:12px}#askBox:empty{min-height:128px}.w-act .rx-btn{width:100%}
+.w-said{display:grid}.w-said .w-it:first-of-type{border-top:0;padding-top:4px}
+.w-set{display:grid;margin-top:8px;border-top:1px solid var(--hair)}.w-set>div{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;border-bottom:1px solid var(--hair);font:500 1.04rem/1.4 var(--text)}
+.w-set .go{background:rgba(245,241,232,.14)}.w-set .go[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.host{display:grid;margin:0;padding:0;list-style:none}.host li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;min-height:62px;border-top:1px solid var(--hair);font:500 1.16rem/1.2 var(--text);letter-spacing:-.02em}
+.host .mb-save{display:inline-flex;align-items:center;min-height:42px;text-decoration:none;letter-spacing:-.01em}
+
+/* the first visit: one thing on a screen */
+#tour .in{display:grid;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.tour{display:grid;grid-template-rows:auto minmax(min-content,1fr) auto;gap:24px;width:min(100%,520px);margin:0 auto;min-height:100%}
+.tour .n{display:flex;align-items:center;min-height:44px;margin:-8px 0 0;font:500 1rem/1 var(--text);opacity:.84}
+.tour-b{display:grid;align-content:center;gap:18px}.mb.w #tour .mb-h2{padding-right:0;font-size:clamp(2.3rem,10.4vw,3.2rem);line-height:.98}
+.tour-b p{margin:0;font:500 1.1rem/1.42 var(--text);letter-spacing:-.01em;text-wrap:pretty}.tour-b p.dim{font-weight:400;opacity:.86}
+.tour-go{display:grid;gap:6px}.tour-go .mb-alt{justify-self:center;min-height:44px;color:var(--paper)}
+.shot{position:relative;display:grid;place-items:center;width:min(52vw,230px);aspect-ratio:1;border-radius:6px;overflow:hidden;background:rgba(245,241,232,.14);cursor:pointer}
+.shot svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}.shot .ph{position:absolute;inset:0;width:100%;height:100%;border-radius:0}.shot input{position:absolute;width:1px;height:1px;opacity:0}
+.shot:focus-within{outline:2px solid #fff;outline-offset:3px}.shot+.mb-lab{margin-top:8px}
+.shot em{position:absolute;z-index:1;left:8px;bottom:8px;padding:6px 8px 7px;border-radius:4px;background:var(--paper);color:var(--ink);font:500 .92rem/1 var(--text);font-style:normal}
+#tour .mb-fields li[data-f=likes],#tour .mb-fields li[data-f=name],#tour .mb-fields li.nil:not(.keep){display:none}#tour .mb-fields li:first-child{border-top:0}
+#tour .likes li{display:none}#tour .mb-fields.likes li[data-f=likes][data-f]{display:block;border:0;padding:4px 0}#tour .likes .lbl,#tour .likes .mb-eye{display:none}
+#tour .mb-likes{gap:9px}#tour .mb-likes button{min-height:54px;padding:0 18px;border:0;border-radius:8px;background:rgba(245,241,232,.15);color:var(--paper);font-size:1.12rem}#tour .mb-likes [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.tour.long .tour-b{align-content:start}#tour .in:has(.long){padding-bottom:0}.tour.long .tour-go{position:sticky;z-index:2;bottom:0;margin:0 calc(var(--pad)*-1);padding:40px var(--pad) max(24px,env(safe-area-inset-bottom))}.tour.long .tour-go::before{content:"";position:absolute;z-index:-1;inset:0 -100vw;background:linear-gradient(transparent,rgba(12,10,8,.86) 46%)}#tour .in:has(.long){overflow-x:clip}
+@media (min-width:820px){
+  .hd-k{margin-top:12px;font-size:1.16rem}.mb-sheet--full .mb-k{top:28px;right:100px;min-height:52px}.find-top .mb-k{min-height:76px;padding:0 18px;font-size:1.1rem}
+  .mb.w .mid{min-height:calc(100svh - 530px)}.wishes{padding:10px var(--pad) 50px}.wish-l{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.waits{max-width:560px}
+  .mb.w #tour .mb-h2{font-size:3.4rem}.tour-go .rx-btn{width:100%}
+}
+@media (max-width:349px){.mb.w .mb-sheet--full .mb-h2,.mb.w #talk .mb-h2{padding-right:126px}.mb.w[data-view=app] .rx-lock{--c:40px}.mb.w .bar--in input::placeholder{font-size:1rem}.hd-k{font-size:.94rem}.mb-k{padding:0 10px}.mb.w #talk .mb-h2{font-size:1.7rem}}
+@media (max-height:639px){.mb.w .mid{min-height:0;padding-top:26px;padding-bottom:26px}}
+.w-nm{padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}.w-ph{align-self:start;display:block;padding:0;border:0;background:none;cursor:pointer}.w-it>.w-ph{grid-column:2;grid-row:1/span 3}
 </style>
 </head><body style="background:#0e0d0b">
 
@@ -530,14 +616,20 @@ div.sq{width:min(300px,76vw);cursor:default}
 </g>
 </svg></span></a>
  <button class="hd-me" id="meBtn" type="button" aria-label="Your profile" hidden></button>
- <p class="hd-p">Anti-networking with the most ambitious people in your city.</p></header>
+ <p class="hd-p">Anti-networking with the most ambitious people in your city.</p>
+ <button class="hd-k" id="kBtn" type="button" data-karma aria-label="Your karma, and what you have to give" hidden></button></header>
 <main class="mb-main" id="main">
  <h1 class="mb-h1">Reactions</h1>
  <div id="app" hidden>
   <section class="mid"><h2>Start a reaction <span>or find a member</span></h2>
    <button class="bar" id="bar" type="button" data-bar aria-label="Start a reaction, or find a member"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="said" id="said" aria-hidden="true"></span></button>
-   <div class="ways"><button class="go" type="button" data-go="acts">Pick an activity</button><button class="go" type="button" data-go="times">Pick a time</button></div></section>
+   <div class="ways"><button class="go" type="button" data-go="acts">Pick an activity</button><button class="go" type="button" data-go="times">Pick a time</button></div>
+   <button class="mb-row waits" id="waits" type="button" hidden></button></section>
   <section class="strip" aria-labelledby="openH"><h3 id="openH">Open reactions</h3><div class="sqs" id="sqs" aria-busy="true"></div></section>
+  <section class="wishes" id="wishes" aria-labelledby="wishH" hidden><h3 id="wishH">Asks and offers</h3>
+   <div class="ways"><button class="go" type="button" data-post="ask">Ask for something</button><button class="go" type="button" data-post="give">Offer something</button></div>
+   <div class="wish-l" id="wishL"></div>
+   <button class="mb-tl" type="button" data-wrong="name">Something went wrong</button></section>
  </div>
  <section class="mb-gate" id="out" hidden><div class="mb-in"><div class="mb-only"><p><span class="mb-tok">Members only</span> Beta</p><h2>Anti-networking with the most ambitious people in your city.</h2></div><div class="mb-out">
   <form class="mb-os" data-os="ask" id="numF" novalidate><p class="mb-asked" id="outNote" hidden>That link has been used. Sign in here instead.</p>
@@ -591,8 +683,20 @@ div.sq{width:min(300px,76vw);cursor:default}
  <div class="in"><div id="idle"><div class="ways"><button class="go" type="button" data-go="acts">Pick an activity</button><button class="go" type="button" data-go="times">Pick a time</button></div><button class="mb-row" type="button" id="need" hidden></button><section class="strip"><h3>Open reactions</h3><div class="sqs" id="sqs2"></div></section>
   <section class="strip"><h3>Members</h3><div class="mb-themes" id="themes"></div><div class="faces" id="faces"></div></section></div>
   <div class="mb-list" id="res" role="listbox" aria-label="Start a reaction, or find a member" hidden></div></div></dialog>
+<dialog class="mb-sheet" id="karma" aria-label="Your karma, and what you have to give" tabindex="-1"><div class="wash" aria-hidden="true"></div><button class="mb-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="in" id="karmaIn"></div></dialog>
+<dialog class="mb-sheet" id="you" aria-labelledby="youH" tabindex="-1"><div class="wash" aria-hidden="true"></div><button class="mb-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="in"><h2 class="mb-h2" id="youH">For you</h2><div id="youIn"></div></div></dialog>
+<dialog class="mb-sheet mb-sheet--full" id="pick" aria-labelledby="pickH" tabindex="-1"><div class="wash" aria-hidden="true"></div><button class="mb-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="in"><h2 class="mb-h2" id="pickH">Who helped you?</h2>
+ <div class="rx-box pick-q"><input id="pickQ" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Type their name" aria-label="Type their name"></div><div class="faces" id="pickF"></div></div></dialog>
+<dialog class="mb-sheet" id="talk" aria-labelledby="talkH" tabindex="-1"><div class="wash" aria-hidden="true"></div><button class="mb-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="in"><form id="talkF" class="talk" novalidate>
+ <header><h2 class="mb-h2" id="talkH"></h2><p class="mb-quote" id="talkQ"></p></header>
+ <div id="talkB"><label class="mb-lab" id="talkL" for="talkT"></label><div class="rx-box"><textarea id="talkT" rows="2" maxlength="1000"></textarea></div></div>
+ <div id="talkS" hidden><p class="mb-lab" id="talkSL"></p><div class="sizes" role="group" aria-labelledby="talkSL" id="talkSB"></div></div>
+ <label class="tickbox" id="talkK"><input type="checkbox" id="talkC"><span></span><b></b></label>
+ <p class="rx-err" id="talkE" role="alert"></p><p class="mb-dim" id="talkN"></p>
+ <button class="rx-btn" type="submit" id="talkGo"><span class="lbl"></span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="arw" aria-hidden="true"><span><i>&rarr;</i><i>&rarr;</i></span></span></button><div class="mb-do" id="talkM"></div></form></div></dialog>
+<dialog class="mb-sheet mb-sheet--full" id="tour" aria-labelledby="tourH" tabindex="-1"><div class="wash" aria-hidden="true"></div><button class="mb-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="in"><div class="tour" id="tourIn"></div></div></dialog>
 </div>
-<script type="application/json" id="mbCfg">{"door": "https://reactions-door.manavjoshi01.workers.dev", "c": {"title": "Reactions", "line": "Anti-networking with the most ambitious people in your city.", "preview": "Find other members, see what they are up to this week, and join in.", "start": "Start a reaction", "or_find": "or find a member", "bar": "Start a reaction, or find a member", "bar_hint": "Phone jail, Friday 8 pm", "bar_acts": "Something else? Type it", "bar_times": "Or type it: garba, Sunday 8 pm", "tries": [["Phone jail, tonight 8 pm", "jail"], ["Quarterly scream meeting", "scream"], ["Marketing co-founder", "run"], ["Cry now, dessert later", "cry"], ["Petty pickleball, Sunday", "pickle"], ["Garba in the wrong month", "garba"]], "start_q": "Start {q}", "start_any": "Start something", "start_next": "Pick the day, place and spots next", "none": "No member or reaction matches “{q}”.", "fit": "Members who could fit", "seeking": "Looking through what members wrote", "open": "Open reactions", "pick_a": "Pick an activity", "pick_t": "Pick a time", "not_on": "Not on yet", "none_open": "Nothing open yet", "start_one": "Start one", "n_open": "{n} open", "parts": ["Morning", "Afternoon", "Evening"], "times_p": "Tap an empty one to start something then.", "cell_new": "Start something: {day}, {part}", "who1": "{a} is in", "who2": "{a} and {b} are in", "who3": "{a}, {b} and {n} more are in", "join": "Join", "in": "You’re in", "full": "Full", "closed": "Closed", "yours": "Yours", "pending": "With the team", "left": "{n} spots left", "left1": "1 spot left", "left0": "No spots left", "with": "with {host}", "late_full": "The last spot just went.", "late_closed": "This one has closed.", "late_gone": "This one isn’t on any more.", "fail_join": "That didn’t go through. Try again.", "f_when": "Day and time", "f_where": "Location", "f_host": "Host", "f_spots": "Spots", "f_cost": "Cost", "f_by": "Join by", "whos_in": "Who’s in", "more": "+{n} more", "first": "Be the first one in.", "see_you": "You’re in. See you {day} at {time}.", "seat": "Take this seat", "taken": "Taken", "you": "You", "find": "Members", "cal": "Add to calendar", "share": "Send to a member", "copied": "Link copied", "leave": "I can’t make it", "share_text": "{activity}, {when}. Join here:", "pending_note": "The team is having a look. Once they say yes, every member can join.", "free": "Free", "split": "Split the bill", "close_eve": "9 pm the day before", "close_3h": "3 hours before", "close_start": "When it starts", "activity_hint": "Phone jail, pickleball, dinner", "where_hint": "Where you’ll all meet", "cost_hint": "₹200 each", "send": "Send it to the team", "send_team": "Open it to everyone", "done_h": "Got it.", "done_p": "It’s with the team. Once they say yes, every member can see it and join.", "done_h_team": "It’s open.", "done_p_team": "Every member can see it and join.", "many": "You have five waiting with the team. Let those open first.", "fix": "Fill in what’s marked.", "fix_when": "Pick a day and time that’s still ahead.", "fail_send": "That didn’t go through. Send it to us on WhatsApp and we’ll put it up.", "fail_wa": "Send it on WhatsApp", "ask": "Ask for their number", "asked": "Asked. We’ll check with them and connect you on WhatsApp.", "ask_many": "That’s ten in a day. Ask again tomorrow.", "me": "Your profile", "me_note": "This is what you told us. Members always see your name and photo. Edit any line, or tap its eye to hide it.", "shown": "Members can see this. Tap to hide it.", "hidden": "Only you can see this. Tap to show it.", "only_you": "Only you", "likes_note": "Pick up to three", "edit": "Edit", "add": "Add", "save": "Save", "cancel": "Cancel", "bad_link": "Paste a full link, like instagram.com/yourname.", "hints": {"work": "Founder of a skincare brand", "city": "Ahmedabad", "building": "What it is, and who it’s for", "come": "Brand names, hiring, my café list", "help": "Finding my first ten customers", "why": "What you hoped to find here", "links": "instagram.com/yourname"}, "need": "Help members find you", "need_add": "Add {what}.", "need_pic": "your photo", "need_work": "what you do", "need_come": "what people can come to you for", "pic_new": "Change photo", "pic_add": "Add a photo", "pic_auto": "Use my social photo", "pic_none": "Remove photo", "wrong": "Something wrong in the beta? Tell us", "wrong_wa": "My Reactions profile needs a fix: ", "signout": "Sign out on this phone", "only": "Members only", "beta": "Beta", "num_h": "Your registered WhatsApp number", "num_btn": "Sign in", "num_hint": "Registered WhatsApp number", "num_bad": "Type your full number. Outside India, start with + and your country code.", "num_slow": "Too many tries on this Wi-Fi. Wait a minute, then try again.", "num_fail": "That didn’t go through. Try again.", "in_new": "Not a member yet? {link} to a Chemistry Labs experience.", "invite": "Request an invite", "in_h": "Found you.\u003cbr>Now confirm it’s you.", "in_p": "Send us one WhatsApp message from {number}. It’s already typed for you.", "in_btn": "Open WhatsApp", "num_other": "Use another number", "wait_h": "Send it, then come back here.", "wait_p": "This page opens by itself when your message reaches us.", "wait_code": "Your code", "wait_again": "Open WhatsApp again", "wait_laptop": "On a computer? Send this code from your phone to {number}.", "wait_long": "Still waiting. If you’ve sent it, we’ll reply there with a link that signs you in.", "code_h": "Found you.\u003cbr>Enter the code.", "code_p": "Six digits are on their way to {number} on WhatsApp.", "code_bad": "That code isn’t right, or it has run out. Check it, or ask for a new one.", "code_again": "Send a new code", "code_sent": "A new code is on its way.", "code_fail": "That didn’t go through. Try again.", "code_msg": "Send us a message instead", "no_h": "Attend a Chemistry Labs experience first.", "no_p": "If you have already attended, {link}, and they will let you in.", "no_link": "contact Team Chemistry Labs", "let_h": "Add your name, send it, then come back here.", "let_p": "This page opens by itself when we find your visit.", "let_h2": "Got it.\u003cbr>We’re checking.", "let_h2n": "Got it, {name}.\u003cbr>We’re checking.", "let_p2": "We’re in beta, and our list can miss people. We’ll reply on WhatsApp, and this page opens by itself once you’re in.", "let_no": "We looked, and couldn’t find a visit under this number. Come to one, and you’re in.", "used": "That link has been used. Sign in here instead.", "fail": "Couldn’t load Reactions. Check your connection.", "retry": "Try again", "close": "Close"}, "moments": [["scream", "Quarterly scream meeting", "scream|shout|yell", "We stand by the river, count to three and scream. Chai after.", "18:30", "circle"], ["rave", "7 am rave, 9 am meeting", "\\brave|coffee|club|\\bdj\\b|danc|\\bpart(y|ies)\\b|concert|\\bgig|\\bbands?\\b|music|record|vinyl|album", "One hour of loud music and strong coffee. Then you go to work.", "07:00", "circle"], ["job", "Anything but work dinner", "dinner|lunch|brunch|breakfast|supper|food|\\beat|cook|potluck|thali|biryani|pizza|dosa|street|khau|chowk|snack|\\bchai\\b|\\btea\\b", "Dinner with strangers. Say what you do for a living and you pay ₹100.", "20:30", "long"], ["jail", "Phone jail", "phone|offline|detox|\\bcards?\\b|games?\\b|chess|poker|rummy|\\buno\\b|catan|puzzle|quiz|mafia", "Phones go in a locked box for three hours. You talk to people.", "20:00", "round"], ["shaadi", "Fake shaadi, real paneer", "shaadi|wedding|sangeet|baraat|mehendi", "Dhol, sherwanis and a full buffet. Nobody gets married.", "19:00", "circle"], ["nothing", "Do nothing contest", "nothing|meditat|yoga|picnic|\\bpark\\b|\\bnap|silen|\\bread(ing)?\\b|\\bbooks?\\b", "90 minutes on the grass. No phone, no talking, no sleeping. The calmest one wins.", "17:00", "circle"], ["burn", "Business card bonfire", "bonfire|\\bfire|\\bburn|camp|barbe|bbq|grill", "Bring your business cards. We burn them and talk like people.", "20:00", "circle"], ["mushaira", "LinkedIn mushaira", "mushaira|poet|poem|shayari|open mic|karaoke|\\bsing|comedy|stand.?up|theat(re|er)|story", "We read real LinkedIn posts out loud as shayari. Everyone says wah wah.", "21:00", "rows"], ["garba", "Garba in the wrong month", "garba|dandiya|navratri|\\braas\\b", "Navratri is months away. We’re not waiting.", "20:30", "circle"], ["startup", "Pitch your worst startup idea", "startup|pitch|power ?point|slides|film|movie|cinema|screening|\\btalks?\\b|\\bideas?\\b|hack", "Five slides, three minutes, the worst idea you can think of. The room votes.", "19:30", "rows"], ["run", "Run from your inbox", "\\bruns?\\b|running|jog|marathon|\\bwalk|trek|hik(e|ing)|hill|\\brid(e|ing)\\b|cycl|\\bbik(e|ing)\\b|\\bdrive\\b|\\btrip|travel", "An easy 5K with every phone switched off. Breakfast after.", "05:30", "walk"], ["cry", "Cry now, dessert later", "\\bcry(ing)?\\b|\\bsad\\b|tears|\\brain|therapy|heartbreak", "Sad songs, tissues, and nobody asks why. Then hot jalebi.", "09:00", "round"], ["pickle", "Petty pickleball", "pickle|\\btennis|padel|squash|badminton|shuttle|cricket|football|futsal|basketball|volley|frisbee|\\bsports?\\b|\\bmatch\\b", "Doubles. The losing pair has to post about it on LinkedIn.", "19:00", "court"], ["smash", "Smash a printer", "smash|\\brage\\b|\\bbreak(ing)?\\b|printer|destroy", "One old printer, one bat, safety glasses. You know what it did.", "18:00", "circle"], ["ice", "Ice bath, no podcast", "\\bice\\b|cold|plunge|swim|\\bpool\\b|sauna", "Two minutes in ice water. You can’t tell anyone it changed your life.", "07:30", "circle"], ["draw", "Draw me ugly", "\\bdraw|paint|sketch|\\bart\\b|pottery|clay|ceramic|craft|sculpt", "Sit across from a stranger. Two minutes to draw each other, badly.", "18:00", "long"]], "rooms": {"rooms": {"court-4": {"at": [[-1.455, 2.759], [1.505, 3.11], [1.405, -2.709], [-1.505, -3.06]], "fit": 3.95, "tall": 3.95, "tallP": 5.1, "p": [5.03, 10.06], "w": [9.62, 4.5]}, "court-8": {"at": [[-1.455, 2.759], [1.505, 3.11], [1.405, -2.709], [-1.505, -3.06], [-3.863, 1.204], [3.863, -1.154], [-3.863, -1.304], [3.863, 1.355]], "fit": 3.95, "tall": 3.95, "tallP": 5.1, "p": [5.03, 10.06], "w": [9.62, 4.5]}, "court-12": {"at": [[-1.455, 2.759], [1.505, 3.11], [1.405, -2.709], [-1.505, -3.06], [-3.863, 1.204], [3.863, -1.154], [-3.863, -1.304], [3.863, 1.355], [-3.863, 2.609], [3.863, -2.609], [-3.863, -2.709], [3.863, 2.809]], "fit": 3.95, "tall": 3.95, "tallP": 5.1, "p": [5.03, 10.06], "w": [9.62, 4.5]}, "round-4": {"at": [[0.705, -0.705], [0.744, 0.744], [-0.736, 0.736], [-0.751, -0.751]], "fit": 1.42, "tall": 1.42, "tallP": 1.42, "p": [1.83, 3.67], "w": [7.23, 3.38]}, "round-6": {"at": [[0.544, -0.943], [1.143, 0], [0.566, 0.981], [-0.577, 0.999], [-1.111, 0], [-0.561, -0.971]], "fit": 1.5, "tall": 1.5, "tallP": 1.5, "p": [1.83, 3.67], "w": [7.23, 3.38]}, "round-8": {"at": [[0.498, -1.201], [1.251, -0.518], [1.241, 0.514], [0.522, 1.261], [-0.506, 1.221], [-1.231, 0.51], [-1.201, -0.498], [-0.518, -1.251]], "fit": 1.7, "tall": 1.7, "tallP": 1.7, "p": [1.92, 3.83], "w": [7.23, 3.38]}, "round-12": {"at": [[0.446, -1.664], [1.256, -1.256], [1.706, -0.457], [1.727, 0.463], [1.233, 1.233], [0.454, 1.695], [-0.446, 1.664], [-1.256, 1.256], [-1.706, 0.457], [-1.727, -0.463], [-1.233, -1.233], [-0.454, -1.695]], "fit": 2.09, "tall": 2.09, "tallP": 2.09, "p": [2.36, 4.71], "w": [7.23, 3.38]}, "long-4": {"at": [[-0.876, -0.358], [0.876, -0.358], [-0.876, 0.358], [0.876, 0.358]], "fit": 1.75, "tall": 1.45, "tallP": 1.45, "p": [1.97, 3.95], "w": [7.23, 3.38]}, "long-6": {"at": [[-0.876, -0.716], [0.876, -0.716], [-0.876, 0], [0.876, 0], [-0.876, 0.716], [0.876, 0.716]], "fit": 1.75, "tall": 1.78, "tallP": 1.78, "p": [1.97, 3.95], "w": [7.23, 3.38]}, "long-12": {"at": [[-0.876, -1.789], [0.876, -1.789], [-0.876, -1.074], [0.876, -1.074], [-0.876, -0.358], [0.876, -0.358], [-0.876, 0.358], [0.876, 0.358], [-0.876, 1.074], [0.876, 1.074], [-0.876, 1.789], [0.876, 1.789]], "fit": 1.75, "tall": 2.8, "tallP": 2.8, "p": [2.76, 5.52], "w": [7.23, 3.38]}, "rows-8": {"at": [[-1.329, -0.122], [-0.497, -0.122], [0.335, -0.122], [1.167, -0.122], [-1.127, 0.893], [-0.294, 0.893], [0.538, 0.893], [1.37, 0.893]], "fit": 2.39, "tall": 1.75, "tallP": 1.75, "p": [2.7, 5.39], "w": [7.23, 3.38]}, "rows-12": {"at": [[-1.329, -0.629], [-0.497, -0.629], [0.335, -0.629], [1.167, -0.629], [-1.127, 0.386], [-0.294, 0.386], [0.538, 0.386], [1.37, 0.386], [-1.329, 1.401], [-0.497, 1.401], [0.335, 1.401], [1.167, 1.401]], "fit": 2.39, "tall": 2.25, "tallP": 2.25, "p": [2.7, 5.39], "w": [7.23, 3.38]}, "ride-6": {"at": [[-1.768, -0.964], [-0.718, -0.482], [0.921, -1.286], [-1.35, 1.179], [-0.107, 1.661], [1.104, 0.857]], "fit": 3.2, "tall": 2.6, "tallP": 2.6, "p": [3.61, 7.22], "w": [7.23, 3.38]}, "ride-12": {"at": [[-1.768, -3.107], [-0.718, -2.625], [0.921, -3.429], [-1.35, -0.964], [-0.107, -0.482], [1.104, -1.286], [-1.811, 1.179], [-0.439, 1.661], [0.964, 0.857], [-1.629, 3.321], [-0.15, 3.804], [1.382, 3]], "fit": 3.2, "tall": 4.6, "tallP": 4.6, "p": [4.54, 9.08], "w": [11.2, 5.24]}, "walk-6": {"at": [[-1.661, -0.906], [-0.674, -0.453], [0.866, -1.208], [-1.268, 1.107], [-0.101, 1.56], [1.037, 0.805]], "fit": 3.2, "tall": 2.6, "tallP": 2.6, "p": [3.61, 7.22], "w": [7.23, 3.38]}, "walk-12": {"at": [[-1.661, -2.919], [-0.674, -2.466], [0.866, -3.221], [-1.268, -0.906], [-0.101, -0.453], [1.037, -1.208], [-1.701, 1.107], [-0.413, 1.56], [0.906, 0.805], [-1.53, 3.121], [-0.141, 3.574], [1.299, 2.819]], "fit": 3.2, "tall": 4.6, "tallP": 4.6, "p": [4.54, 9.08], "w": [11.2, 5.24]}, "circle-5": {"at": [[0, -1.011], [0.961, -0.312], [0.594, 0.818], [-0.594, 0.818], [-0.961, -0.312]], "fit": 1.55, "tall": 1.55, "tallP": 1.55, "p": [1.83, 3.67], "w": [7.23, 3.38]}, "circle-8": {"at": [[0.454, -1.095], [1.095, -0.454], [1.095, 0.454], [0.454, 1.095], [-0.454, 1.095], [-1.095, 0.454], [-1.095, -0.454], [-0.454, -1.095]], "fit": 1.72, "tall": 1.72, "tallP": 1.72, "p": [1.94, 3.89], "w": [7.23, 3.38]}, "circle-12": {"at": [[0.447, -1.668], [1.221, -1.221], [1.668, -0.447], [1.668, 0.447], [1.221, 1.221], [0.447, 1.668], [-0.447, 1.668], [-1.221, 1.221], [-1.668, 0.447], [-1.668, -0.447], [-1.221, -1.221], [-0.447, -1.668]], "fit": 2.26, "tall": 2.26, "tallP": 2.26, "p": [2.55, 5.1], "w": [7.23, 3.38]}, "long-8": {"at": [[-0.876, -1.074], [0.876, -1.074], [-0.876, -0.358], [0.876, -0.358], [-0.876, 0.358], [0.876, 0.358], [-0.876, 1.074], [0.876, 1.074]], "fit": 1.75, "tall": 2.12, "tallP": 2.12, "p": [2.09, 4.18], "w": [7.23, 3.38]}, "rows-20": {"at": [[-1.746, -1.137], [-0.913, -1.137], [-0.081, -1.137], [0.751, -1.137], [1.583, -1.137], [-1.543, -0.122], [-0.71, -0.122], [0.122, -0.122], [0.954, -0.122], [1.786, -0.122], [-1.746, 0.893], [-0.913, 0.893], [-0.081, 0.893], [0.751, 0.893], [1.583, 0.893], [-1.543, 1.908], [-0.71, 1.908], [0.122, 1.908], [0.954, 1.908], [1.786, 1.908]], "fit": 2.8, "tall": 2.75, "tallP": 2.75, "p": [3.16, 6.32], "w": [7.23, 3.38]}, "long-5": {"at": [[-0.876, -0.358], [0.876, -0.358], [-0.876, 0.358], [0.876, 0.358], [0, 1.105]], "fit": 1.75, "tall": 1.45, "tallP": 1.45, "p": [1.97, 3.95], "w": [7.23, 3.38]}, "court-6": {"at": [[-1.455, 2.759], [1.505, 3.11], [1.405, -2.709], [-1.505, -3.06], [-3.863, 1.204], [3.863, -1.154]], "fit": 3.95, "tall": 3.95, "tallP": 5.1, "p": [5.03, 10.06], "w": [9.62, 4.5]}, "court-3": {"at": [[-1.455, 2.759], [1.505, 3.11], [1.405, -2.709]], "fit": 3.95, "tall": 3.95, "tallP": 5.1, "p": [5.03, 10.06], "w": [9.62, 4.5]}, "bare-1": {"at": [], "fit": 1.9, "tall": 1.9, "tallP": 1.9, "p": [2.14, 4.29], "w": [7.23, 3.38]}}, "lum": {"court-4-night": 0.31, "court-8-night": 0.31, "court-12-night": 0.31, "round-4-night": 0.16, "round-6-night": 0.16, "round-8-night": 0.15, "round-12-night": 0.12, "long-4-night": 0.08, "long-6-night": 0.08, "long-12-night": 0.06, "rows-8-night": 0.62, "rows-12-night": 0.58, "ride-6-night": 0.27, "ride-12-night": 0.2, "walk-6-night": 0.27, "walk-12-night": 0.2, "circle-5-night": 0.31, "circle-8-night": 0.3, "circle-12-night": 0.23, "court-4-golden": 0.14, "court-8-golden": 0.14, "court-12-golden": 0.14, "round-4-golden": 0.28, "round-6-golden": 0.28, "round-12-golden": 0.28, "long-4-golden": 0.44, "long-6-golden": 0.44, "long-8-golden": 0.44, "long-12-golden": 0.43, "rows-8-golden": 0.64, "rows-12-golden": 0.62, "rows-20-golden": 0.62, "ride-6-golden": 0.65, "ride-12-golden": 0.64, "walk-6-golden": 0.65, "walk-12-golden": 0.64, "circle-5-golden": 0.44, "circle-8-golden": 0.44, "circle-12-golden": 0.43, "court-4-day": 0.19, "court-8-day": 0.19, "court-12-day": 0.19, "round-4-day": 0.37, "round-6-day": 0.37, "round-8-day": 0.37, "round-12-day": 0.36, "long-4-day": 0.55, "long-6-day": 0.55, "long-8-day": 0.55, "long-12-day": 0.54, "rows-8-day": 0.67, "rows-12-day": 0.65, "rows-20-day": 0.65, "ride-6-day": 0.68, "ride-12-day": 0.67, "walk-6-day": 0.68, "walk-12-day": 0.67, "circle-5-day": 0.55, "circle-8-day": 0.55, "circle-12-day": 0.54, "court-4-dawn": 0.14, "court-8-dawn": 0.14, "court-12-dawn": 0.14, "round-4-dawn": 0.28, "round-6-dawn": 0.28, "round-8-dawn": 0.28, "round-12-dawn": 0.28, "long-4-dawn": 0.44, "long-6-dawn": 0.44, "long-8-dawn": 0.44, "long-12-dawn": 0.43, "rows-8-dawn": 0.51, "rows-12-dawn": 0.47, "rows-20-dawn": 0.47, "ride-6-dawn": 0.49, "walk-6-dawn": 0.49, "walk-12-dawn": 0.47, "circle-5-dawn": 0.44, "circle-8-dawn": 0.44, "circle-12-dawn": 0.43, "long-5-night": 0.08, "ride-12-dawn": 0.46, "rows-20-night": 0.52, "long-8-night": 0.08, "court-6-night": 0.31, "round-8-golden": 0.28, "court-3-dawn": 0.14, "bare-1-golden": 0.28}}, "wa": "https://wa.me/917862948874", "page": "https://chemistrylabs.in/reactions/"}</script><script>
+<script type="application/json" id="mbCfg">{"door": "https://reactions-door.manavjoshi01.workers.dev", "c": {"title": "Reactions", "line": "Anti-networking with the most ambitious people in your city.", "preview": "Find other members, see what they are up to this week, and join in.", "start": "Start a reaction", "or_find": "or find a member", "bar": "Start a reaction, or find a member", "bar_hint": "Phone jail, Friday 8 pm", "bar_acts": "Something else? Type it", "bar_times": "Or type it: garba, Sunday 8 pm", "tries": [["Phone jail, tonight 8 pm", "jail"], ["Quarterly scream meeting", "scream"], ["Marketing co-founder", "run"], ["Cry now, dessert later", "cry"], ["Petty pickleball, Sunday", "pickle"], ["Garba in the wrong month", "garba"]], "start_q": "Start {q}", "start_any": "Start something", "start_next": "Pick the day, place and spots next", "none": "No member or reaction matches “{q}”.", "fit": "Members who could fit", "seeking": "Looking through what members wrote", "open": "Open reactions", "pick_a": "Pick an activity", "pick_t": "Pick a time", "not_on": "Not on yet", "none_open": "Nothing open yet", "start_one": "Start one", "n_open": "{n} open", "parts": ["Morning", "Afternoon", "Evening"], "times_p": "Tap an empty one to start something then.", "cell_new": "Start something: {day}, {part}", "who1": "{a} is in", "who2": "{a} and {b} are in", "who3": "{a}, {b} and {n} more are in", "join": "Join", "in": "You’re in", "full": "Full", "closed": "Closed", "yours": "Yours", "pending": "With the team", "left": "{n} spots left", "left1": "1 spot left", "left0": "No spots left", "with": "with {host}", "late_full": "The last spot just went.", "late_closed": "This one has closed.", "late_gone": "This one isn’t on any more.", "fail_join": "That didn’t go through. Try again.", "f_when": "Day and time", "f_where": "Location", "f_host": "Host", "f_spots": "Spots", "f_cost": "Cost", "f_by": "Join by", "whos_in": "Who’s in", "more": "+{n} more", "first": "Be the first one in.", "see_you": "You’re in. See you {day} at {time}.", "seat": "Take this seat", "taken": "Taken", "you": "You", "find": "Members", "cal": "Add to calendar", "share": "Send to a member", "copied": "Link copied", "leave": "I can’t make it", "share_text": "{activity}, {when}. Join here:", "pending_note": "The team is having a look. Once they say yes, every member can join.", "free": "Free", "split": "Split the bill", "close_eve": "9 pm the day before", "close_3h": "3 hours before", "close_start": "When it starts", "activity_hint": "Phone jail, pickleball, dinner", "where_hint": "Where you’ll all meet", "cost_hint": "₹200 each", "send": "Send it to the team", "send_team": "Open it to everyone", "done_h": "Got it.", "done_p": "It’s with the team. Once they say yes, every member can see it and join.", "done_h_team": "It’s open.", "done_p_team": "Every member can see it and join.", "many": "You have five waiting with the team. Let those open first.", "fix": "Fill in what’s marked.", "fix_when": "Pick a day and time that’s still ahead.", "fail_send": "That didn’t go through. Send it to us on WhatsApp and we’ll put it up.", "fail_wa": "Send it on WhatsApp", "ask": "Ask for their number", "asked": "Asked. We’ll check with them and connect you on WhatsApp.", "ask_many": "That’s ten in a day. Ask again tomorrow.", "me": "Your profile", "me_note": "This is what you told us. Members always see your name and photo. Edit any line, or tap its eye to hide it.", "shown": "Members can see this. Tap to hide it.", "hidden": "Only you can see this. Tap to show it.", "only_you": "Only you", "likes_note": "Pick up to three", "edit": "Edit", "add": "Add", "save": "Save", "cancel": "Cancel", "bad_link": "Paste a full link, like instagram.com/yourname.", "hints": {"work": "Founder of a skincare brand", "city": "Ahmedabad", "building": "What it is, and who it’s for", "come": "Brand names, hiring, my café list", "help": "Finding my first ten customers", "why": "What you hoped to find here", "links": "instagram.com/yourname"}, "need": "Help members find you", "need_add": "Add {what}.", "need_pic": "your photo", "need_work": "what you do", "need_come": "what people can come to you for", "pic_new": "Change photo", "pic_add": "Add a photo", "pic_auto": "Use my social photo", "pic_none": "Remove photo", "wrong": "Something wrong in the beta? Tell us", "wrong_wa": "My Reactions profile needs a fix: ", "signout": "Sign out on this phone", "w": {"karma": "{n} karma", "k_of": "{n} karma from {p} members", "k_of1": "{n} karma from one member", "k_give": "{n} to give", "k_month": "this month", "k_label": "Your karma, and what you have to give", "k_yours": "your karma", "k_from": "your karma, from {n} members", "k_from1": "your karma, from one member", "k_up": "+{n} in the last 30 days", "k_to": "{n} more to reach {m}", "k_to0": "Your first mark is {m}", "k_none": "Karma is your net worth in the Chemistry Labs society. It grows when you help a member and they thank you.", "k_earn": "Get more karma", "k_earn_none": "Nobody needs anything right now. Offer something, and whoever takes it can thank you.", "k_top": "Most karma in the last 30 days", "k_top0": "Nobody is here yet. Karma from two members puts you first.", "k_top1": "Karma from one more member puts you on this list.", "k_top2": "Karma from two members puts you on this list.", "you_": "You", "k_btn": "Give karma", "k_next": "When a member helps you, thank them with karma. What you don’t give is gone on {next}, when you get a new 100.", "k_out": "You’ve given your 100 this month. You get a new 100 on {next}. Write a thank-you now and it waits in For you.", "k_got": "What members said", "k_gave": "What you gave", "k_undo": "Take it back", "k_show": "Show on my profile", "k_hide": "Take off my profile", "k_priv": "Just between you two", "k_how": "How karma works", "k_how_l": ["Karma is your net worth in the Chemistry Labs society. It grows when you help a member and they thank you.", "A thank-you is 10, 25 or 50 karma. The member you helped picks which.", "Everyone gets 100 to give each month. Giving takes nothing from your own.", "One member can add 100 to your karma in a year, so it grows by helping new people.", "More karma puts your face and your asks nearer the top.", "Everyone can ask, help, start and join, whatever their number.", "Manav can cancel karma that was bought, traded or faked."], "pick_h": "Who helped you?", "pick_hint": "Type their name", "pick_none": "No member by that name.", "give_h": "Thank {a}", "give_p": "One line on what they did for you.", "give_hint": "Spent an hour on my pricing and saved me from a bad deal", "give_btn": "Give {n} karma", "give_btn0": "Send your thanks", "give_size": "How big was the help?", "s10": "Small", "s25": "Big", "s50": "Huge", "give_wait": "You have {n} left this month, so this one waits until {next}.", "give_room": "You can add {n} more to {a}’s karma this year.", "give_full": "You’ve given {a} as much as one member can in a year. Your words still reach them.", "give_tick": "Just between us", "give_note": "They can show it on their profile, with your name.", "give_note2": "Only the two of you will ever see it.", "give_done": "Sent. It reaches {a} in ten minutes, and you can take it back until then.", "give_kept": "Saved. You can send it from {next}.", "you": "For you", "you_none": "Nothing is waiting for you.", "you_more": "and {n} more", "you_quiet": "On its way", "answer_meet": "{a} would like to meet you", "answer_ask": "{a} can help you", "answer_give": "{a} would like what you offered", "answer_p_each": "If you say yes, Manav connects you on WhatsApp.", "answer_p_once": "If you say yes, you write to them first, on WhatsApp.", "yes": "Yes", "no": "No thanks", "notyet": "Not yet", "nope": "No", "ok": "Okay", "said_yes": "You said yes to {a}. The button to write is right here.", "said_yes_each": "You said yes to {a}. Manav will connect you.", "said_no": "Done. They won’t be told.", "write": "You and {a} are connected", "write_p": "Say hello first. The message is typed for you, and {a} gets your number when you send it.", "write_nudge": "{a} is waiting to hear from you", "write_btn": "Write to {a}", "wrote": "Did {a} write to you?", "wrote_no": "We’ll remind them once.", "helped_ask": "Did {a} help?", "helped_give": "Did {a} help?", "helped_least": "You offered {n} karma for this.", "helped_no": "Noted. Only you know that.", "helped_later": "We’ll ask once more in a week.", "yes_meet": "{a} said yes, and will write to you", "soon": "You and {a} both said yes", "soon_p": "Manav will connect you on WhatsApp.", "sent_meet": "You asked to meet {a}", "sent_ask": "You offered {a} your help", "sent_give": "You asked {a} for this", "sent_p": "If they say yes, you’ll see it here.", "passed_ask": "{a} has the help needed. Thank you for offering.", "passed_give": "{a}’s offer is taken. Thank you for asking.", "none": "No answer this time from {a}", "none_p": "It happens to everyone here. {n} more members are a tap away.", "none_btn": "Find a member", "apart": "You and {a} weren’t connected this time", "apart_p": "{n} more members are a tap away.", "got": "{a} gave you {n} karma", "got0": "{a} thanked you", "got_keep": "Keep it to myself", "draft": "Your {n} karma for {a} is saved", "draft0": "Your thank-you to {a} is saved", "draft_p": "You can send it from {from}.", "draft_btn": "Send it", "draft_no": "Throw it away", "rx_no": "{r} isn’t going ahead", "off": "{r} is called off", "off_p": "It was on {when}. That time is yours again.", "released": "Your spot in {r} has been released", "released_p": "Manav will write to you.", "late": "{r} didn’t open in time", "late_p": "Sorry, we didn’t get to it in time. Pick a new date and it goes to Manav again.", "late_btn": "Pick a new date", "ended_ask": "Nobody picked this one up", "ended_give": "Nobody took this one up", "ended_btn": "Put it up again", "ended_no": "Leave it", "thank": "Want to thank anyone from {r}?", "thank_no": "Not this time", "wishes": "Asks and offers", "ask_btn": "Ask for something", "give_a": "Offer something", "wishes_none": "Nobody has asked for anything yet. Yours can be the first.", "needs": "{a} needs", "offers": "{a} offers", "you_need": "You need", "you_offer": "You offer", "days": "{n} days left", "day": "1 day left", "offered": "{n} offered", "offered_0": "Every member can see this", "did": "You replied", "checking": "Being checked", "ask_h": "What do you need?", "ask_p": "One line. Every member sees it with your name, for 14 days.", "ask_hint": "Someone who knows shop leases", "ask_size": "Karma for whoever helps", "pays": "{n} karma for helping", "ask_go": "Ask members", "ask_done": "It’s up. Offers of help will show in For you.", "offer_h": "What can you give?", "offer_p": "One line on something free. Every member sees it with your name, for 14 days.", "offer_hint": "An hour on kitchen costs, for anyone opening a café", "offer_note": "If you also do this for money, say so.", "offer_go": "Offer it", "offer_done": "It’s up. We’ll show you who would like it.", "help_p": "How can you help? One line.", "help_hint": "I signed two last year and can read yours", "help_go": "I can help", "help_done": "Sent. If {a} says yes, you’ll see it in For you.", "want_p": "What would you use it for? One line.", "want_hint": "I’m opening a café in Paldi in March", "want_go": "I’d like this", "then_each": "If {a} says yes, Manav connects you on WhatsApp.", "then_once": "If {a} says yes, they get your WhatsApp and write to you.", "close_it": "Take it down", "closed": "Taken down.", "see_you": "See who replied", "bar_hint": "Phone jail", "search_ask": "Ask members for “{q}”", "search_ask_p": "Every member sees it for 14 days", "meet": "Ask to meet", "meet_p": "One line on why. For work, ideas and help only.", "meet_hint": "I’m opening a studio too, and would love to compare notes", "meet_done": "Sent. If {a} says yes, you’ll see it in For you.", "meet_sent": "You’ve asked to meet. If {a} says yes, you’ll see it in For you.", "meet_later": "You’ve asked in the last 90 days.", "meet_yes": "You two are connected.", "meet_off": "{a} isn’t taking requests to meet right now.", "meet_theirs": "{a} has asked to meet you", "meet_on": "Members can ask to meet you", "on": "On", "off_": "Off", "block": "Block", "block_h": "Block {a}?", "block_p": "{a} can’t find you here, and won’t be told. You also leave anything {a} hosts. If you’re both going to someone else’s reaction, Manav will write to you. You can undo this on your profile.", "blocked": "Blocked. You can undo it on your profile.", "blocked_h": "People you blocked", "unblock": "Undo", "was_blocked": "Blocked", "wrong": "Something went wrong", "report": "Report", "wrong_p": "This goes only to Manav. The other person is never told you said it.", "wrong_hint": "What happened?", "wrong_name": "What happened, and who was it?", "wrong_go": "Send to Manav", "wrong_done": "Manav has it, and will write to you.", "sos": "In danger now? Call 112.", "leave": "Leave Reactions", "leave_h": "Leave Reactions?", "leave_p": "Your profile, asks and spots go, and anything you host is called off. Karma you gave stays. If you miss us, write to us on WhatsApp and we’ll let you back in.", "join_note": "{a} gets your WhatsApp, to send you the exact place.", "area": "The area, like Paldi", "area_note": "You send the exact place to the people who are in.", "host_wa": "WhatsApp", "host_off": "Take off", "host_off_h": "Take {a} off?", "host_off_p": "Their spot opens for someone else, and Manav lets them know.", "call_off": "Call it off", "call_h": "Call off {r}?", "call_p": "Please message everyone who is in first. Their WhatsApp buttons go away when you call it off. Manav is told too.", "call_done": "Called off.", "host_none": "Nobody yet. Send it to a member who would enjoy it.", "withdraw": "Take it back", "since": "With Manav since {when}.", "sure_h": "{a} is in this one", "sure_p": "You blocked them. Join anyway?", "sure_go": "Join anyway", "t_n": "{i} of 4", "t_next": "Next", "t_skip": "Not now", "t1_h": "Hi {a}. I’m so excited to see you here.", "t1_p": "Add a photo, so the people who met you know it’s you.", "t1_name": "Your name, as members see it", "t1_add": "Add a photo", "t1_new": "Change photo", "t2_h": "What you’ve told us", "t2_p": "Members can see these lines. Edit any of them, or tap the eye to hide one.", "t2_h0": "A little about you", "t2_p0": "Members find each other by these. Fill in what you like.", "t3_h": "When you’re not working", "t3_p": "Pick up to three, and find the people who love them too.", "t4_h": "What could someone here help you with?", "t4_was": "You already wrote: “{t}”. Is there one thing you need now?", "t4_p": "Every member sees this with your name, for 14 days. Whoever helps gets 25 karma from you.", "t4_go": "Ask members", "t5_h": "Here’s 100 karma to give.", "t5_p": "Has someone here already helped you? Thank them with 10, 25 or 50, and say what they did. You get a new 100 every month.", "t5_p2": "Your own karma is your net worth in the Chemistry Labs society. It grows when you help someone.", "t5_thank": "Thank someone", "t5_go": "Not now, take me in", "name": "Name", "bad_name": "Use your name, in letters.", "taken": "Another member has this name. Add an initial or your surname.", "fix_size": "That’s more than you can add to their karma this year.", "fix_least": "You offered more than that for this one.", "fix_short": "Add a few words.", "fix_long": "Keep it to one line, under 200 letters.", "fix_contact": "Leave out numbers, emails and links. WhatsApp comes after a yes.", "many_meet": "You have three waiting for an answer. Let one of those come back first.", "many_help": "You have five waiting for an answer. Let one of those come back first.", "many_ask": "You have two up already. Take one down first.", "gone": "This one has closed.", "fail": "That didn’t go through. Try again."}, "only": "Members only", "beta": "Beta", "num_h": "Your registered WhatsApp number", "num_btn": "Sign in", "num_hint": "Registered WhatsApp number", "num_bad": "Type your full number. Outside India, start with + and your country code.", "num_slow": "Too many tries on this Wi-Fi. Wait a minute, then try again.", "num_fail": "That didn’t go through. Try again.", "in_new": "Not a member yet? {link} to a Chemistry Labs experience.", "invite": "Request an invite", "in_h": "Found you.\u003cbr>Now confirm it’s you.", "in_p": "Send us one WhatsApp message from {number}. It’s already typed for you.", "in_btn": "Open WhatsApp", "num_other": "Use another number", "wait_h": "Send it, then come back here.", "wait_p": "This page opens by itself when your message reaches us.", "wait_code": "Your code", "wait_again": "Open WhatsApp again", "wait_laptop": "On a computer? Send this code from your phone to {number}.", "wait_long": "Still waiting. If you’ve sent it, we’ll reply there with a link that signs you in.", "code_h": "Found you.\u003cbr>Enter the code.", "code_p": "Six digits are on their way to {number} on WhatsApp.", "code_bad": "That code isn’t right, or it has run out. Check it, or ask for a new one.", "code_again": "Send a new code", "code_sent": "A new code is on its way.", "code_fail": "That didn’t go through. Try again.", "code_msg": "Send us a message instead", "no_h": "Attend a Chemistry Labs experience first.", "no_p": "If you have already attended, {link}, and they will let you in.", "no_link": "contact Team Chemistry Labs", "let_h": "Add your name, send it, then come back here.", "let_p": "This page opens by itself when we find your visit.", "let_h2": "Got it.\u003cbr>We’re checking.", "let_h2n": "Got it, {name}.\u003cbr>We’re checking.", "let_p2": "We’re in beta, and our list can miss people. We’ll reply on WhatsApp, and this page opens by itself once you’re in.", "let_no": "We looked, and couldn’t find a visit under this number. Come to one, and you’re in.", "used": "That link has been used. Sign in here instead.", "fail": "Couldn’t load Reactions. Check your connection.", "retry": "Try again", "close": "Close"}, "moments": [["scream", "Quarterly scream meeting", "scream|shout|yell", "We stand by the river, count to three and scream. Chai after.", "18:30", "circle"], ["rave", "7 am rave, 9 am meeting", "\\brave|coffee|club|\\bdj\\b|danc|\\bpart(y|ies)\\b|concert|\\bgig|\\bbands?\\b|music|record|vinyl|album", "One hour of loud music and strong coffee. Then you go to work.", "07:00", "circle"], ["job", "Anything but work dinner", "dinner|lunch|brunch|breakfast|supper|food|\\beat|cook|potluck|thali|biryani|pizza|dosa|street|khau|chowk|snack|\\bchai\\b|\\btea\\b", "Dinner with strangers. Say what you do for a living and you pay ₹100.", "20:30", "long"], ["jail", "Phone jail", "phone|offline|detox|\\bcards?\\b|games?\\b|chess|poker|rummy|\\buno\\b|catan|puzzle|quiz|mafia", "Phones go in a locked box for three hours. You talk to people.", "20:00", "round"], ["shaadi", "Fake shaadi, real paneer", "shaadi|wedding|sangeet|baraat|mehendi", "Dhol, sherwanis and a full buffet. Nobody gets married.", "19:00", "circle"], ["nothing", "Do nothing contest", "nothing|meditat|yoga|picnic|\\bpark\\b|\\bnap|silen|\\bread(ing)?\\b|\\bbooks?\\b", "90 minutes on the grass. No phone, no talking, no sleeping. The calmest one wins.", "17:00", "circle"], ["burn", "Business card bonfire", "bonfire|\\bfire|\\bburn|camp|barbe|bbq|grill", "Bring your business cards. We burn them and talk like people.", "20:00", "circle"], ["mushaira", "LinkedIn mushaira", "mushaira|poet|poem|shayari|open mic|karaoke|\\bsing|comedy|stand.?up|theat(re|er)|story", "We read real LinkedIn posts out loud as shayari. Everyone says wah wah.", "21:00", "rows"], ["garba", "Garba in the wrong month", "garba|dandiya|navratri|\\braas\\b", "Navratri is months away. We’re not waiting.", "20:30", "circle"], ["startup", "Pitch your worst startup idea", "startup|pitch|power ?point|slides|film|movie|cinema|screening|\\btalks?\\b|\\bideas?\\b|hack", "Five slides, three minutes, the worst idea you can think of. The room votes.", "19:30", "rows"], ["run", "Run from your inbox", "\\bruns?\\b|running|jog|marathon|\\bwalk|trek|hik(e|ing)|hill|\\brid(e|ing)\\b|cycl|\\bbik(e|ing)\\b|\\bdrive\\b|\\btrip|travel", "An easy 5K with every phone switched off. Breakfast after.", "05:30", "walk"], ["cry", "Cry now, dessert later", "\\bcry(ing)?\\b|\\bsad\\b|tears|\\brain|therapy|heartbreak", "Sad songs, tissues, and nobody asks why. Then hot jalebi.", "09:00", "round"], ["pickle", "Petty pickleball", "pickle|\\btennis|padel|squash|badminton|shuttle|cricket|football|futsal|basketball|volley|frisbee|\\bsports?\\b|\\bmatch\\b", "Doubles. The losing pair has to post about it on LinkedIn.", "19:00", "court"], ["smash", "Smash a printer", "smash|\\brage\\b|\\bbreak(ing)?\\b|printer|destroy", "One old printer, one bat, safety glasses. You know what it did.", "18:00", "circle"], ["ice", "Ice bath, no podcast", "\\bice\\b|cold|plunge|swim|\\bpool\\b|sauna", "Two minutes in ice water. You can’t tell anyone it changed your life.", "07:30", "circle"], ["draw", "Draw me ugly", "\\bdraw|paint|sketch|\\bart\\b|pottery|clay|ceramic|craft|sculpt", "Sit across from a stranger. Two minutes to draw each other, badly.", "18:00", "long"]], "rooms": {"rooms": {"court-4": {"at": [[-1.455, 2.759], [1.505, 3.11], [1.405, -2.709], [-1.505, -3.06]], "fit": 3.95, "tall": 3.95, "tallP": 5.1, "p": [5.03, 10.06], "w": [9.62, 4.5]}, "court-8": {"at": [[-1.455, 2.759], [1.505, 3.11], [1.405, -2.709], [-1.505, -3.06], [-3.863, 1.204], [3.863, -1.154], [-3.863, -1.304], [3.863, 1.355]], "fit": 3.95, "tall": 3.95, "tallP": 5.1, "p": [5.03, 10.06], "w": [9.62, 4.5]}, "court-12": {"at": [[-1.455, 2.759], [1.505, 3.11], [1.405, -2.709], [-1.505, -3.06], [-3.863, 1.204], [3.863, -1.154], [-3.863, -1.304], [3.863, 1.355], [-3.863, 2.609], [3.863, -2.609], [-3.863, -2.709], [3.863, 2.809]], "fit": 3.95, "tall": 3.95, "tallP": 5.1, "p": [5.03, 10.06], "w": [9.62, 4.5]}, "round-4": {"at": [[0.705, -0.705], [0.744, 0.744], [-0.736, 0.736], [-0.751, -0.751]], "fit": 1.42, "tall": 1.42, "tallP": 1.42, "p": [1.83, 3.67], "w": [7.23, 3.38]}, "round-6": {"at": [[0.544, -0.943], [1.143, 0], [0.566, 0.981], [-0.577, 0.999], [-1.111, 0], [-0.561, -0.971]], "fit": 1.5, "tall": 1.5, "tallP": 1.5, "p": [1.83, 3.67], "w": [7.23, 3.38]}, "round-8": {"at": [[0.498, -1.201], [1.251, -0.518], [1.241, 0.514], [0.522, 1.261], [-0.506, 1.221], [-1.231, 0.51], [-1.201, -0.498], [-0.518, -1.251]], "fit": 1.7, "tall": 1.7, "tallP": 1.7, "p": [1.92, 3.83], "w": [7.23, 3.38]}, "round-12": {"at": [[0.446, -1.664], [1.256, -1.256], [1.706, -0.457], [1.727, 0.463], [1.233, 1.233], [0.454, 1.695], [-0.446, 1.664], [-1.256, 1.256], [-1.706, 0.457], [-1.727, -0.463], [-1.233, -1.233], [-0.454, -1.695]], "fit": 2.09, "tall": 2.09, "tallP": 2.09, "p": [2.36, 4.71], "w": [7.23, 3.38]}, "long-4": {"at": [[-0.876, -0.358], [0.876, -0.358], [-0.876, 0.358], [0.876, 0.358]], "fit": 1.75, "tall": 1.45, "tallP": 1.45, "p": [1.97, 3.95], "w": [7.23, 3.38]}, "long-6": {"at": [[-0.876, -0.716], [0.876, -0.716], [-0.876, 0], [0.876, 0], [-0.876, 0.716], [0.876, 0.716]], "fit": 1.75, "tall": 1.78, "tallP": 1.78, "p": [1.97, 3.95], "w": [7.23, 3.38]}, "long-12": {"at": [[-0.876, -1.789], [0.876, -1.789], [-0.876, -1.074], [0.876, -1.074], [-0.876, -0.358], [0.876, -0.358], [-0.876, 0.358], [0.876, 0.358], [-0.876, 1.074], [0.876, 1.074], [-0.876, 1.789], [0.876, 1.789]], "fit": 1.75, "tall": 2.8, "tallP": 2.8, "p": [2.76, 5.52], "w": [7.23, 3.38]}, "rows-8": {"at": [[-1.329, -0.122], [-0.497, -0.122], [0.335, -0.122], [1.167, -0.122], [-1.127, 0.893], [-0.294, 0.893], [0.538, 0.893], [1.37, 0.893]], "fit": 2.39, "tall": 1.75, "tallP": 1.75, "p": [2.7, 5.39], "w": [7.23, 3.38]}, "rows-12": {"at": [[-1.329, -0.629], [-0.497, -0.629], [0.335, -0.629], [1.167, -0.629], [-1.127, 0.386], [-0.294, 0.386], [0.538, 0.386], [1.37, 0.386], [-1.329, 1.401], [-0.497, 1.401], [0.335, 1.401], [1.167, 1.401]], "fit": 2.39, "tall": 2.25, "tallP": 2.25, "p": [2.7, 5.39], "w": [7.23, 3.38]}, "ride-6": {"at": [[-1.768, -0.964], [-0.718, -0.482], [0.921, -1.286], [-1.35, 1.179], [-0.107, 1.661], [1.104, 0.857]], "fit": 3.2, "tall": 2.6, "tallP": 2.6, "p": [3.61, 7.22], "w": [7.23, 3.38]}, "ride-12": {"at": [[-1.768, -3.107], [-0.718, -2.625], [0.921, -3.429], [-1.35, -0.964], [-0.107, -0.482], [1.104, -1.286], [-1.811, 1.179], [-0.439, 1.661], [0.964, 0.857], [-1.629, 3.321], [-0.15, 3.804], [1.382, 3]], "fit": 3.2, "tall": 4.6, "tallP": 4.6, "p": [4.54, 9.08], "w": [11.2, 5.24]}, "walk-6": {"at": [[-1.661, -0.906], [-0.674, -0.453], [0.866, -1.208], [-1.268, 1.107], [-0.101, 1.56], [1.037, 0.805]], "fit": 3.2, "tall": 2.6, "tallP": 2.6, "p": [3.61, 7.22], "w": [7.23, 3.38]}, "walk-12": {"at": [[-1.661, -2.919], [-0.674, -2.466], [0.866, -3.221], [-1.268, -0.906], [-0.101, -0.453], [1.037, -1.208], [-1.701, 1.107], [-0.413, 1.56], [0.906, 0.805], [-1.53, 3.121], [-0.141, 3.574], [1.299, 2.819]], "fit": 3.2, "tall": 4.6, "tallP": 4.6, "p": [4.54, 9.08], "w": [11.2, 5.24]}, "circle-5": {"at": [[0, -1.011], [0.961, -0.312], [0.594, 0.818], [-0.594, 0.818], [-0.961, -0.312]], "fit": 1.55, "tall": 1.55, "tallP": 1.55, "p": [1.83, 3.67], "w": [7.23, 3.38]}, "circle-8": {"at": [[0.454, -1.095], [1.095, -0.454], [1.095, 0.454], [0.454, 1.095], [-0.454, 1.095], [-1.095, 0.454], [-1.095, -0.454], [-0.454, -1.095]], "fit": 1.72, "tall": 1.72, "tallP": 1.72, "p": [1.94, 3.89], "w": [7.23, 3.38]}, "circle-12": {"at": [[0.447, -1.668], [1.221, -1.221], [1.668, -0.447], [1.668, 0.447], [1.221, 1.221], [0.447, 1.668], [-0.447, 1.668], [-1.221, 1.221], [-1.668, 0.447], [-1.668, -0.447], [-1.221, -1.221], [-0.447, -1.668]], "fit": 2.26, "tall": 2.26, "tallP": 2.26, "p": [2.55, 5.1], "w": [7.23, 3.38]}, "long-8": {"at": [[-0.876, -1.074], [0.876, -1.074], [-0.876, -0.358], [0.876, -0.358], [-0.876, 0.358], [0.876, 0.358], [-0.876, 1.074], [0.876, 1.074]], "fit": 1.75, "tall": 2.12, "tallP": 2.12, "p": [2.09, 4.18], "w": [7.23, 3.38]}, "rows-20": {"at": [[-1.746, -1.137], [-0.913, -1.137], [-0.081, -1.137], [0.751, -1.137], [1.583, -1.137], [-1.543, -0.122], [-0.71, -0.122], [0.122, -0.122], [0.954, -0.122], [1.786, -0.122], [-1.746, 0.893], [-0.913, 0.893], [-0.081, 0.893], [0.751, 0.893], [1.583, 0.893], [-1.543, 1.908], [-0.71, 1.908], [0.122, 1.908], [0.954, 1.908], [1.786, 1.908]], "fit": 2.8, "tall": 2.75, "tallP": 2.75, "p": [3.16, 6.32], "w": [7.23, 3.38]}, "long-5": {"at": [[-0.876, -0.358], [0.876, -0.358], [-0.876, 0.358], [0.876, 0.358], [0, 1.105]], "fit": 1.75, "tall": 1.45, "tallP": 1.45, "p": [1.97, 3.95], "w": [7.23, 3.38]}, "court-6": {"at": [[-1.455, 2.759], [1.505, 3.11], [1.405, -2.709], [-1.505, -3.06], [-3.863, 1.204], [3.863, -1.154]], "fit": 3.95, "tall": 3.95, "tallP": 5.1, "p": [5.03, 10.06], "w": [9.62, 4.5]}, "court-3": {"at": [[-1.455, 2.759], [1.505, 3.11], [1.405, -2.709]], "fit": 3.95, "tall": 3.95, "tallP": 5.1, "p": [5.03, 10.06], "w": [9.62, 4.5]}, "bare-1": {"at": [], "fit": 1.9, "tall": 1.9, "tallP": 1.9, "p": [2.14, 4.29], "w": [7.23, 3.38]}}, "lum": {"court-4-night": 0.31, "court-8-night": 0.31, "court-12-night": 0.31, "round-4-night": 0.16, "round-6-night": 0.16, "round-8-night": 0.15, "round-12-night": 0.12, "long-4-night": 0.08, "long-6-night": 0.08, "long-12-night": 0.06, "rows-8-night": 0.62, "rows-12-night": 0.58, "ride-6-night": 0.27, "ride-12-night": 0.2, "walk-6-night": 0.27, "walk-12-night": 0.2, "circle-5-night": 0.31, "circle-8-night": 0.3, "circle-12-night": 0.23, "court-4-golden": 0.14, "court-8-golden": 0.14, "court-12-golden": 0.14, "round-4-golden": 0.28, "round-6-golden": 0.28, "round-12-golden": 0.28, "long-4-golden": 0.44, "long-6-golden": 0.44, "long-8-golden": 0.44, "long-12-golden": 0.43, "rows-8-golden": 0.64, "rows-12-golden": 0.62, "rows-20-golden": 0.62, "ride-6-golden": 0.65, "ride-12-golden": 0.64, "walk-6-golden": 0.65, "walk-12-golden": 0.64, "circle-5-golden": 0.44, "circle-8-golden": 0.44, "circle-12-golden": 0.43, "court-4-day": 0.19, "court-8-day": 0.19, "court-12-day": 0.19, "round-4-day": 0.37, "round-6-day": 0.37, "round-8-day": 0.37, "round-12-day": 0.36, "long-4-day": 0.55, "long-6-day": 0.55, "long-8-day": 0.55, "long-12-day": 0.54, "rows-8-day": 0.67, "rows-12-day": 0.65, "rows-20-day": 0.65, "ride-6-day": 0.68, "ride-12-day": 0.67, "walk-6-day": 0.68, "walk-12-day": 0.67, "circle-5-day": 0.55, "circle-8-day": 0.55, "circle-12-day": 0.54, "court-4-dawn": 0.14, "court-8-dawn": 0.14, "court-12-dawn": 0.14, "round-4-dawn": 0.28, "round-6-dawn": 0.28, "round-8-dawn": 0.28, "round-12-dawn": 0.28, "long-4-dawn": 0.44, "long-6-dawn": 0.44, "long-8-dawn": 0.44, "long-12-dawn": 0.43, "rows-8-dawn": 0.51, "rows-12-dawn": 0.47, "rows-20-dawn": 0.47, "ride-6-dawn": 0.49, "walk-6-dawn": 0.49, "walk-12-dawn": 0.47, "circle-5-dawn": 0.44, "circle-8-dawn": 0.44, "circle-12-dawn": 0.43, "long-5-night": 0.08, "ride-12-dawn": 0.46, "rows-20-night": 0.52, "long-8-night": 0.08, "court-6-night": 0.31, "round-8-golden": 0.28, "court-3-dawn": 0.14, "bare-1-golden": 0.28}}, "wa": "https://wa.me/917862948874", "page": "https://chemistrylabs.in/reactions/"}</script><script>
 /* Starting a reaction: the form on the members page (chemistrylabs.in/reactions/), inlined by build.py ahead of
    members.js, which opens it. The seven fields are Manav's, in his order. The day and the closing time are picked, so a
    reaction can be sorted, closed and put in a calendar. The door checks it all again and keeps it for the team
@@ -693,6 +797,292 @@ div.sq{width:min(300px,76vw);cursor:default}
   };
 })();
 
+/* The world on the members page: karma, asks, offers, meeting, what waits for you, and the first visit. members.js hands
+   over its tools as A and calls the few functions returned at the end. The rules live in the door (src/world.js there); this
+   only shows what the door says, so a page that is out of date can't get round them. With the world off, nothing here shows. */
+window.rxWorld = function (A) {
+  'use strict';
+  var $ = A.$, W = A.W.w, esc = A.esc, first = A.first, photo = A.photo, S = null, was = null, page = document.querySelector('.mb');
+  var each = function (l, f) { Array.prototype.forEach.call(l, f); };
+  var say = function (k, o) { return A.fill(W[k], o || {}); };
+  var on = function () { return !!S; }, mode = function (k) { return k + (S.each ? '_each' : '_once'); };
+  var person = function (id) { return A.people().filter(function (p) { return p.id === id; })[0]; };
+  var btn = function (cls, act, text, more) { return '<button class="' + cls + '" type="button" data-do="' + act + '"' + (more || '') + '>' + text + '</button>'; };
+  function call(path, data) { return A.ask(path, data).then(function (r) { if (r.w) { S = r.w; draw(); } return r; }); }
+  var failed = function () { A.toast(W.fail, true); };
+
+  /* ── your karma, on every screen ── */
+  each(document.querySelectorAll('.mb-sheet'), function (d) {
+    if (/^(karma|tour)$/.test(d.id)) return;
+    var b = document.createElement('button'), top = d.querySelector('.find-top'), x = d.querySelector('.mb-x'); b.type = 'button'; b.className = 'mb-k'; b.hidden = true; b.setAttribute('data-karma', ''); b.setAttribute('aria-label', W.k_label);
+    if (top) top.appendChild(b); else x.parentNode.insertBefore(b, x);
+  });
+  document.addEventListener('click', function (e) { if (S && e.target.closest('[data-karma]')) { A.buzz(6); A.open($('karma'), A.me().pic); drawKarma(true); } });
+  /* A number that climbs to where it is. */
+  function climb(el, from, to, put, ms) {
+    if (A.calm || from >= to) { el.innerHTML = put(to); return; }
+    var t0 = 0, n = el._n = (el._n || 0) + 1; el.innerHTML = put(from);
+    requestAnimationFrame(function step(t) { if (el._n !== n) return; t0 = t0 || t; var k = Math.min(1, (t - t0) / ms); el.innerHTML = put(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); });
+  }
+  /* What they had when they last looked, so karma that came while they were away is seen arriving. */
+  var came = null;
+  function chip() {
+    var k = S.karma, seen = was; if (seen === null) { try { seen = JSON.parse(localStorage.getItem('rxseen')); } catch (e) { seen = null; } if (!seen || seen.id !== k.of) seen = null; else seen = seen.n; }
+    var up = seen !== null && k.n > seen, by = k.n - seen, sub = k.n ? say('k_give', { n: k.left }) : esc(W.k_month); was = k.n; try { localStorage.setItem('rxseen', JSON.stringify({ id: k.of, n: k.n })); } catch (e) {}
+    if (up) came = { by: by, till: Date.now() + 4200 };
+    if (!up && $('kBtn')._n && came && Date.now() < came.till) return;   /* it is still climbing: a redraw leaves it be */
+    $('kBtn').innerHTML = '<span></span><small>' + (up ? '+' + by : sub) + '</small>'; $('kBtn').hidden = false;
+    var put = function (n) { return k.n ? say('karma', { n: n }) : say('k_give', { n: k.left }); }; climb($('kBtn').firstChild, up ? seen : k.n, k.n, put, 1100);
+    each(document.querySelectorAll('.mb-k'), function (b) { b.hidden = false; b.innerHTML = put(k.n); });
+    if (up) { setTimeout(chip, 4300); each(document.querySelectorAll('[data-karma]'), function (b) { b.classList.add('up'); setTimeout(function () { b.classList.remove('up'); }, 800); }); }
+  }
+  var MARKS = [50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000];
+  function drawKarma(open) {
+    var k = S.karma, row = function (x, foot) { return '<div class="w-it">' + photo(x.who) + '<p class="say">' + esc(x.words) + '</p><p class="dim">' + esc(x.who.name) + (x.size ? ' · ' + say('karma', { n: x.size }) : '') + (x.priv ? ' · ' + esc(W.k_priv) : '') + '</p>' + (foot ? '<div class="w-do">' + foot + '</div>' : '') + '</div>'; };
+    var next = MARKS.filter(function (m) { return m > k.n; })[0], from = MARKS.filter(function (m) { return m <= k.n; }).pop() || 0, sec = function (h, b) { return '<section class="w-sec"><h3>' + esc(h) + '</h3>' + b + '</section>'; };
+    var earn = S.wishes.filter(function (w) { return w.kind === 'ask' && !w.mine && !w.asked; }).sort(function (a, b) { return b.size - a.size; }).slice(0, 3);
+    var place = function (i, who, n, you) { var in_ = '<i>' + i + '</i>' + (photo(who) || '<span class="ph"></span>') + '<span>' + esc(you ? W.you_ : who.name) + '</span><b>' + n + '</b>'; return '<li' + (you ? ' class="you"' : '') + '>' + (you ? '<div>' + in_ + '</div>' : btn('', 'who', in_, ' data-id="' + esc(who.id) + '"')) + '</li>'; };
+    $('karmaIn').innerHTML = '<div class="kk"><b id="kN">' + k.n + '</b><span>' + (k.people > 1 ? say('k_from', { n: k.people }) : esc(k.people ? W.k_from1 : W.k_yours)) + '</span>' + (k.up ? '<span class="dim">' + say('k_up', { n: k.up }) + '</span>' : '') +
+        (next ? '<div class="k-to"><i style="width:' + Math.max(1.5, 100 * (k.n - from) / (next - from)).toFixed(1) + '%"></i></div><span class="dim">' + say(k.n ? 'k_to' : 'k_to0', { n: next - k.n, m: next }) + '</span>' : '') + '</div>' +
+      (k.n ? '' : '<p class="mb-dim">' + esc(W.k_none) + '</p>') + btn('go go--xl', 'pick', esc(W.k_btn) + '<small>' + say('k_give', { n: k.left }) + '</small>') + '<p class="mb-dim">' + say(k.left >= k.sizes[0] ? 'k_next' : 'k_out', { next: k.next.replace(' ', '\u00a0') }) + '</p>' +
+      sec(W.k_earn, (earn.length ? '<div class="wish-l">' + earn.map(wishRow).join('') + '</div>' : '<p class="mb-dim">' + esc(W.k_earn_none) + '</p>') + '<div class="ways"><button class="go" type="button" data-post="give">' + esc(W.give_a) + '</button></div>') +
+      sec(W.k_top, (k.top.length ? '<ol class="race">' + k.top.map(function (x, i) { return place(i + 1, x.who, x.n, x.you); }).join('') + (k.place > k.top.length ? place(k.place, A.me(), k.up, true) : '') + '</ol>' : '') + (k.top.length ? (k.more ? '<p class="mb-dim">' + esc(W['k_top' + k.more]) + '</p>' : '') : '<p class="mb-dim">' + esc(W.k_top0) + '</p>')) +
+      (k.got.length ? sec(W.k_got, k.got.map(function (x) { return row(x, (x.priv ? '' : btn('go', x.show ? 'k-hide' : 'k-show', esc(x.show ? W.k_hide : W.k_show), ' data-id="' + x.id + '"')) + btn('mb-tl', 'wrong', esc(W.report), ' data-kind="karma" data-id="' + x.id + '"')); }).join('')) : '') +
+      (k.gave.length ? sec(W.k_gave, k.gave.map(function (x) { return row(x, x.undo ? btn('go', 'k-undo', esc(W.k_undo), ' data-id="' + x.id + '"') : ''); }).join('')) : '') +
+      sec(W.k_how, '<ul class="how">' + W.k_how_l.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>');
+    if (open) climb($('kN'), 0, k.n, String, 900);
+  }
+
+  /* ── one line, to one person ── every place someone writes something is this sheet */
+  var now = null;
+  function talk(o) {
+    now = o; $('talkH').innerHTML = o.h; $('talkQ').innerHTML = o.quote || ''; $('talkB').hidden = !o.label; $('talkL').textContent = o.label || ''; $('talkT').value = o.text || ''; $('talkT').placeholder = o.hint || '';
+    $('talkK').hidden = !o.tick; $('talkK').querySelector('b').textContent = o.tick || ''; $('talkC').checked = false; $('talkE').textContent = ''; $('talkGo').hidden = !o.go; $('talkS').hidden = !o.sizes; if (o.sizes) { $('talkSL').textContent = o.sizeL; o.size = o.sizes.indexOf(o.size) < 0 ? o.sizes[o.sizes.length - 1] : o.size; $('talkSB').innerHTML = o.sizes.map(function (n) { return '<button type="button" data-size="' + n + '"><b>' + n + '</b><span>' + esc(W['s' + n] || '') + '</span></button>'; }).join(''); } size(); $('talkGo').classList.remove('busy');
+    $('talkM').innerHTML = o.more || ''; A.open($('talk'), o.pic || ''); if (o.label && !A.touch) $('talkT').focus();
+  }
+  /* What the note and the button say follows the size and the tick. */
+  function size() {
+    each($('talkSB').children, function (b) { b.setAttribute('aria-pressed', String(+b.dataset.size === now.size)); });
+    $('talkN').innerHTML = now.noteOf ? now.noteOf($('talkC').checked) : now.note || ''; $('talkGo').querySelector('.lbl').textContent = typeof now.go === 'function' ? now.go() : now.go || '';
+  }
+  $('talkSB').addEventListener('click', function (e) { var b = e.target.closest('[data-size]'); if (!b) return; A.buzz(6); now.size = +b.dataset.size; $('talkE').textContent = ''; size(); });
+  $('talkC').addEventListener('change', size);
+  $('talkT').addEventListener('input', function () { $('talkE').textContent = ''; });
+  $('talkF').addEventListener('submit', function (e) {
+    e.preventDefault(); var o = now, b = $('talkGo'), v = $('talkT').value.trim(); if (!o || !o.go || b.classList.contains('busy')) return;
+    if (o.label && !o.free && v.length < 3) { $('talkE').textContent = W.fix_short; return $('talkT').focus(); }
+    b.classList.add('busy');
+    o.send(v, $('talkC').checked, o.size || 0).then(function (r) {
+      b.classList.remove('busy');
+      if (!r.ok) { A.buzz([12, 60, 12]); $('talkE').textContent = r.fix ? W['fix_' + r.fix] : r.many ? W[o.many] : r.off ? W.meet_off.replace('{a}', first(o.who.name)) : r.gone ? W.gone : W.fail; return; }
+      A.buzz(14); A.close($('talk')); var t = o.done && o.done(r); if (t) A.toast(t);
+    }).catch(function () { b.classList.remove('busy'); $('talkE').textContent = W.fail; });
+  });
+  var plain = function (k, o) { return W[k].replace(/\{(\w+)\}/g, function (_, x) { return o[x]; }); };
+  /* help: the item that asked "Did they help?". Saying yes is this sheet, so what was offered is what they get. */
+  function give(p, text, after, help) {
+    if (!p || !p.id) return;
+    var k = S.karma, a = first(p.name), room = help ? help.room : k.room[p.id] === undefined ? k.most : k.room[p.id], sizes = k.sizes.filter(function (n) { return n <= room && n >= (help && help.least || 0); });
+    talk({ who: p, pic: p.pic, h: say('give_h', { a: first(p.name) }), label: W.give_p, hint: W.give_hint, text: text, tick: W.give_tick, sizes: sizes.length && sizes, sizeL: W.give_size, size: help && help.least || Math.min(25, sizes[sizes.length - 1] || 0),
+      go: function () { return sizes.length ? plain('give_btn', { n: now.size }) : W.give_btn0; },
+      noteOf: function (t) { return (!sizes.length ? say('give_full', { a: a }) + '<br>' : now.size > k.left ? say('give_wait', { n: k.left, next: k.next.replace(' ', '\u00a0') }) + '<br>' : room < 50 ? say('give_room', { n: room, a: a }) + '<br>' : '') + esc(t ? W.give_note2 : W.give_note); },
+      send: function (v, t, n) { return call('/w/give', { id: p.id, words: v, priv: t, size: n, tie: help && help.id }); },
+      done: function (r) { if (after) after(); if ($('pick').open) A.close($('pick')); return r.kept ? plain('give_kept', { next: S.karma.next.replace(' ', '\u00a0') }) : plain('give_done', { a: first(p.name) }); } });
+  }
+  function meet(p) {
+    var a = first(p.name);
+    talk({ who: p, pic: p.pic, h: esc(W.meet), quote: esc(p.name), label: W.meet_p, hint: W.meet_hint, note: say(mode('then'), { a: a }), go: W.meet, many: 'many_meet',
+      send: function (v) { return call('/w/meet', { id: p.id, note: v }); }, done: function (r) { if ($('who').open) act(p); return r.both ? plain(r.wait ? 'said_yes_each' : 'said_yes', { a: a }) : plain('meet_done', { a: a }); } });
+  }
+  function post(kind, text) {
+    var g = kind === 'give';
+    talk({ h: esc(g ? W.offer_h : W.ask_h), label: g ? W.offer_p : W.ask_p, hint: g ? W.offer_hint : W.ask_hint, text: text, sizes: g ? null : S.karma.sizes, sizeL: W.ask_size, size: 25, note: g ? esc(W.offer_note) : '', go: g ? W.offer_go : W.ask_go, many: 'many_ask',
+      send: function (v, t, n) { return call('/w/post', { kind: kind, text: v, size: n }); }, done: function () { if ($('find').open) A.close($('find')); return g ? W.offer_done : W.ask_done; } });
+  }
+  function wish(id) {
+    var w = S.wishes.filter(function (x) { return x.id === id; })[0]; if (!w) return;
+    var a = first(w.who.name), g = w.kind === 'give', p = person(w.who.id);
+    if (w.mine) return talk({ h: esc(g ? W.you_offer : W.you_need), quote: esc(w.text), note: w.checking ? esc(W.checking) : w.offers ? say('offered', { n: w.offers }) : esc(W.offered_0), go: w.offers ? W.see_you : '',
+      send: function () { return Promise.resolve({ ok: true }); }, done: function () { openYou(); }, more: btn('mb-tl', 'close', esc(W.close_it), ' data-id="' + w.id + '"') });
+    talk({ who: w.who, pic: w.who.pic, h: say(g ? 'offers' : 'needs', { a: a }), quote: esc(w.text) + (w.size ? '<small>' + say('pays', { n: w.size }) + '</small>' : ''), label: w.asked ? '' : g ? W.want_p : W.help_p, hint: g ? W.want_hint : W.help_hint, note: w.asked ? esc(W.did) : say(mode('then'), { a: a }), go: w.asked ? '' : g ? W.want_go : W.help_go, many: 'many_help',
+      more: (p ? btn('mb-tl', 'who', esc(p.name), ' data-id="' + p.id + '"') : '') + btn('mb-tl', 'wrong', esc(W.report), ' data-kind="wish" data-id="' + w.id + '"'),
+      send: function (v) { return call('/w/offer', { id: w.id, note: v }); }, done: function () { return plain('help_done', { a: a }); } });
+  }
+  function wrong(kind, id) {
+    talk({ h: esc(W.wrong), quote: esc(W.wrong_p), label: kind === 'name' ? W.wrong_name : W.wrong_hint, free: kind !== 'name', note: esc(W.sos), go: W.wrong_go,
+      send: function (v) { return call('/w/wrong', { kind: kind, id: id, words: v }); }, done: function () { if (kind === 'reaction') { A.refresh(); if ($('rx').open) A.close($('rx')); } return W.wrong_done; } });
+  }
+  var ask = function (h, p, go, send, done) { talk({ h: h, quote: p, go: go, send: send, done: done }); };
+
+  /* ── what waits for you ── */
+  var line = function (x) {
+    var o = { a: x.who ? (x.t === 'answer' ? x.who.name : first(x.who.name)) : '', r: x.activity || '', n: x.size || '' }, k = x.t;
+    return say(k === 'karma' ? (x.size ? 'got' : 'got0') : k === 'draft' && !x.size ? 'draft0' : k === 'no' ? 'rx_no' : k === 'write' && x.nudge ? 'write_nudge' : k === 'yes' ? 'yes_meet' : W[k + '_' + x.kind] ? k + '_' + x.kind : k, o);
+  };
+  function item(x) {
+    var id = ' data-id="' + esc(x.id) + '"', key = ' data-key="' + esc(x.key) + '"', ok = btn('go', 'nod', esc(W.ok), key), q = function (t) { return t ? '<p class="say">“' + esc(t) + '”</p>' : ''; }, p = function (t) { return t ? '<p class="dim">' + t + '</p>' : ''; };
+    var bad = btn('mb-tl', 'wrong', esc(W.report), ' data-kind="tie"' + id), body = '', foot = '';
+    if (x.t === 'answer') { body = p(x.kind === 'meet' ? '' : esc(x.text)) + q(x.note); foot = btn('mb-save', 'yes', esc(W.yes), id) + btn('go', 'no', esc(W.no), id) + bad; }
+    else if (x.t === 'write') { body = p(x.text ? esc(x.text) : '') + p(say('write_p', { a: first(x.who.name) })); foot = '<a class="mb-save" href="' + esc(x.wa) + '" target="_blank" rel="noopener" data-do="wrote"' + id + '>' + say('write_btn', { a: first(x.who.name) }) + '</a>' + bad; }
+    else if (x.t === 'wrote') { body = p(esc(x.text || x.note)); foot = btn('mb-save', 'did', esc(W.yes), id) + btn('go', 'didnt', esc(W.notyet), id); }
+    else if (x.t === 'helped') { body = p(esc(x.text)) + p(x.least ? say('helped_least', { n: x.least }) : ''); foot = btn('mb-save', 'h-yes', esc(W.yes), id) + btn('go', 'h-later', esc(W.notyet), id) + btn('go', 'h-no', esc(W.nope), id) + bad; }
+    else if (x.t === 'karma') { body = q(x.words) + p(x.priv ? esc(W.k_priv) : ''); foot = x.priv ? ok : btn('mb-save', 'k-show', esc(W.k_show), id + key) + btn('go', 'nod', esc(W.got_keep), key); }
+    else if (x.t === 'draft') { body = q(x.words) + p(x.can ? '' : say('draft_p', { from: x.from })); foot = (x.can ? btn('mb-save', 'k-send', esc(W.draft_btn), id) : '') + btn('go', 'k-undo', esc(W.draft_no), id); }
+    else if (x.t === 'none') { body = p(esc(x.text || x.note)) + p(say('none_p', { n: Math.max(0, A.people().length - 2) })); foot = btn('mb-save', 'find', esc(W.none_btn), key) + ok; }
+    else if (x.t === 'apart') { body = p(esc(x.text || x.note)) + p(say('apart_p', { n: Math.max(0, A.people().length - 2) })); foot = btn('mb-save', 'find', esc(W.none_btn), key) + ok; }
+    else if (x.t === 'released') { body = p(esc(W.released_p)); foot = ok; }
+    else if (x.t === 'no') { body = q(x.line); foot = ok; }
+    else if (x.t === 'off') { body = p(say('off_p', { when: x.when })); foot = ok; }
+    else if (x.t === 'late') { body = p(esc(W.late_p)); foot = btn('mb-save', 'late', esc(W.late_btn), key + ' data-name="' + esc(x.activity) + '"') + ok; }
+    else if (x.t === 'ended') { body = p(esc(x.text)); foot = btn('mb-save', 'again', esc(W.ended_btn), id) + btn('go', 'nod', esc(W.ended_no), key); }
+    else if (x.t === 'thank') { body = '<div class="faces">' + x.all.map(face).join('') + '</div>'; foot = btn('go', 'nod', esc(W.thank_no), key) + '<button type="button" class="mb-tl" data-wrong="name">' + esc(W.wrong) + '</button>'; }
+    else if (x.t === 'sent' || x.t === 'yes' || x.t === 'soon') body = p(esc(x.text || x.note)) + (x.t === 'yes' ? '' : p(esc(x.t === 'soon' ? W.soon_p : W.sent_p)));
+    else { body = p(esc(x.text || '')); foot = ok; }
+    /* Who it is opens their page, so nobody answers without knowing who asks. */
+    var h = line(x), see = x.who && x.who.id && person(x.who.id), n = see && esc(x.t === 'answer' ? x.who.name : first(x.who.name)), to = ' type="button" data-do="who" data-id="' + (see ? esc(x.who.id) : '') + '"';
+    if (see) h = h.replace(n, '<button class="w-nm"' + to + '>' + n + '</button>');
+    return '<article class="w-it">' + (x.who ? (see && photo(x.who) ? '<button class="w-ph"' + to + ' tabindex="-1" aria-hidden="true">' + photo(x.who) + '</button>' : photo(x.who)) : '') + '<h4>' + h + '</h4>' + body + (foot ? '<div class="w-do">' + foot + '</div>' : '') + '</article>';
+  }
+  var face = function (p) { return '<button type="button" class="face" data-do="give" data-id="' + esc(p.id) + '"><span class="face-p"><i>' + esc(p.name) + '</i>' + photo(p) + '</span><b>' + esc(first(p.name)) + '</b></button>'; };
+  function drawYou() {
+    var a = S.you.filter(function (x) { return !x.quiet; }), z = S.you.filter(function (x) { return x.quiet; });
+    $('youIn').innerHTML = (a.some(function (x) { return x.t === 'answer'; }) ? '<p class="mb-dim">' + esc(W[mode('answer_p')]) + '</p>' : '') + (a.length ? a.map(item).join('') : '<p class="mb-dim">' + esc(W.you_none) + '</p>') + (z.length ? '<h3>' + esc(W.you_quiet) + '</h3>' + z.map(item).join('') : '');
+  }
+  function openYou() { drawYou(); A.open($('you'), ''); }
+  function drawWaits() {
+    var a = S.you.filter(function (x) { return !x.quiet; }), el = $('waits'), x = a[0] || S.you[0]; el.hidden = !x; if (!x) return;
+    var n = (a.length || S.you.length) - 1; el.innerHTML = '<span><b>' + line(x) + '</b>' + (n ? '<small>' + say('you_more', { n: n }) + '</small>' : '') + '</span>' + (x.who && photo(x.who) || A.GO);
+  }
+  $('waits').addEventListener('click', function () { A.buzz(6); openYou(); });
+
+  /* ── asks and offers, under the board ── */
+  function wishRow(w) {
+      var g = w.kind === 'give', left = w.days > 1 ? say('days', { n: w.days }) : esc(W.day), a = first(w.who.name);
+      return '<button class="mb-row wish" type="button" data-do="wish" data-id="' + w.id + '"><span><small>' + (w.mine ? esc(g ? W.you_offer : W.you_need) : say(g ? 'offers' : 'needs', { a: a })) + '</small><b>' + esc(w.text) + '</b><small>' +
+        (w.mine ? (w.checking ? esc(W.checking) : (w.offers ? say('offered', { n: w.offers }) + ' · ' : '') + left) : w.asked ? esc(W.did) : (w.size ? say('pays', { n: w.size }) + ' · ' : '') + left) + '</small></span>' + photo(w.who) + '</button>';
+  }
+  function drawWishes() {
+    $('wishes').hidden = false; $('wishL').innerHTML = S.wishes.map(wishRow).join('') || '<p class="mb-none">' + esc(W.wishes_none) + '</p>';
+  }
+
+  /* ── every button in here ── */
+  var tie = function (path, id, data, text) { return call(path, Object.assign({ id: id }, data)).then(function (r) { if (!r.ok) return failed(); A.buzz(10); if (text) A.toast(typeof text === 'function' ? text(r) : text); return r; }).catch(failed); };
+  var DO = {
+    pick: function () { drawPick(''); $('pickQ').value = ''; A.open($('pick'), ''); }, give: function (b) { var k = b.closest('#pick') ? null : b; give(person(b.dataset.id)); if (k) return; },
+    wish: function (b) { wish(b.dataset.id); }, who: function (b) { var p = person(b.dataset.id); if (p) A.profile(p); }, wrong: function (b) { wrong(b.dataset.kind, b.dataset.id); },
+    close: function (b) { A.close($('talk')); tie('/w/close', b.dataset.id, {}, W.closed); },
+    yes: function (b) { var x = S.you.filter(function (y) { return y.id === b.dataset.id; })[0], a = first(x.who.name); tie('/w/answer', x.id, { yes: true }, function (r) { return plain(r.wait ? 'said_yes_each' : 'said_yes', { a: a }); }); },
+    no: function (b) { tie('/w/answer', b.dataset.id, { yes: false }, W.said_no); },
+    wrote: function (b) { setTimeout(function () { call('/w/nod', { key: 'wrote:' + b.dataset.id }).catch(function () {}); }, 600); },
+    did: function (b) { tie('/w/wrote', b.dataset.id, { yes: true }); }, didnt: function (b) { tie('/w/wrote', b.dataset.id, { yes: false }, W.wrote_no); },
+    'h-yes': function (b) { var x = S.you.filter(function (y) { return y.t === 'helped' && y.id === b.dataset.id; })[0], p = x && (person(x.who.id) || { id: x.to, name: x.who.name, pic: x.who.pic }); if (p) give(p, '', null, x); },
+    'h-later': function (b) { tie('/w/helped', b.dataset.id, { how: 'later' }, W.helped_later); }, 'h-no': function (b) { tie('/w/helped', b.dataset.id, { how: 'no' }, W.helped_no); },
+    'k-show': function (b) { tie('/w/karma', b.dataset.id, { how: 'show' }).then(function (r) { if (r && b.dataset.key) call('/w/nod', { key: b.dataset.key }); }); },
+    'k-hide': function (b) { tie('/w/karma', b.dataset.id, { how: 'hide' }); }, 'k-undo': function (b) { tie('/w/karma', b.dataset.id, { how: 'undo' }); }, 'k-send': function (b) { tie('/w/karma', b.dataset.id, { how: 'send' }); },
+    again: function (b) { tie('/w/again', b.dataset.id, {}, W.ask_done); }, nod: function (b) { call('/w/nod', { key: b.dataset.key }).catch(failed); },
+    find: function (b) { call('/w/nod', { key: b.dataset.key }); A.close($('you')); A.find(''); }, late: function (b) { call('/w/nod', { key: b.dataset.key }); A.plan(b.dataset.name); },
+    meet: function () { meet(person($('prof').dataset.id)); }, thank: function () { give(person($('prof').dataset.id)); }, you: openYou,
+    block: function () { var p = person($('prof').dataset.id), a = first(p.name); ask(say('block_h', { a: a }), say('block_p', { a: a }), W.block, function () { return call('/w/block', { id: p.id }); }, function () { A.close($('who')); A.reload(); return W.blocked; }); },
+    unblock: function (b) { tie('/w/block', b.dataset.id, { on: false }).then(function (r) { if (r) { A.reload(); mine(); } }); },
+    nomeet: function () { call('/w/nomeet', { on: S.meet }).then(mine).catch(failed); },
+    leave: function () { ask(esc(W.leave_h), esc(W.leave_p), W.leave, function () { return A.ask('/w/leave'); }, function () { A.out(); }); },
+    release: function (b) { var id = $('rxIn').querySelector('.mb-rx').dataset.id; ask(say('host_off_h', { a: b.dataset.name }), esc(W.host_off_p), W.host_off, function () { return call('/w/release', { id: id, who: b.dataset.id }); }, function () { A.refresh(); }); },
+    off: function (b) { ask(say('call_h', { r: b.dataset.name }), esc(b.dataset.n > 0 ? W.call_p : ''), b.textContent, function () { return call('/w/off', { id: b.dataset.id }); }, function () { A.close($('rx')); A.refresh(); return W.call_done; }); }
+  };
+  document.addEventListener('click', function (e) {
+    if (!S) return; var b = e.target.closest('[data-do]'), p = e.target.closest('[data-post]'), w = e.target.closest('[data-wrong]');
+    if (p) { A.buzz(6); post(p.dataset.post); } else if (w) wrong(w.dataset.wrong, ''); else if (b && DO[b.dataset.do]) { A.buzz(6); DO[b.dataset.do](b); }
+  });
+
+  /* ── who helped you ── */
+  function drawPick(v) {
+    var k = A.norm(v).trim(), l = A.people().filter(function (p) { return p.id !== A.me().id && (!k || A.norm(p.name).split(/\s+/).some(function (n) { return n.indexOf(k) === 0; }) || A.norm(p.name).indexOf(k) === 0); }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+    $('pickF').innerHTML = l.map(face).join('') || '<p class="mb-none" style="grid-column:1/-1">' + esc(W.pick_none) + '</p>';
+  }
+  $('pickQ').addEventListener('input', function () { drawPick(this.value); });
+
+  /* ── their page ── */
+  function act(p) {
+    var box = $('askBox'), a = first(p.name), head = $('prof').querySelector('header'), n = S.n[p.id];
+    if (n && !head.querySelector('.mb-tok')) head.querySelector('h2').insertAdjacentHTML('afterend', '<span class="mb-tok">' + say('karma', { n: n }) + '</span>');
+    if (!box) return; box.innerHTML = ''; head.insertAdjacentElement('afterend', box); var end = document.createElement('div'); end.className = 'mb-do'; $('prof').appendChild(end);
+    A.ask('/w/person', { id: p.id }).then(function (r) {
+      if ($('prof').dataset.id !== p.id) return; if (!r.ok) return;
+      var m = r.meet, dl = $('prof').querySelector('dl'); each($('prof').querySelectorAll('.w-said'), function (x) { x.remove(); }); each($('prof').querySelectorAll('.mb-prof>.mb-do'), function (x) { if (x !== end) x.remove(); });
+      var tok = head.querySelector('.mb-tok'); if (tok && r.people) tok.innerHTML = say(r.people > 1 ? 'k_of' : 'k_of1', { n: r.n, p: r.people });
+      if (r.said.length) (dl || box).insertAdjacentHTML('afterend', '<section class="w-said">' + r.said.map(function (k) { return '<div class="w-it">' + photo(k.who) + '<p class="say">' + esc(k.words) + '</p><p class="dim">' + esc(k.who.name) + (k.size ? ' · ' + say('karma', { n: k.size }) : '') + '</p></div>'; }).join('') + '</section>');
+      box.innerHTML = '<div class="w-act">' + (m === 'ok' ? '<button class="rx-btn" type="button" data-do="meet"><span class="lbl">' + esc(W.meet) + '</span>' + A.ARW + '</button>' : m === 'theirs' ? btn('go go--xl', 'you', say('meet_theirs', { a: a })) : '<p class="mb-asked">' + say('meet_' + m, { a: a }) + '</p>') +
+        btn('go go--xl go--in', 'thank', esc(W.k_btn) + '<small>' + say('k_give', { n: S.karma.left }) + '</small>') + '</div>'; end.innerHTML = btn('mb-tl', 'block', esc(W.block)) + btn('mb-tl', 'wrong', esc(W.wrong), ' data-kind="person" data-id="' + esc(p.id) + '"');
+    }).catch(function () {});
+  }
+  /* ── your own profile: who can ask to meet you, who you blocked, and the way out ── */
+  function mine() {
+    var el = $('mineW'); if (!el) { el = document.createElement('div'); el.id = 'mineW'; el.className = 'w-set'; $('mineF').parentNode.insertBefore(el, $('mineF').nextSibling); }
+    if (!S || $('tour').open) { el.hidden = true; return; } el.hidden = false;
+    el.innerHTML = '<div><span>' + esc(W.meet_on) + '</span><button class="go" type="button" data-do="nomeet" aria-pressed="' + S.meet + '">' + esc(S.meet ? W.on : W.off_) + '</button></div>' +
+      S.blocked.map(function (b) { return '<div><span>' + esc(b.name) + '<br><small>' + esc(W.was_blocked) + '</small></span>' + btn('go', 'unblock', esc(W.unblock), ' data-id="' + esc(b.id) + '"') + '</div>'; }).join('') +
+      ''; if (!document.querySelector('#mine .mb-foot [data-do=leave]')) document.querySelector('#mine .mb-foot').insertAdjacentHTML('beforeend', btn('mb-tl', 'leave', esc(W.leave)));
+  }
+
+  /* ── a reaction: what the host can do, and what joining means ── */
+  function rx(r) {
+    if (r.own) {
+      var n = r.going.length, off = btn('mb-tl', 'off', esc(r.state === 'pending' ? W.withdraw : W.call_off), ' data-id="' + esc(r.id) + '" data-name="' + esc(r.activity) + '" data-n="' + n + '"');
+      var l = r.going.map(function (g) { return '<li><span>' + esc(g.name) + '</span>' + btn('mb-tl', 'release', esc(W.host_off), ' data-id="' + esc(g.id) + '" data-name="' + esc(first(g.name)) + '"') + (g.wa ? '<a class="mb-save" href="' + esc(g.wa) + '" target="_blank" rel="noopener">' + esc(W.host_wa) + '</a>' : '') + '</li>'; }).join('');
+      return { list: l && '<ul class="host">' + l + '</ul>', off: off, note: '' };
+    }
+    return { list: '', off: btn('mb-tl', 'wrong', esc(W.report), ' data-kind="reaction" data-id="' + esc(r.id) + '"'), note: r.state === 'open' && !r.in && r.starter ? '<p class="mb-dim">' + say('join_note', { a: first(r.starter.name) }) + '</p>' : '' };
+  }
+  function sure(who, go) { ask(say('sure_h', { a: first(who[0]) }), esc(W.sure_p), W.sure_go, function () { return Promise.resolve({ ok: true }); }, function () { go(); }); }
+
+  /* ── the first visit ── four short steps, each can be left; then the five karma. What they wrote before is their own
+     profile list, moved in here for a moment, so an edit made now is the same edit as any other day. */
+  var at = 0;
+  function tour(i) {
+    var me = A.me(), el = $('tourIn'), F = $('mineF'), home = $('mineW') || $('mineF').nextSibling, a = first(me.name), has = (A.fields() || []).filter(function (f) { return f[0] !== 'likes' && me[f[0]] && me[f[0]].length; }).length;
+    at = i; if (F.closest('#tour')) { var foot = document.querySelector('#mine .mb-foot'); foot.parentNode.insertBefore(F, $('mineW') && $('mineW').parentNode === foot.parentNode ? $('mineW') : foot); F.classList.remove('likes'); }
+    var up = S.wishes.filter(function (w) { return w.mine && w.kind === 'ask'; }).length >= 2; if (i === 4 && up) i = at = 5;
+    var top = '<p class="n">' + (i < 5 ? say('t_n', { i: i }) : '') + '</p>', h = function (t) { return '<h2 class="mb-h2" id="tourH">' + t + '</h2>'; };
+    var go = function (t, skip) { return '<div class="tour-go"><button class="rx-btn" type="' + (i === 1 || i === 4 ? 'submit' : 'button') + '" data-t="go"><span class="lbl">' + esc(t) + '</span>' + A.DOTS + A.ARW + '</button>' + (skip ? '<button class="rx-link mb-alt" type="button" data-t="skip">' + esc(i === 5 ? W.t5_go : W.t_skip) + '</button>' : '') + '</div>'; };
+    var b = i === 1 ? h(say('t1_h', { a: a })) + '<p>' + esc(W.t1_p) + '</p><label class="shot">' + (photo(me) || A.PLUS) + '<em>' + esc(me.pic ? W.t1_new : W.t1_add) + '</em><input type="file" accept="image/*" id="tourPic"></label><label class="mb-lab" for="tourN">' + esc(W.t1_name) + '</label><div class="rx-box"><input id="tourN" type="text" maxlength="60" autocomplete="name" value="' + esc(me.name) + '"></div>'
+      : i === 2 ? h(esc(has ? W.t2_h : W.t2_h0)) + '<p>' + esc(has ? W.t2_p : W.t2_p0) + '</p><div id="tourF"></div>'
+      : i === 3 ? h(esc(W.t3_h)) + '<p>' + esc(W.t3_p) + '</p><div id="tourF"></div>'
+      : i === 4 ? h(esc(W.t4_h)) + (me.raw && me.raw.help ? '<p class="dim">' + say('t4_was', { t: me.raw.help }) + '</p>' : '') + '<div class="rx-box"><textarea id="tourA" rows="2" maxlength="200" placeholder="' + esc(W.ask_hint) + '" aria-labelledby="tourH"></textarea></div><p class="dim">' + esc(W.t4_p) + '</p>'
+      : h(esc(W.t5_h)) + '<p>' + esc(W.t5_p) + '</p><p>' + esc(W.t5_p2) + '</p>';
+    el.className = 'tour' + (i === 2 ? ' long' : '');
+    el.innerHTML = '<form novalidate style="display:contents">' + top + '<div class="tour-b">' + b + '<p class="rx-err" role="alert"></p></div>' + go(i === 4 ? W.t4_go : i === 5 ? W.t5_thank : W.t_next, i >= 4) + '</form>';
+    if (i === 2 || i === 3) { $('tourF').appendChild(F); F.classList.toggle('likes', i === 3); }
+    A.wash($('tour'), ['', 'startup', 'run', 'garba', 'jail', 'pickle'][i]);
+    $('tour').querySelector('.in').scrollTop = 0;
+    if (!A.calm && el.animate) el.querySelector('.tour-b').animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: A.SOFT });
+  }
+  function start() { tour(1); A.open($('tour'), 'startup'); mine(); }
+  function finish() { tour(5); $('tour').dataset.done = '1'; call('/w/nod', { key: 'tour' }).catch(function () {}); A.close($('tour')); setTimeout(function () { mine(); A.idle(); each(document.querySelectorAll('#kBtn'), function (b) { b.classList.add('up'); setTimeout(function () { b.classList.remove('up'); }, 800); }); }, 700); }
+  $('tour').addEventListener('close', function () { if (S && !S.tour && !$('tour').dataset.done) { $('tour').dataset.done = '1'; tour(5); call('/w/nod', { key: 'tour' }).catch(function () {}); } mine(); });
+  $('tour').addEventListener('change', function (e) { if (e.target.id === 'tourPic') A.pic(e.target, function () { if (at === 1) { var v = $('tourN').value; tour(1); $('tourN').value = v; } }); });
+  $('tour').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (!b || b.type === 'submit') return; e.preventDefault(); A.buzz(6); if (at >= 5) { finish(); if (b.dataset.t === 'go') setTimeout(DO.pick, 760); } else tour(at + 1); });
+  $('tour').addEventListener('submit', function (e) {
+    if (e.target.closest('#tourF')) return; e.preventDefault(); if (at !== 1 && at !== 4) return tour(Math.min(5, at + 1));
+    var b = $('tourIn').querySelector('.rx-btn'), err = $('tourIn').querySelector('.tour-b>.rx-err'), v = $(at === 1 ? 'tourN' : 'tourA').value.trim(); if (b.classList.contains('busy')) return;
+    if (at === 1 && v === A.me().name) return tour(2); if (at === 4 && !v) { err.textContent = W.fix_short; return; }
+    b.classList.add('busy'); err.textContent = '';
+    (at === 1 ? A.ask('/w/name', { v: v }) : call('/w/post', { kind: 'ask', text: v })).then(function (r) { b.classList.remove('busy'); if (!r.ok) { err.textContent = r.fix === 'taken' ? W.taken : r.fix === 'name' ? W.bad_name : r.fix ? W['fix_' + r.fix] : W.fail; return; } A.buzz(10); if (r.me) A.setMe(r.me); tour(at + 1); })
+      .catch(function () { b.classList.remove('busy'); err.textContent = W.fail; });
+  });
+
+  function draw() {
+    chip(); drawWaits(); drawWishes(); if (A.me()) mine(); if ($('karma').open) drawKarma(); if ($('you').open) drawYou();
+  }
+  return {
+    on: on, act: act, mine: mine, rx: rx, sure: sure, post: post, words: W,
+    load: function () { return A.ask('/w').then(function (r) { if (!r.ok || !r.w) return; S = r.w; page.classList.add('w'); $('p_where').placeholder = W.area; $('q').placeholder = W.bar_hint; draw(); }).catch(function (e) { if (e && e.message === 'out') throw e; }); },
+    refresh: function () { if (S) call('/w').catch(function () {}); },
+    first: function () { if (S && !S.tour && !$('tour').dataset.done) { start(); return true; } return false; },
+    place: function () { var o = {}; if (S) S.order.forEach(function (id, i) { o[id] = i; }); return o; },
+    n: function (id) { return S && S.n[id] || 0; }, off: function () { S = null; was = null; page.classList.remove('w'); each([$('kBtn'), $('wishes'), $('waits')], function (x) { x.hidden = true; }); each(document.querySelectorAll('.mb-k'), function (b) { b.hidden = true; }); }
+  };
+};
+
 /* The members page (chemistrylabs.in/reactions/), inlined by build.py. One bar does everything: start a reaction, find
    one, find a member. The photograph behind the page answers whatever is in it. An activity or a time are two other ways
    in, and inside a reaction is its place seen from above with a seat for each spot. tools/plan.js has the form.
@@ -746,7 +1136,7 @@ div.sq{width:min(300px,76vw);cursor:default}
   var sec = null, polls = 0, timer = 0, looking = false, byCode = false;
   function part(name) { each(document.querySelectorAll('.mb-os'), function (el) { el.hidden = el.dataset.os !== name; }); $('out').dataset.at = name; }
   function out(note) {
-    t = ''; me = null; keep.del('rxk');
+    t = ''; me = null; keep.del('rxk'); if (world) world.off();
     each(document.querySelectorAll('dialog[open]'), function (d) { d.close(); });
     view('out'); part('ask'); $('outNote').hidden = !note;
     try { sec = JSON.parse(keep.get('rxs')); } catch (e) { sec = null; }
@@ -836,14 +1226,14 @@ div.sq{width:min(300px,76vw);cursor:default}
   $('codeF').addEventListener('submit', function (e) { e.preventDefault(); if ($('six').value.length === 6) tryCode(); });
   each(document.querySelectorAll('[data-msg]'), function (el) { el.addEventListener('click', function () { var n = sec.num; delete sec.num; hold(); prove(n); }); });
   each(document.querySelectorAll('[data-other]'), function (el) { el.addEventListener('click', function () { if (!sec || sec.let) { keep.del('rxs'); out(); } else part('ask'); note('numNote', ''); $('num').focus(); $('num').select(); }); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) return hush(); look(); idle(); if (me && Date.now() - fresh > 45000) refresh(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) return hush(); look(); idle(); if (me && Date.now() - fresh > 45000) { refresh(); world.refresh(); } });
   function welcome(token) {
     t = token; sec = null; keep.set('rxk', t); keep.del('rxs'); buzz(14);
     $('out').classList.add('ok');
     setTimeout(function () { $('out').classList.remove('ok'); load(); }, calm ? 0 : 620);
   }
 
-  var q = $('q'), res = $('res');
+  var q = $('q'), res = $('res'), world = null;
   var all = [], me = null, fields = [], likes = [], meId = '', team = false, board = [], fresh = 0;
 
   /* ── people: a real photograph, or the name in type. Nothing stands in for a photo that isn't there. ── */
@@ -1060,7 +1450,7 @@ div.sq{width:min(300px,76vw);cursor:default}
     var f = seat.querySelector('.ph.ok') || seat.querySelector('.tag'), n = 0; each(seat.children, function (c) { c.animate([{ transform: 'translateY(-34px) scale(1.9)', opacity: 0 }, { opacity: 1, offset: .35 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' }).onfinish = function () { if (c === f && !n++) done(); }; });
   }
   var going = {};
-  function join(id, btn) {
+  function join(id, btn, sure) {
     var r = find(id);
     if (!r || r.state !== 'open' || r.in || going[id]) return;
     buzz(8);
@@ -1073,10 +1463,11 @@ div.sq{width:min(300px,76vw);cursor:default}
         buzz(16); redraw(id, true); ok();
       });
     });
-    going[id] = Promise.all([ask('/reactions/join', { id: id }), landed]).then(function (x) {
+    going[id] = Promise.all([ask('/reactions/join', { id: id, sure: sure }), landed]).then(function (x) {
       var a = x[0]; going[id] = false;
       if (a.reactions) setBoard(a.reactions);
       if (a.ok) { var w = at(before.starts); if (!$('rx').open) toast(fill(W.see_you, { day: w.say, time: w.time }).replace(/&#39;/g, '\'')); }
+      else if (a.why === 'blocked') { keep.del('rxs-' + id); drawBoard(); redrawSheet(); world.sure(a.who, function () { var b = $('rxIn').querySelector('[data-join]'); if (b) join(id, b, true); }); }
       else { keep.del('rxs-' + id); toast(W['late_' + (a.why === 'full' || a.why === 'closed' ? a.why : 'gone')], true); drawBoard(); redrawSheet(); }
     }).catch(function () { landed.then(function () { going[id] = false; keep.del('rxs-' + id); for (var k in before) r[k] = before[k]; redraw(id); toast(W.fail_join, true); }); });
   }
@@ -1093,15 +1484,16 @@ div.sq{width:min(300px,76vw);cursor:default}
   function rxHtml(r, landing) {
     var idea = ideaOf(r.activity), w = at(r.starts), f = function (k, v) { return '<div><dt>' + esc(W[k]) + '</dt><dd>' + v + '</dd></div>'; };
     var map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.place + (r.place.toLowerCase().indexOf(r.city.toLowerCase()) < 0 ? ', ' + r.city : ''));
-    var who = r.going.map(function (p) { return '<li><button type="button" data-who="' + esc(p.id) + '"><span>' + esc(p.id === meId ? W.you : p.name) + '</span>' + photo(p) + '</button></li>'; }).join('');
+    var w2 = world.on() ? world.rx(r) : { list: '', off: '', note: '' }, who = r.going.map(function (p) { return '<li><button type="button" data-who="' + esc(p.id) + '"><span>' + esc(p.id === meId ? W.you : p.name) + '</span>' + photo(p) + '</button></li>'; }).join('');
     return '<div class="mb-rx" data-id="' + esc(r.id) + '">' + scene(roomOf(r), seatsHtml(r, landing)) + '<div class="rx-in"><header><p>' + esc(whenText(w)) + '</p><h2 id="rxName">' + esc(whole(r.activity)) + '</h2>' + (idea ? '<p class="mb-what">' + esc(idea.what) + '</p>' : '') + '</header>' +
-      (r.state === 'pending' ? '<p class="mb-say">' + esc(W.pending_note) + '</p>' : r.in ? '<p class="mb-say mb-say--in">' + fill(W.see_you, { day: w.say, time: w.time }) + '</p>' : '') +
+      (r.state === 'pending' ? '<p class="mb-say">' + esc(W.pending_note) + (w2.off ? ' ' + fill(W.w.since, { when: whenText(at(born(r.id))) }) : '') + '</p>' : r.in ? '<p class="mb-say mb-say--in">' + fill(W.see_you, { day: w.say, time: w.time }) + '</p>' : '') +
       '<footer>' + (r.state === 'open' && !r.in && !r.own ? '<button class="go go--xl" type="button" data-join>' + esc(W.join) + '<small>' + esc(leftText(r)) + '</small></button>' : r.in || r.own || r.state === 'pending' ? '' : '<p class="mb-say">' + esc(leftText(r)) + '</p>') +
-      '<div class="mb-do">' + (r.in || r.own ? '<button class="mb-tl" type="button" data-cal>' + esc(W.cal) + '</button>' : '') + (r.state === 'pending' ? '' : '<button class="mb-tl" type="button" data-share>' + esc(W.share) + '</button>') +
-      (r.in ? '<button class="mb-tl" type="button" data-leave>' + esc(W.leave) + '</button>' : '') + '</div></footer>' +
+      w2.note + '<div class="mb-do">' + (r.in || r.own ? '<button class="mb-tl" type="button" data-cal>' + esc(W.cal) + '</button>' : '') + (r.state === 'pending' ? '' : '<button class="mb-tl" type="button" data-share>' + esc(W.share) + '</button>') +
+      (r.in ? '<button class="mb-tl" type="button" data-leave>' + esc(W.leave) + '</button>' : '') + w2.off + '</div></footer>' +
       '<dl>' + f('f_where', '<a href="' + esc(map) + '" target="_blank" rel="noopener">' + esc(r.place) + '</a>') + f('f_host', esc(r.host)) + f('f_cost', esc(r.cost)) + f('f_spots', esc(r.spots) + (r.state === 'pending' ? '' : ' <em>' + esc(leftText(r)) + '</em>')) + f('f_by', esc(at(r.closes).full)) + '</dl>' +
-      (r.state === 'pending' ? '' : '<section><h3>' + esc(W.whos_in) + '</h3>' + (who ? '<ul class="mb-who">' + who + '</ul>' : '<p class="mb-dim">' + esc(W.first) + '</p>') + (r.more ? '<p class="mb-dim">' + fill(W.more, { n: r.more }) + '</p>' : '') + '</section>') + '</div></div>';
+      (r.state === 'pending' ? '' : '<section><h3>' + esc(W.whos_in) + '</h3>' + (w2.list || who ? w2.list || '<ul class="mb-who">' + who + '</ul>' : '<p class="mb-dim">' + esc(r.own && world.on() ? W.w.host_none : W.first) + '</p>') + (r.more ? '<p class="mb-dim">' + fill(W.more, { n: r.more }) + '</p>' : '') + '</section>') + '</div></div>';
   }
+  var born = function (id) { return id.slice(0, 4) + '-' + id.slice(4, 6) + '-' + id.slice(6, 8) + 'T' + id.slice(8, 10) + ':' + id.slice(10, 12) + ':00Z'; };     /* when it was started is in its id */
   function openRx(id, from) {
     var r = find(id), d = $('rx'); hush();
     if (!r) return toast(W.late_gone, true);
@@ -1252,7 +1644,7 @@ div.sq{width:min(300px,76vw);cursor:default}
       if (m) rx.push({ kind: 'r', r: r, s: m.s });
     }); };
     match(); if (!rx.length && words.length && x.date) match(true);     /* none that day: the same thing on another day */
-    list.sort(function (a, b) { return b.s - a.s || a.p.name.localeCompare(b.p.name); }); list = list.slice(0, 40);
+    var put = world.place(); list.sort(function (a, b) { return b.s - a.s || (put[a.p.id] || 0) - (put[b.p.id] || 0) || a.p.name.localeCompare(b.p.name); }); list = list.slice(0, 40);
     rx.sort(function (a, b) { return b.s - a.s || (a.r.starts < b.r.starts ? -1 : 1); }); rx = rx.slice(0, 5);
     /* and the ones we'd suggest: "run" offers Run from your inbox, if nobody has started it */
     var more = !words.length || idea || x.people ? [] : notOn().map(function (m) { return { kind: 'i', m: m, s: score({ activity: norm(m.name), place: '', host: '' }, words, RW) ? 2 : k === m.k ? 1 : 0 }; }).filter(function (m) { return m.s; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 2);
@@ -1261,12 +1653,13 @@ div.sq{width:min(300px,76vw);cursor:default}
     if (fit && list.length > 5 && !who && !only) fit = [];
     var last = people && !only && !x.people && (list.length || fit) ? [go] : [], first = people ? list : [go].concat(rx, more, list);
     if (who && !only) list.splice(8);
-    rows = first.concat(fit || [], people && !only ? rx : [], last);
+    rows = first.concat(fit || [], people && !only ? rx : [], last, world.on() && !only && !idea && words.length && raw.length > 2 && (people || !(rx.length + more.length)) ? [{ kind: 'a', text: raw }] : []);
     var head = fit && fit.length ? '<h3 class="mb-fit">' + esc(W.fit) + '</h3>' : fit === null && (people || !list.length) ? '<p class="mb-none mb-look" role="status">' + esc(W.seeking) + '</p>' : '', n0 = first.length;
     res.innerHTML = rows.map(function (r, i) { return (i === n0 ? head : '') + row(r, i); }).join('') + (rows.length === n0 ? head : '') + (list.length + rx.length + more.length || fit === null || fit.length || !words.length ? '' : '<p class="mb-none">' + (idea ? esc(idea.what) : fill(W.none, { q: raw })) + '</p>');
     function row(r, i) {
       var open = '<button class="mb-row' + (r.kind === 'do' ? ' mb-row--do' : '') + '" type="button" role="option" id="o' + i + '" data-i="' + i + '" tabindex="-1">';
       if (r.kind === 'do') return open + '<span><b>' + (x.name ? fill(W.start_q, { q: x.name }) : esc(W.start_any)) + '</b><small>' + esc(planText(x)) + '</small></span>' + PLUS + '</button>';
+      if (r.kind === 'a') return '<button class="mb-row mb-row--do ask" type="button" role="option" id="o' + i + '" data-i="' + i + '" tabindex="-1"><span><b>' + fill(W.w.search_ask, { q: r.text }) + '</b><small>' + esc(W.w.search_ask_p) + '</small></span>' + PLUS + '</button>';
       if (r.kind === 'i') return open + '<span><b>' + mark(r.m.name, words) + '</b><small class="all">' + esc(r.m.what) + '</small></span><img class="ph ph--sq ok" src="' + shot(r.m.k, 's') + '" alt="" loading="lazy" decoding="async"></button>';
       if (r.kind === 'r') { var is = stateOf(r.r); return open + '<span><b>' + mark(r.r.activity, words) + '</b><small>' + esc(whenText(at(r.r.starts))) + ' · ' + (is ? esc(is) : mark(r.r.place, words)) + '</small></span>' + thumb(r.r) + '</button>'; }
       var p = r.p, extra = r.from ? '<small class="snip">' + snip(r.from === 'likes' ? likeText(p) : p[r.from], words) + '</small>' : '';
@@ -1290,7 +1683,7 @@ div.sq{width:min(300px,76vw);cursor:default}
   }
   function choose(i) {
     var r = rows[i]; if (!r) return;
-    if (r.kind === 'do') startPlan(r.x.name, r.x); else if (r.kind === 'i') startPlan(r.m.name, parse(q.value)); else if (r.kind === 'r') openRx(r.r.id); else openProfile(r.p);
+    if (r.kind === 'a') world.post('ask', r.text); else if (r.kind === 'do') startPlan(r.x.name, r.x); else if (r.kind === 'i') startPlan(r.m.name, parse(q.value)); else if (r.kind === 'r') openRx(r.r.id); else openProfile(r.p);
   }
   function setQ(v, people) { q.value = v; only = !!people; render(); }
   /* It opens from the bar that was tapped: the bar slides to the top, the page behind goes quiet. */
@@ -1359,7 +1752,7 @@ div.sq{width:min(300px,76vw);cursor:default}
   });
 
   /* ── a member ── */
-  var label = function (k) { for (var i = 0; i < fields.length; i++) if (fields[i][0] === k) return fields[i][1].replace(/'/g, '\u2019'); return k; };
+  var label = function (k) { if (k === 'name') return W.w.name; for (var i = 0; i < fields.length; i++) if (fields[i][0] === k) return fields[i][1].replace(/'/g, '\u2019'); return k; };
   function links(ls) { return '<div class="mb-chips">' + ls.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener nofollow">' + esc(l.kind) + '</a>'; }).join('') + '</div>'; }
   var ARW = document.querySelector('.mb-out .rx-btn .arw').outerHTML;
   function openProfile(p) {
@@ -1371,8 +1764,8 @@ div.sq{width:min(300px,76vw);cursor:default}
       (p.likes && p.likes.length ? '<div class="mb-chips">' + p.likes.map(function (l) { return '<button type="button" data-like="' + esc(l) + '">' + esc(l) + '</button>'; }).join('') + '</div>' : '') + '</header>' +
       (on.length ? '<div class="mb-on">' + on.map(function (r) { var w = at(r.starts); return '<button class="mb-row" type="button" data-rx="' + esc(r.id) + '"><span><b>' + esc(r.activity) + '</b><small>' + esc(whenText(w)) + '</small></span>' + thumb(r) + '</button>'; }).join('') + '</div>' : '') +
       (dl ? '<dl>' + dl + '</dl>' : '') +
-      (own ? '' : '<div id="askBox"><button class="rx-btn" type="button" id="bAsk"><span class="lbl">' + esc(W.ask) + '</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>' + ARW + '</button></div>');
-    $('prof').dataset.id = p.id;
+      (own ? '' : world.on() ? '<div id="askBox"></div>' : '<div id="askBox"><button class="rx-btn" type="button" id="bAsk"><span class="lbl">' + esc(W.ask) + '</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>' + ARW + '</button></div>');
+    $('prof').dataset.id = p.id; if (world.on()) world.act(p);
     clear($('who')); open($('who'), p.pic);
   }
   $('prof').addEventListener('click', function (e) {
@@ -1401,17 +1794,18 @@ div.sq{width:min(300px,76vw);cursor:default}
   function drawMe() {
     $('meBtn').innerHTML = photo(me) || '<span>' + esc(first(me.name)) + '</span>';
     $('mineAv').innerHTML = photo(me, 'ph--xl'); $('picTxt').textContent = me.pic ? W.pic_new : W.pic_add; $('picNone').hidden = !me.pic; document.querySelector('[data-pic=auto]').hidden = !me.auto; nudge();
-    $('mineF').innerHTML = fields.map(function (f) {
+    $('mineF').innerHTML = (world.on() ? [['name', W.w.name, 60]] : []).concat(fields).map(function (f) {
       var k = f[0], v = me[k], on = me.show[k] !== false, has = !!(v && v.length), val = k === 'links' && has ? v.map(function (l) { return esc(l.kind); }).join(' · ') : esc(v || '');
       if (k === 'likes') val = '<span class="mb-chips mb-likes">' + likes.map(function (l) { return '<button type="button" data-l="' + esc(l) + '" aria-pressed="' + ((v || []).indexOf(l) >= 0) + '">' + esc(l) + '</button>'; }).join('') + '</span>';
-      return '<li class="' + (on || !has ? '' : 'off') + '"><div class="t"><span class="lbl">' + esc(label(k)) + (k === 'likes' ? ' <em>' + esc(W.likes_note) + '</em>' : '') + '<span class="tag">' + esc(W.only_you) + '</span></span>' +
+      return '<li data-f="' + k + '" class="' + (on || !has ? '' : 'off') + (has ? '' : ' nil' + (/^(work|come)$/.test(k) ? ' keep' : '')) + '"><div class="t"><span class="lbl">' + esc(label(k)) + (k === 'likes' ? ' <em>' + esc(W.likes_note) + '</em>' : '') + '<span class="tag">' + esc(W.only_you) + '</span></span>' +
         (k === 'likes' ? '<span class="val">' + val + '</span>' : (has ? '<span class="val">' + val + '</span>' : '') + '<button class="mb-tl mb-ed" type="button" data-e="' + k + '" aria-label="' + esc((has ? W.edit : W.add) + ': ' + label(k)) + '">' + esc(has ? W.edit : W.add) + '</button>') + '</div>' +
-        (has ? '<button class="mb-eye" type="button" data-k="' + k + '" aria-pressed="' + on + '" aria-label="' + esc(eyeLabel(k, on)) + '" title="' + esc(on ? W.shown : W.hidden) + '">' + EYE + '</button>' : '') + '</li>';
+        (has && k !== 'name' ? '<button class="mb-eye" type="button" data-k="' + k + '" aria-pressed="' + on + '" aria-label="' + esc(eyeLabel(k, on)) + '" title="' + esc(on ? W.shown : W.hidden) + '">' + EYE + '</button>' : '') + '</li>';
     }).join('');
+    world.mine();
   }
   /* Writing a line: it opens in its own place, and what you save is what members and search see. */
   function write(k) {
-    var b = $('mineF').querySelector('[data-e="' + k + '"]'), li = b.closest('li'), f = fields.filter(function (x) { return x[0] === k; })[0], one = /^(work|city)$/.test(k), id = 'say_' + k;
+    var b = $('mineF').querySelector('[data-e="' + k + '"]'), li = b.closest('li'), f = fields.concat([['name', W.w.name, 60]]).filter(function (x) { return x[0] === k; })[0], one = /^(work|city|name)$/.test(k), id = 'say_' + k;
     if ($('mineF').querySelector('form')) drawMe(), li = $('mineF').querySelector('[data-e="' + k + '"]').closest('li');
     li.className = 'ed'; li.innerHTML = '<form><label class="lbl" for="' + id + '">' + esc(label(k)) + '</label><div class="rx-box">' + (one ? '<input id="' + id + '" type="text"' : '<textarea id="' + id + '" rows="3"') + ' maxlength="' + f[2] + '" placeholder="' + esc(W.hints[k] || '') + '">' + (one ? '' : '</textarea>') + '</div><p class="rx-err" role="alert"></p><div class="mb-edo"><button class="mb-save" type="submit">' + esc(W.save) + '</button><button class="mb-tl" type="button" data-no>' + esc(W.cancel) + '</button></div></form>';
     var i = $(id), form = li.querySelector('form'), err = li.querySelector('.rx-err'), back = function () { drawMe(); var e = $('mineF').querySelector('[data-e="' + k + '"]'); if (e) e.focus({ preventScroll: true }); };
@@ -1421,7 +1815,7 @@ div.sq{width:min(300px,76vw);cursor:default}
     form.addEventListener('submit', function (e) {
       e.preventDefault(); var go = form.querySelector('.mb-save'); if (go.disabled) return; go.disabled = true; err.textContent = '';
       if (k === 'links' && i.value.trim() && !/[\w-]\.[a-z]{2,}|@\w/i.test(i.value)) { go.disabled = false; err.textContent = W.bad_link; return; }
-      ask('/me/say', { k: k, v: i.value }).then(function (r) { if (!r.ok) throw 0; me = r.me; me.likes = me.likes || []; got = {}; buzz(8); back(); syncSelf(); })
+      ask(k === 'name' ? '/w/name' : '/me/say', { k: k, v: i.value }).then(function (r) { if (r.fix) { go.disabled = false; err.textContent = r.fix === 'taken' ? W.w.taken : W.w.bad_name; return; } if (!r.ok) throw 0; me = r.me; me.likes = me.likes || []; got = {}; buzz(8); back(); syncSelf(); })
         .catch(function () { go.disabled = false; err.textContent = W.fail_join; });
     });
   }
@@ -1460,18 +1854,19 @@ div.sq{width:min(300px,76vw);cursor:default}
     });
     themes(); render();
   }
-  function setPic(how, img) {
+  function setPic(how, img, then) {
     return ask('/me/pic', { how: how, img: img }).then(function (r) {
       if (!r.ok) throw new Error();
       me.pic = r.pic; board.forEach(function (x) { x.going.forEach(function (p) { if (p.id === meId) p.pic = r.pic; }); });
-      drawMe(); syncSelf(); drawBoard();
+      drawMe(); syncSelf(); drawBoard(); if (then) then();
     }).catch(function () { toast(W.fail_join, true); });
   }
   each(document.querySelectorAll('[data-pic]'), function (b) { b.addEventListener('click', function () { setPic(b.dataset.pic); }); });
   /* A chosen photo is squared and shrunk here, so the door only ever stores a small JPEG. */
-  $('picIn').addEventListener('change', function () {
-    var f = this.files && this.files[0];
-    this.value = '';
+  $('picIn').addEventListener('change', function () { pickPic(this); });
+  function pickPic(input, then) {
+    var f = input.files && input.files[0];
+    input.value = '';
     if (!f || !/^image\//.test(f.type)) return;
     var url = URL.createObjectURL(f), img = new Image();
     img.onload = function () {
@@ -1481,10 +1876,10 @@ div.sq{width:min(300px,76vw);cursor:default}
       URL.revokeObjectURL(url);
       var qy = 0.86, data = c.toDataURL('image/jpeg', qy);
       while (data.length > 190000 && qy > 0.4) { qy -= 0.12; data = c.toDataURL('image/jpeg', qy); }
-      setPic('own', data);
+      setPic('own', data, then);
     };
     img.src = url;
-  });
+  }
   $('bye').addEventListener('click', function () { ask('/out').catch(function () {}).then(function () { out(); }); });
 
   /* ── start a reaction (plan.js has the form) ── */
@@ -1511,20 +1906,27 @@ div.sq{width:min(300px,76vw);cursor:default}
   }
   $('need').addEventListener('click', function () { buzz(6); clear($('mine')); open($('mine'), me.pic); });
   function themes() {
+    var put = world.place();
     $('themes').innerHTML = likes.filter(function (l) { return all.some(function (p) { return (p.likes || []).indexOf(l) >= 0; }); })
       .map(function (l) { return '<button type="button" data-q="' + esc(l) + '">' + esc(l) + '</button>'; }).join('');
-    $('faces').innerHTML = all.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (p) { return '<button type="button" class="face" data-who="' + esc(p.id) + '"><span class="face-p"><i>' + esc(p.name) + '</i>' + photo(p).replace('decoding=', 'loading="lazy" decoding=') + '</span><b>' + esc(p.id === meId ? W.you : first(p.name)) + '</b></button>'; }).join('');
+    $('faces').innerHTML = all.slice().sort(function (a, b) { return (put[a.id] || 0) - (put[b.id] || 0) || a.name.localeCompare(b.name); }).map(function (p) { return '<button type="button" class="face" data-who="' + esc(p.id) + '"><span class="face-p"><i>' + esc(p.name) + '</i>' + photo(p).replace('decoding=', 'loading="lazy" decoding=') + '</span><b>' + esc(p.id === meId ? W.you : first(p.name)) + '</b>' + (world.n(p.id) ? '<small>' + fill(W.w.karma, { n: world.n(p.id) }) + '</small>' : '') + '</button>'; }).join('');
   }
+
+  /* ── the world: karma, asks, offers, meeting, the first visit (world.js) ── it is given what it needs from here */
+  world = window.rxWorld({ $: $, W: W, C: C, esc: esc, fill: fill, first: first, norm: norm, ask: ask, photo: photo, toast: toast, buzz: buzz, open: open, close: close, wash: wash, idle: idle, calm: calm, touch: touch, SOFT: SOFT,
+    ARW: ARW, PLUS: PLUS, GO: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>', DOTS: '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>',
+    me: function () { return me; }, people: function () { return all; }, fields: function () { return fields; }, profile: openProfile, find: function (v) { openFind(v, null, false); }, plan: startPlan, pic: pickPic, refresh: refresh, out: out,
+    setMe: function (m) { me = m; me.likes = me.likes || []; drawMe(); syncSelf(); }, reload: function () { ask('/people').then(function (r) { if (r.ok) { all = r.people.map(index); themes(); render(); } }); refresh(); } });
 
   /* ── load ── */
   function load() {
     view('app');
-    Promise.all([ask('/people'), ask('/me'), ask('/reactions')]).then(function (r) {
+    Promise.all([ask('/people'), ask('/me'), ask('/reactions'), world.load()]).then(function (r) {
       if (!r[0].ok || !r[1].ok || !r[2].reactions) throw new Error();
       meId = r[0].me; all = r[0].people.map(index); me = r[1].me; me.likes = me.likes || []; fields = r[1].fields; likes = r[1].likes; team = !!r[1].team; setBoard(r[2].reactions);
       $('meBtn').hidden = false;
       drawMe(); themes(); render(); drawBoard();
-      if (want) { var id = want; want = ''; setTimeout(function () { openRx(id); if (!find(id)) tidy(); }, calm ? 0 : 420); } else idle();
+      if (want) { var id = want; want = ''; setTimeout(function () { openRx(id); if (!find(id)) tidy(); }, calm ? 0 : 420); } else if (!world.first()) idle();
     }).catch(function (e) { if (!e || e.message !== 'out') view('down'); });
   }
   $('again').addEventListener('click', function () { if (t) load(); else out(); });
