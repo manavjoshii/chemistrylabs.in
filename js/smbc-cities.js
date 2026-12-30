@@ -32,12 +32,12 @@
     '2026-12-13': 'Surat',
     '2026-12-20': 'Mumbai',
     '2026-12-27': 'Ahmedabad',
-    /* Manav's January schedule, 26 December 2026. 24 January is Vancouver and
-       is not on this form yet. Each new Sunday is one line; two cities are
-       a list: ['Surat', 'Jaipur'] */
-    '2027-01-03': 'Vadodara',
+    /* Manav's January schedule, 30 December 2026. 24 January is Vadodara or
+       Vancouver, and both stay up until he says which. Each new Sunday is one
+       line; two cities are a list. */
     '2027-01-10': 'Vadodara',
     '2027-01-17': 'Ahmedabad',
+    '2027-01-24': ['Vadodara', 'Vancouver']
   };
 
   /* Manav, 2026-11-04: no room on 8 November, it is Diwali. A Sunday here
