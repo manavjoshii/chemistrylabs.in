@@ -243,6 +243,13 @@ addEventListener('load',lift);setTimeout(lift,1000)})()</script>
   }
   /* A Sunday is on when the table names its city. One with no city is not
      offered: Manav, 25 December 2026, nothing is scheduled until he says so. */
+  /* A member comes here from the members' app (m=1). Having applied before is not enough.
+     This is only what the page says; the CRM works out what they are asked to pay. */
+  function feeOf(v) {
+    var fluid = v === 'fluid', member = /[?&]m=1(&|$)/.test(location.search), T = window.SMBC_CITY;
+    return T && T.fee ? T.fee(fluid ? '' : isoOf(v), fluid ? '' : cityFor(v), member) : { sign: '\u20b9', n: 1499, full: 1499 };
+  }
+  function feeSaid(v) { var f = feeOf(v); return (f.sign === '\u20b9' ? '' : 'CAD ') + f.n; }
   function isOn(iso) { return !!citiesOn(iso)[0]; }
 
   /* One writer for both halves of the tick line, so the city and the date can
@@ -252,7 +259,9 @@ addEventListener('load',lift);setTimeout(lift,1000)})()</script>
     /* Date fluid swaps the whole sentence: there is no Sunday to name, and
        the city is the one they live in, if they gave one. */
     var fluid = iso === 'fluid', home = $('fCity') ? $('fCity').value.trim() : '';
-    $('tickFee').textContent = (!fluid && window.SMBC_CITY && window.SMBC_CITY.priceAt(isoOf(iso))) || 1499;
+    var fee = feeOf(iso);
+    $('tickFee').previousSibling.nodeValue = 'I know the fee is ' + fee.sign;
+    $('tickFee').textContent = fee.n + (fee.n < fee.full ? ', 20% off for members' : '');
     $('tickFixed').style.display = fluid ? 'none' : '';
     $('tickFluid').style.display = fluid ? '' : 'none';
     if (fluid) {
@@ -1055,7 +1064,7 @@ addEventListener('load',lift);setTimeout(lift,1000)})()</script>
          sunday it has already seen once, so this never doubles up, and it
          checks the number again there. */
       var row = { form: 'smbc', returning: 'yes', name: name, phone: phone, city: city, date: isoOf(chosenISO),
-                  fee_ok: 'yes', fee: String((window.SMBC_CITY && window.SMBC_CITY.priceAt(isoOf(chosenISO))) || 1499) };
+                  fee_ok: 'yes', fee: feeSaid(chosenISO) };
       try { navigator.sendBeacon(ENDPOINT, new URLSearchParams(row)); } catch (e) {}
       var d = new Date(isoOf(chosenISO) + 'T00:00:00Z');
       var waText = 'Hey, I have requested an invite to Sunday Morning Build Club - ' +
@@ -1196,7 +1205,7 @@ addEventListener('load',lift);setTimeout(lift,1000)})()</script>
     var fluid = otherISO === 'fluid', html;
     $('tickFixed').style.display = 'none'; $('tickFluid').style.display = 'none'; $('tickOther').style.display = '';
     if (TO === 'content') {
-      $('tickFee').textContent = FC_FEE;
+      $('tickFee').previousSibling.nodeValue = 'I know the fee is \u20b9'; $('tickFee').textContent = FC_FEE;
       if (fluid) html = 'I can make another date in <b>' + (FC_RUN.city || 'Ahmedabad') + '</b>';
       else { var d = new Date(otherISO + 'T12:00:00'); html = 'I am in <b>' + FC_RUN.city + '</b> on <b>' + ONE_DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + '</b>'; }
     } else {
@@ -1367,7 +1376,7 @@ addEventListener('load',lift);setTimeout(lift,1000)})()</script>
       found: $('fPick').value,
       ref_name: NAMED_REF[$('fPick').value] ? $('fRef').value.trim() : '',
       city: cityFor(sendISO), date: isoOf(sendISO), date_fluid: fluid ? 'yes' : '',
-      fee_ok: 'yes', fee: String((!fluid && window.SMBC_CITY && window.SMBC_CITY.priceAt(isoOf(sendISO))) || 1499)
+      fee_ok: 'yes', fee: feeSaid(fluid ? 'fluid' : sendISO)
     };
     /* His own words, carrying the two things the CRM needs to match this
        message to this application: which Sunday and which city. */

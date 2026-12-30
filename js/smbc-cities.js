@@ -67,6 +67,14 @@
     '2026-10-18': 1999
   };
 
+  /* Manav, 30 December 2026: a member pays 20% less for a Build Club, and
+     Vancouver is 30 Canadian dollars. */
+  var MEMBER_OFF = 20, CAD = { Vancouver: 30 };
+  function feeOf(iso, city, member) {
+    var cad = CAD[city], full = cad || PRICE_BY_SUNDAY[String(iso || '').slice(0, 10)] || 1499;
+    return { sign: cad ? 'CA$' : '\u20b9', full: full, n: member ? Math.round(full * (100 - MEMBER_OFF) / 100) : full };
+  }
+
   var SHOWN_BY_SUNDAY = {};
   Object.keys(BY_SUNDAY).forEach(function (d) {
     SHOWN_BY_SUNDAY[d] = [].concat(BY_SUNDAY[d]).join(' & ');
@@ -92,6 +100,7 @@
         return d <= today && !CLOSED_BY_SUNDAY[d];
       }).sort().pop() || '';
     },
+    fee: feeOf,
     cities: citiesAt,
     all: CITIES.slice()
   };

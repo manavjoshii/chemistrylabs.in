@@ -444,7 +444,7 @@ div.sq{width:min(300px,76vw);cursor:default}
 .slot svg{position:absolute;z-index:1;left:7px;bottom:7px;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 @media (hover:hover){button.slot[data-p]:hover::after{opacity:0}}
 .slot--past{cursor:default}.slot--past::after{background:rgba(10,8,6,.76)!important}
-.pics{position:absolute;inset:0;display:flex}.pics img{flex:1;min-width:0;width:0;height:100%;object-fit:cover;transition:transform .7s var(--soft)}
+.pics{position:absolute;inset:0;display:flex}.pics i{flex:1;min-width:0;height:100%;overflow:hidden}.pics img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--soft)}
 
 .mb-sheet--full .mb-dim{margin-top:8px}
 @media (min-width:820px){
@@ -519,6 +519,9 @@ div.sq{width:min(300px,76vw);cursor:default}
 /* a phone on its side */
 @media (max-height:499px) and (min-width:560px){.mid{width:100%;gap:10px;padding:10px var(--pad) 14px;justify-self:start}.mid::before{inset:-10px 0}.mid h2{font-size:1.9rem;white-space:nowrap}.mid h2 span{display:inline}.bar{height:54px}.sqs{--sq:112px}.wk p b{font-size:1.1rem}.wk{--s:max(84px,(100vw - 232px)/7)}}
 @media (max-width:340px){.nm{padding-right:1cqw}.nm small{letter-spacing:-.05em}}
+/* A Build Club's own colour: the picture keeps its light and takes the colour */
+:is(.sq-p,.tile,.pics i)[data-hue-of]{background:var(--hue)}:is(.sq-p,.tile,.pics i)[data-hue-of] img{mix-blend-mode:luminosity;opacity:.38}
+#rx[data-hue-of] .wash{background-image:none!important;background-color:var(--hue);filter:brightness(.62)}
 
 /* ── THE WORLD ── karma, asks, offers, meeting and the first visit (world_page.py, world.js). Same ink, paper and type;
    everything here is under .w, which the page gets only when the door has the world switched on. */
@@ -1489,6 +1492,10 @@ window.rxWorld = function (A) {
   var dateOf = function (iso) { return new Date(Date.parse(iso) + 19800000).toISOString().slice(0, 10); };
   var kOf = function (r) { return momentOf(r.activity) || LIGHT[partOf(r.starts)]; };
   var picOf = function (r, size) { return shot(kOf(r), size); };
+  /* Each Build Club has a colour of its own, in the order they come (Manav, 30 Dec 2026). */
+  var HUES = ['#ec3a90', '#17823f', '#2036c8', '#c9201b'];
+  var hueOf = function (r) { return r.link ? HUES[board.filter(function (x) { return x.link; }).indexOf(r) % HUES.length] || HUES[0] : ''; };
+  var hued = function (r) { var c = hueOf(r); return c ? ' data-hue-of style="--hue:' + c + '"' : ''; };
   /* The one behind the page. The new picture comes up over the old one, so it never dips to black. */
   var painted = '', cut = function () { return innerWidth / innerHeight > .95 ? 'w' : 'p'; };
   function paint(k) {
@@ -1598,7 +1605,7 @@ window.rxWorld = function (A) {
   }
   function sq(r, still) {
     var is = stateOf(r), n = still ? 'div' : 'button';
-    return '<' + n + (still ? '' : ' type="button" data-id="' + esc(r.id) + '" aria-label="' + esc(r.activity + ', ' + whenText(at(r.starts)) + (is ? '. ' + is : '')) + '"') + ' class="sq" data-k="' + kOf(r) + '"><span class="sq-p"><img src="' + picOf(r, 'q') + '" alt="" decoding="async">' + (is ? '<em>' + esc(is) + '</em>' : '') + named(r.activity, still ? whenText(at(r.starts)) : briefText(at(r.starts)), is) + '</span></' + n + '>';
+    return '<' + n + (still ? '' : ' type="button" data-id="' + esc(r.id) + '" aria-label="' + esc(r.activity + ', ' + whenText(at(r.starts)) + (is ? '. ' + is : '')) + '"') + ' class="sq" data-k="' + kOf(r) + '"><span class="sq-p"' + hued(r) + '><img src="' + picOf(r, 'q') + '" alt="" decoding="async">' + (is ? '<em>' + esc(is) + '</em>' : '') + named(r.activity, still ? whenText(at(r.starts)) : briefText(at(r.starts)), is) + '</span></' + n + '>';
   }
   var notOn = function () { return MO.filter(function (m) { return !board.some(function (r) { return ideaOf(r.activity) === m; }); }); };
   function drawBoard() {
@@ -1618,9 +1625,9 @@ window.rxWorld = function (A) {
   /* ── start from an activity ── every one we have on one screen: what's on, then what isn't yet */
   function openActs() {
     var on = [], off = notOn(); board.forEach(function (r) { var l = on.filter(function (l) { return norm(l[0].activity) === norm(r.activity); })[0]; if (l) l.push(r); else on.push([r]); });
-    var tile = function (name, note, src, id) { return '<button type="button" class="tile" data-n="' + esc(name) + '"' + (id ? ' data-id="' + esc(id) + '"' : note ? ' data-on' : '') + '><img src="' + src + '" alt="" decoding="async">' + named(name, note) + '</button>'; };
+    var tile = function (name, note, src, id, hue) { return '<button type="button" class="tile"' + (hue || '') + ' data-n="' + esc(name) + '"' + (id ? ' data-id="' + esc(id) + '"' : note ? ' data-on' : '') + '><img src="' + src + '" alt="" decoding="async">' + named(name, note) + '</button>'; };
     on.sort(function (a, b) { return a[0].starts < b[0].starts ? -1 : 1; });
-    $('tiles').innerHTML = (on.length ? '<h3>' + esc(W.open) + '</h3><div class="tiles tiles--on">' + on.map(function (l) { return tile(l[0].activity, l.length > 1 ? fill(W.n_open, { n: l.length }) : briefText(at(l[0].starts)), picOf(l[0], 'q'), l.length > 1 ? '' : l[0].id); }).join('') + '</div>' : '') +
+    $('tiles').innerHTML = (on.length ? '<h3>' + esc(W.open) + '</h3><div class="tiles tiles--on">' + on.map(function (l) { return tile(l[0].activity, l.length > 1 ? fill(W.n_open, { n: l.length }) : briefText(at(l[0].starts)), picOf(l[0], 'q'), l.length > 1 ? '' : l[0].id, hued(l[0])); }).join('') + '</div>' : '') +
       (off.length ? '<h3>' + esc(W.not_on) + '</h3><div class="tiles">' + off.map(function (m) { return tile(m.name, '', shot(m.k, 'q')); }).join('') + '</div>' : '');
     clear($('acts')); open($('acts'), 'jail'); fit(on.length, off.length);
   }
@@ -1643,7 +1650,7 @@ window.rxWorld = function (A) {
       h += '<p><b>' + esc(i > 1 ? w.wd.slice(0, 3) : w.short) + '</b><small>' + w.d + ' ' + w.mon + '</small></p>';
       for (var j = 0; j < 3; j++) {
         var on = board.filter(function (r) { return dateOf(r.starts) === iso && partOf(r.starts) === j; }), gone = Date.parse(iso + 'T' + HOUR[j] + ':00:00+05:30') < Date.now() + 36e5, day = w.wd + ' ' + w.d + ' ' + w.mon + ', ' + W.parts[j];
-        if (on.length) h += '<button type="button" class="slot slot--on" ' + (on.length > 1 ? 'data-q="' + esc(w.d + ' ' + w.mon + ' ' + W.parts[j].toLowerCase()) + '" aria-label="' + esc(day + ', ' + W.n_open.replace('{n}', on.length)) + '"' : 'data-id="' + esc(on[0].id) + '" aria-label="' + esc(on[0].activity + ', ' + whenText(at(on[0].starts))) + '"') + '><span class="pics">' + on.slice(0, 3).map(function (r) { return '<img src="' + picOf(r, 'q') + '" alt="" decoding="async">'; }).join('') + '</span>' + named(on.length > 1 ? W.n_open.replace('{n}', on.length) : on[0].activity, at(on[0].starts).time) + '</button>';
+        if (on.length) h += '<button type="button" class="slot slot--on" ' + (on.length > 1 ? 'data-q="' + esc(w.d + ' ' + w.mon + ' ' + W.parts[j].toLowerCase()) + '" aria-label="' + esc(day + ', ' + W.n_open.replace('{n}', on.length)) + '"' : 'data-id="' + esc(on[0].id) + '" aria-label="' + esc(on[0].activity + ', ' + whenText(at(on[0].starts))) + '"') + '><span class="pics">' + on.slice(0, 3).map(function (r) { return '<i' + hued(r) + '><img src="' + picOf(r, 'q') + '" alt="" decoding="async"></i>'; }).join('') + '</span>' + named(on.length > 1 ? W.n_open.replace('{n}', on.length) : on[0].activity, at(on[0].starts).time) + '</button>';
         else h += gone ? '<i class="slot slot--past" style="--d:' + i % 7 + '" data-p="' + j + '"></i>' : '<button type="button" class="slot" style="--d:' + i % 7 + '" data-p="' + j + '" data-d="' + iso + '" data-t="' + HOUR[j] + ':00" aria-label="' + esc(W.cell_new.replace('{day}', w.wd + ' ' + w.d + ' ' + w.mon).replace('{part}', W.parts[j])) + '">' + PLUS + '</button>';
       }
     }
@@ -1722,7 +1729,7 @@ window.rxWorld = function (A) {
     var r = find(id), d = $('rx'); hush();
     if (!r) return toast(W.late_gone, true);
     if (from && from.closest('dialog')) from = null; clear(d);
-    showing = id; $('rxIn').innerHTML = rxHtml(r); paint(kOf(r));
+    showing = id; $('rxIn').innerHTML = rxHtml(r); paint(kOf(r)); d.style.setProperty('--hue', hueOf(r) || 'transparent'); d.toggleAttribute('data-hue-of', !!r.link);
     if (calm || !document.startViewTransition || !from) { open(d, kOf(r)); return placeAll(d); }
     from.style.viewTransitionName = 'room';
     var vt = document.startViewTransition(function () { from.style.viewTransitionName = ''; wash(d, kOf(r)); d.showModal(); $('rxIn').scrollTop = 0; d.focus({ preventScroll: true }); placeAll(d); d.querySelector('.scene').style.viewTransitionName = 'room'; }), none = function () {}; vt.ready.catch(none); vt.updateCallbackDone.catch(none);
