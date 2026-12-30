@@ -168,6 +168,9 @@ html,body{background:#0e0d0b}
 .hd-me{display:grid;place-items:center;min-width:44px;min-height:44px;margin:-3px -3px 0 0;padding:0;border:0;background:none;color:var(--paper);font:500 1rem/1 var(--text);cursor:pointer}
 .hd-me .ph{width:38px;height:38px;border-radius:4px}
 .hd::before{content:"";position:absolute;z-index:-1;inset:0 0 -44px;background:linear-gradient(rgba(10,8,6,.5),rgba(10,8,6,.34) 62%,transparent);pointer-events:none}
+/* while the logo arrives (tools/opening.js) */
+.hd-cover{position:fixed;inset:0;z-index:-1;background:#0e0d0b}.hd--rise .hd-cover{pointer-events:none}
+.hd--dark>:not(.rx-lock):not(.hd-cover){opacity:0}.hd--rise>:not(.rx-lock):not(.hd-cover){transition:opacity .4s ease .3s}
 .hd-p{grid-column:1/-1;max-width:20em;margin:9px 0 0;font:500 1rem/1.26 var(--text);letter-spacing:-.012em;text-wrap:balance}
 
 /* people: a photograph, or nothing */
@@ -642,7 +645,70 @@ div.sq{width:min(300px,76vw);cursor:default}
 <g fill="currentColor"><path d="M177 0H51V712H177Z" transform="translate(0.00 -1050.00)"/><path d="M515 0H389Q380 16 375 63Q323 -12 209 -12Q124 -12 73.5 29.0Q23 70 23 143Q23 284 221 304L299 311Q338 316 355.0 329.5Q372 343 372 370Q372 403 350.5 418.5Q329 434 278 434Q223 434 199.0 415.5Q175 397 171 352H47Q58 528 279 528Q494 528 494 373V98Q494 30 515 0ZM239 78Q298 78 335.0 110.5Q372 143 372 204V251Q354 235 313 230L245 222Q195 216 173.5 198.5Q152 181 152.0 148.0Q152 115 174.5 96.5Q197 78 239 78Z" transform="translate(208.00 -1050.00)"/><path d="M337 528Q443 528 506 455Q568 381 568 258Q568 136 506 62Q443 -12 337 -12Q228 -12 172 74V0H51V712H177V449Q232 528 337 528ZM210 135Q244 92 307 92Q369 92 405 137Q440 181 440 262Q440 341 405.5 382.5Q371 424 307 424Q244 424 209.0 381.0Q174 338 174 258Q174 177 210 135Z" transform="translate(724.00 -1050.00)"/><path d="M254 -14Q28 -14 18 164H141Q146 116 172.5 96.0Q199 76 256 76Q358 76 358 138Q358 166 336.0 181.0Q314 196 257 206L198 216Q29 244 29 372Q29 445 85.0 486.5Q141 528 243 528Q464 528 471 353H352Q350 399 323.0 418.5Q296 438 243 438Q153 438 153 378Q153 352 173.0 337.5Q193 323 239 315L304 305Q398 288 440.5 251.0Q483 214 483 148Q483 70 423.0 28.0Q363 -14 254 -14Z" transform="translate(1294.00 -1050.00)"/></g>
 <g fill="currentColor"><path d="M185 0H38V143H185Z" transform="translate(1793.00 -1050.00)" style="fill:var(--dot,currentColor)"/></g>
 </g>
-</svg></span></a>
+</svg></span></a><script>
+
+window.rxMark = function (svg, light) {
+  var APART = [109, 121, 155, 98, 116, 135, 165, 143], NS = 'http://www.w3.org/2000/svg', uid = 'rx' + Math.random().toString(36).slice(2, 7);
+  var word = svg.querySelector('path'), whole = word.getAttribute('d'), many = svg.getAttribute('data-n').split(',').map(Number), parts = whole.split('M').slice(1), at = 0;
+  var letters = many.map(function (n) { return parts.slice(at, at += n).map(function (p) { var m = /^(-?[\d.]+)([^]*)$/.exec(p); return [+m[1], m[2]]; }); });
+  var draw = function (i, dx) { return letters[i].map(function (c) { return 'M' + (c[0] + dx).toFixed(1) + c[1]; }).join(''); };
+  var make = function (tag, o, into) { var e = document.createElementNS(NS, tag); Object.keys(o).forEach(function (k) { e.setAttribute(k, o[k]); }); into.appendChild(e); return e; };
+  var g = make('g', {}, svg), defs = make('defs', {}, g), pat = make('pattern', { id: uid, patternUnits: 'userSpaceOnUse', x: 0, y: -745, width: 3088, height: 757 }, defs);
+  make('image', { href: light, width: 3088, height: 757, preserveAspectRatio: 'none' }, pat); svg.insertBefore(g, word);
+  var gaps = APART.map(function (_, i) {
+    return [make('path', { 'clip-rule': 'evenodd' }, make('clipPath', { id: uid + i }, defs)), make('path', { fill: 'url(#' + uid + ')', 'fill-rule': 'evenodd', 'clip-path': 'url(#' + uid + i + ')' }, g)];
+  });
+  function ease(x) {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    for (var i = 0, u = x, a; i < 8; i++) { a = 3 * u * (1 - u) * (1 - u) * .6 + 3 * u * u * (1 - u) * .1 + u * u * u - x; u -= a / (3 * (1 - u) * (1 - u) * .6 + 6 * (1 - u) * u * -.5 + 3 * u * u * .9 || 1); u = Math.min(1, Math.max(0, u)); }
+    return 3 * u * u * (1 - u) + u * u * u;
+  }
+  return {
+    ease: ease,
+    set: function (s, long, step) {
+      var dx = 0, d = letters.map(function (_, i) { if (i) dx += APART[i - 1] * (1 - ease((s - (i - 1) * step) / long)); return draw(i, dx); });
+      word.setAttribute('d', d.join(''));
+      gaps.forEach(function (x, i) { x[0].setAttribute('d', d[i]); x[1].setAttribute('d', d[i + 1]); });
+    },
+    light: function (o) { g.setAttribute('opacity', o); },
+    done: function () { word.setAttribute('d', whole); g.remove(); }
+  };
+};
+(function () {
+  var hd = document.querySelector('.hd'), lock = document.getElementById('lock');
+  if (!hd || !lock || document.hidden || /^#r-/.test(location.hash) || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var MOVE = .2, LONG = .92, STEP = .028, BY = .86, UP = 1.32, RISE = .62, PAGE = .3;
+  var mark = rxMark(lock.querySelector('svg'), 'data:image/jpeg;base64,/9j//gAQTGF2YzYyLjI4LjEwMgD/2wBDAAgICAkICQsLCwsLCw0MDQ0NDQ0NDQ0NDQ0ODg4REREODg4NDQ4OEBARERITEhERERETExQUFBgYFxccHB0iIin/xABvAAADAQEBAQAAAAAAAAAAAAAFBAMCAQAGAQACAwEBAAAAAAAAAAAAAAAEAwIFAQAGEAACAgIDAQADAQAAAAAAAAAAAQMCERIEIUExFGFRIhEAAwEBAAIDAQEBAAAAAAAAAAECAxEhEgQxE0EUUf/AABEIACgAoAMBEgACEgADEgD/2gAMAwEAAhEDEQA/APltiTyCGHqVI2S+xKphxsyMRZdm6Iiaalw5spWpVHGmURJupfBhhnCTF9RjU4i3wgzH5FLLBW1ckxP6IRX2O/NidmZljtU646d+iNz04RnN9F5bi0tv6CX2TdK6WWbVG4ZlY+Tq+wc+/gqbZEc8vA9y0j6CskUq8AC3r8YZL6Iiir0XB2qYUnjdfgnXkXx/oMQh6cA+jpy9jqkdRaaUlSIrTpmdJDv8zCCmyCY3ezB7gbdJDVZD0aDtLZJcerFQ2hf6rpG+M1yxpoqom0WMUDxqivtcZPXNijL3iaDBX6JmLybEsTZq9WhpD2Mc+Aj06ZyYHIgmVOk8YXtkzzOMaYVxNzwINGdjui0wtUJOozkmdwJ9wX2GqWF1Y7pFoJdg3QgmKKTBPoh1wJVEM5bCCFFMNbBL0HLrC8sejyrk9FdM7XThX7aiYgsVjw2osj1KpozTdoq9tQdQFfmDpIf0FHGFP5rTKb38kIxTCYXD5ifh1v4HJY0Xa+V0qYoZnjwIhnxz4dqWD0tFkvVuqRXRRjjwOAyg6CmqLSaEZ14K7TNBGkgr8cK6D6tkK8oCmOMep8gW3EyGtESW3ACnwdnKYyEC4eJjwPRxoLvbpW1ZGsEwgTjh1CiiQRWgE7Aqx4FszHH0MVWAj/RUgb8lZWCZYNEJIVgrdlpn8wrJKz/Nws/VAeaIYmZ6TLf2KnG2it/LgfUAi9MG5Weji+guN9KjXIM0kWaOOxZJkYKK8vIVqvJSt8kqGI5Fa5J0O17OUHz5NgGZtG9TZrkm/oyPLNj7I2eD0gFpJPQtPj59GfHI2m1FpSu1RLUt/j5Jj/jBjizbC3B+lRumT+QOeKSCL+j6mCxmDwqNDtCtuOE9Ah4e8Bf6d/QY7+ikp6YfB0BGZ2YKmR2T6GZs6AqUSn6F1VlEOVcIkKkkzmDQ9bf9Bwf08jDKXZtfSVV0ibKJoZjRqMRTMogzqLJGhfTCHTDJ5mmGmCstjEo6ESzGJEpB81yc/oVnJPMi5JsGy37Jyh2Pho3P7QFrJPUxvkmizhkY+ij3nyM+R9n/2Q=='), by = lock.querySelector('.by'), cover = document.createElement('div'), t = 0, last = 0, rate = 1, up = 0, over, done = false;
+  var part = function (from, long) { return mark.ease(Math.min(1, Math.max(0, (t - from) / long))); };
+  window.rxIn = new Promise(function (ok) { over = ok; });
+  cover.className = 'hd-cover'; cover.setAttribute('aria-hidden', 'true'); hd.appendChild(cover); hd.classList.add('hd--dark');
+  function draw() {
+    var box = hd.getBoundingClientRect(), w = lock.offsetWidth, h = lock.offsetHeight, wide = document.documentElement.clientWidth, k = up ? part(up, RISE) : 0;
+    var x = (wide / 2 - box.left - lock.offsetLeft - w / 2) * (1 - k), y = (innerHeight * .475 - box.top - lock.offsetTop - h / 2) * (1 - k), s = 1 + (Math.min(wide * .84, 600) / w - 1) * (1 - k);
+    lock.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+    lock.style.opacity = Math.min(1, t / .25);
+    mark.set(t - MOVE, LONG, STEP); mark.light(1 - k); by.style.opacity = part(BY, .5);
+    var page = up ? part(up + PAGE, .5) : 0; cover.style.opacity = 1 - page;
+    return page;
+  }
+  function frame(now) {
+    if (done) return;
+    t += last ? Math.min(.05, (now - last) / 1000) * rate : 0; last = now;
+    if (!up && t > UP && (rate > 1 || t > UP + 1 || document.querySelector('.bg img.on'))) { up = t; hd.classList.add('hd--rise'); hd.classList.remove('hd--dark'); }
+    if (draw() < 1) requestAnimationFrame(frame); else end();
+  }
+  function hurry() { rate = 4; }
+  function hidden() { if (document.hidden) end(); }
+  function end() {
+    if (done) return; done = true; clearTimeout(late);
+    removeEventListener('pointerdown', hurry, true); removeEventListener('keydown', hurry, true); document.removeEventListener('visibilitychange', hidden);
+    mark.done(); cover.remove(); hd.classList.remove('hd--dark', 'hd--rise'); lock.style.transform = lock.style.opacity = by.style.opacity = ''; over();
+  }
+  var late = setTimeout(end, 6000);
+  addEventListener('pointerdown', hurry, true); addEventListener('keydown', hurry, true); document.addEventListener('visibilitychange', hidden);
+  draw(); requestAnimationFrame(frame);
+})();
+</script>
  <button class="hd-me" id="meBtn" type="button" aria-label="Your profile" hidden></button>
  <p class="hd-p">Anti-networking with the most ambitious people in your city.</p>
  <button class="hd-k" id="kBtn" type="button" data-karma aria-label="Your karma points, and what you have to give" hidden></button></header>
@@ -2114,6 +2180,8 @@ window.rxWorld = function (A) {
       meId = r[0].me; met = r[0].met || {}; all = r[0].people.map(index); me = r[1].me; me.likes = me.likes || []; fields = r[1].fields; likes = r[1].likes; team = !!r[1].team; setBoard(r[2].reactions);
       $('meBtn').hidden = false;
       drawMe(); themes(); render(); drawBoard();
+      return window.rxIn;     // the logo arrives first (opening.js)
+    }).then(function () {
       if (want) { var id = want; want = ''; setTimeout(function () { openRx(id); if (!find(id)) tidy(); }, calm ? 0 : 420); } else if (!world.first()) idle();
     }).catch(function (e) { if (!e || e.message !== 'out') view('down'); });
   }
