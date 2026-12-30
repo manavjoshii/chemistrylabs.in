@@ -15,7 +15,7 @@
 
 
   /* ── Hero: objects drop into the sentence and can be thrown ── */
-  var hero = document.querySelector('.hero'), things = [], world = { w: 0, h: 0, awake: false, on: true };
+  var hero = document.querySelector('.hero'), things = [], moon = hero && hero.querySelector('.moon'), world = { w: 0, h: 0, awake: false, on: true };
   function spark(x, y) {
     if (hero.querySelectorAll('.spark').length > 4) return;
     var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -36,16 +36,27 @@
       b.r = Math.max(b.w, b.h) * 0.42;
     });
   }
+  /* The black first screen, 30 Dec 2026: the objects fall towards the moon, slowly, and bounce and roll on it. The moon's circle was measured on its photographs. */
+  var ball = null;
+  function moonAt() { var m = moon.getBoundingClientRect(), h = hero.getBoundingClientRect(), up = matchMedia('(max-aspect-ratio:1/1)').matches; ball = up ? { x: m.left - h.left + m.width * .498, y: m.top - h.top + m.height * .886, r: m.width * .5444 } : { x: m.left - h.left + m.width * .492, y: m.top - h.top + m.height * 1.33, r: m.width * .499 }; }
+  function orbit(a, now) {
+    var dx = a.x - ball.x, dy = a.y - ball.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, edge = ball.r + a.h * .4;
+    a.vx -= ux * .1; a.vy -= uy * .1; a.x += a.vx; a.y += a.vy; a.a += a.va; a.va *= .996;
+    dx = a.x - ball.x; dy = a.y - ball.y; d = Math.hypot(dx, dy) || 1; ux = dx / d; uy = dy / d;
+    if (d < edge) { a.x = ball.x + ux * edge; a.y = ball.y + uy * edge; var n = a.vx * ux + a.vy * uy, s = (a.vy * ux - a.vx * uy) * .985; n = n < -.5 ? -n * .55 : 0; a.vx = ux * n - uy * s; a.vy = uy * n + ux * s; a.va = a.va * .8 + s / (a.h * .5) * .2; }
+    if (a.y > world.h + a.h || a.x < -a.w || a.x > world.w + a.w || now > a.home) a.loose = false;
+  }
   function kick() { if (!world.awake && world.on) { world.awake = true; requestAnimationFrame(step); } }
   var lastTick = 0;
   function step(now) {
     if (!world.on) { world.awake = false; return; }
-    var busy = 0;
+    var busy = 0; if (moon) moonAt();
     things.forEach(function (a) {
       if (a.delay > now) { busy++; return; }
       if (a.held) {
         var nx = a.x + (a.hx - a.x) * 0.4, ny = a.y + (a.hy - a.y) * 0.4;
         a.vx = nx - a.x; a.vy = ny - a.y; a.x = nx; a.y = ny; a.va *= 0.85;
+      } else if (a.loose && moon) { orbit(a, now);
       } else if (a.loose) {
         a.vy += 0.42; a.vx *= 0.996; a.vy *= 0.996; a.va *= 0.99;
         a.x += a.vx; a.y += a.vy; a.a += a.va;
@@ -80,7 +91,7 @@
         if (!b.held) { b.vx += ux * imp; b.vy += uy * imp; b.va += uy * imp * 0.008; }
         if (-rel > 2.5) {
           /* whatever gets hit comes out of the sentence too */
-          [a, b].forEach(function (x) { if (!x.held && !x.loose) { x.loose = true; } x.home = now + 2400; });
+          [a, b].forEach(function (x) { if (!x.held && !x.loose) { x.loose = true; } x.home = now + (moon ? 8000 : 2400); });
           if (now - lastTick > 70) { spark(a.x + ux * a.r * 0.8, a.y + uy * a.r * 0.8); lastTick = now; }
         }
       }
@@ -122,8 +133,8 @@
         });
         var drop = function (e) {
           if (!b.held) return;
-          b.held = false; b.loose = true; b.home = performance.now() + 2200; b.el.classList.remove('held');
-          if (!moved && e.type !== 'pointercancel') { b.vy = -15 - Math.random() * 4; b.vx = (Math.random() - 0.5) * 12; b.va = (Math.random() - 0.5) * 0.2; if (navigator.vibrate) navigator.vibrate(8); }
+          b.held = false; b.loose = true; b.home = performance.now() + (moon ? 8000 : 2200); b.el.classList.remove('held');
+          if (!moved && e.type !== 'pointercancel') { b.vy = moon ? -3.4 - Math.random() : -15 - Math.random() * 4; b.vx = (Math.random() - 0.5) * (moon ? 4 : 12); b.va = (Math.random() - 0.5) * (moon ? .06 : .2); if (navigator.vibrate) navigator.vibrate(8); }
           kick();
         };
         b.el.addEventListener('pointerup', drop); b.el.addEventListener('pointercancel', drop);
@@ -167,71 +178,81 @@
     });
   });
 
-  /* ── The room: you stand inside a sphere of small photographs (20 Nov, second pass) ──
-     Each row is a ring that turns at its own pace. Drag anywhere to spin the whole room. Point at a photo and it opens
+  /* ── The room: you stand inside a sphere of photographs (20 Nov; 30 Dec: fewer and bigger, and some of them move) ──
+     Each row is a ring that turns at its own pace. Drag anywhere to spin the whole room. Point at a picture and it opens
      whole while its ring slows to a stop; on touch, tap to open and tap again or anywhere else to close.
-     ?pipe on the address shows the same wall as the inside of a pipe, for comparison.
-     A tile takes its photo the moment it slides into view, from the photos not already on screen (near-identical shots
-     count as one), so the same photo is almost never seen twice at once. Rows keep the brand order: whole rooms on top,
-     faces in the middle, people building below. */
+     A tile takes its picture the moment it slides into view, from the ones not already on screen (two of the same group
+     count as one), so the same picture is almost never seen twice at once. Rows keep the brand order: whole rooms on top,
+     faces in the middle, people building below. Clips are silent and play only while they are on screen. */
   (function () {
     var wall = document.querySelector('.wall'); if (!wall) return;
-    var room = wall.parentNode, pipe = /[?&]pipe\b/.test(location.search), lens = document.createElement('div'), lin = document.createElement('div'), limg = new Image();
-    lens.className = 'lens'; lin.className = 'lens__in'; limg.alt = ''; lin.appendChild(limg); lens.appendChild(lin); room.appendChild(lens);
+    var room = wall.parentNode, lens = document.createElement('div'), lin = document.createElement('div'), limg = new Image(), lvid = document.createElement('video');
+    lens.className = 'lens'; lin.className = 'lens__in'; limg.alt = ''; lvid.muted = lvid.loop = lvid.playsInline = true; lvid.setAttribute('aria-hidden', 'true'); lin.appendChild(limg); lin.appendChild(lvid); lens.appendChild(lin); room.appendChild(lens);
     wall.classList.add('in3d');
-    var G = 4, P = 700, A = .15, T = 90, W = 0, H = 0, spin = 0, sv = 0, dragging = false, ready = false;
-    var META = JSON.parse(wall.getAttribute('data-photos') || '{}'), IDS = Object.keys(META), used = {};
+    var ROWS = 5, TILES = 12, G = 5, K = 3, P = 700, R = 2100, A = .15, AX = .15, T = 90, W = 0, H = 0, spin = 0, sv = 0, dragging = false, ready = false, on = false;
+    var still = calm || !!(navigator.connection && navigator.connection.saveData);
+    /* id: [width / height, band, weight, group, clip, place, focus height] */
+    var META = JSON.parse(wall.getAttribute('data-photos') || '{}'), IDS = Object.keys(META), used = {}, clips = 0;
     var BIAS = { top: { R: 3, G: 3, F: 1, B: 1, D: .6 }, mid: { F: 3, B: 1.4, R: .7, G: .5, D: .8 }, low: { B: 2.4, D: 2, F: 1, R: .8, G: .5 } };
-    function event(id) { return id.slice(0, 2) === 'jp' ? 'jaipur' : { h: 'aug9', g: 'bnb', n: 'nov15' }[id[0]] || 'site'; }
-    function src(id) { return '/img/wall/t/' + id + '.webp'; }
-    var rows = [].slice.call(wall.children).map(function (row, i, all) {
-      [].slice.call(row.firstElementChild.children).forEach(function (im) { im.removeAttribute('data-src'); im.removeAttribute('src'); im.style.visibility = 'hidden'; });
-      return { i: i, el: row, track: row.firstElementChild, tiles: [].slice.call(row.firstElementChild.children), lat: i - (all.length - 1) / 2, dir: i % 2 ? 1 : -1,
-        sp: 0.018 + 0.012 * ((i * 4) % 7) / 6, x: (i * 137) % 400, s: 1, aim: 1, show: true };
-    });
-    /* Every tile image loads once the page itself is done, so a tile that changes photo changes at once */
-    function feed() { ready = true; IDS.forEach(function (id) { new Image().src = src(id); }); rows.forEach(function (r) { r.tiles.forEach(function (im) { if (im._id && !im.getAttribute('src')) im.src = src(im._id); }); }); }
+    function src(id) { return '/img/wall/b/' + id + '.webp'; }
+    wall.textContent = '';
+    var rows = []; for (var n = 0; n < ROWS; n++) {
+      var el = document.createElement('div'), track = document.createElement('div'), tiles = []; el.className = 'wall__row'; track.className = 'wall__track'; el.appendChild(track); wall.appendChild(el);
+      for (var q = 0; q < TILES; q++) { var tile = document.createElement('span'), pic = new Image(); tile.className = 'wall__tile'; pic.alt = ''; pic.draggable = false; tile.appendChild(pic); tile._pic = pic; tile.style.visibility = 'hidden'; track.appendChild(tile); tiles.push(tile); }
+      rows.push({ i: n, el: el, track: track, tiles: tiles, lat: n - (ROWS - 1) / 2, dir: n % 2 ? 1 : -1, sp: 0.018 + 0.012 * ((n * 4) % 7) / 6, x: (n * 137) % 400, s: 1, aim: 1, show: true });
+    }
+    /* Pictures load once the wall is a screen away, so a tile that changes picture changes at once */
+    function feed() { if (ready) return; ready = true; rows.forEach(function (r) { r.tiles.forEach(function (im) { if (im._id) fill(im); }); }); IDS.forEach(function (id) { new Image().src = src(id); }); }
+    function fill(im) {
+      var m = META[im._id]; im._pic.src = src(im._id); im._pic.style.objectPosition = '50% ' + m[6] + '%';
+      if (m[4] && !still && !im._mov) { var v = im._mov = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('aria-hidden', 'true'); v.src = '/img/wall/b/' + im._id + '.mp4'; im.appendChild(v); if (on) play(v); }
+    }
+    function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function moving(go) { rows.forEach(function (r) { r.tiles.forEach(function (im) { if (im._mov) { if (go) play(im._mov); else im._mov.pause(); } }); }); }
     function pick(r, k) {
-      var n = r.tiles.length, nb = [r.tiles[(k + 1) % n]._id, r.tiles[(k + n - 1) % n]._id].filter(Boolean).map(event);
-      var band = r.i < 3 ? 'top' : r.i < 6 ? 'mid' : 'low', best = null, bs = -1, spare = null, ss = 1e9;
+      var n = r.tiles.length, nb = [r.tiles[(k + 1) % n]._id, r.tiles[(k + n - 1) % n]._id].filter(Boolean).map(function (id) { return META[id][5]; });
+      var band = r.i < 2 ? 'top' : r.i < 3 ? 'mid' : 'low', max = W < 700 ? 3 : 5, best = null, bs = -1, spare = null, ss = 1e9;
       IDS.forEach(function (id) {
-        var m = META[id], u = used[m[3]] || 0, sc = BIAS[band][m[1]] * m[2] * (.45 + Math.random()) * (nb.indexOf(event(id)) < 0 ? 1 : .3);
+        var m = META[id], u = used[m[3]] || 0, sc = BIAS[band][m[1]] * m[2] * (.45 + Math.random()) * (nb.indexOf(m[5]) < 0 ? 1 : .3);
+        if (m[4] && clips >= max) return;
         if (!u) { if (sc > bs) { bs = sc; best = id; } } else if (u - sc / 100 < ss) { ss = u - sc / 100; spare = id; }
       });
       return best || spare;
     }
     function enter(r, k) {
-      var im = r.tiles[k], id = pick(r, k), m = META[id]; im._id = id; used[m[3]] = (used[m[3]] || 0) + 1;
-      im.setAttribute('data-id', id); im.setAttribute('data-r', m[0]); if (ready) im.src = src(id);
+      var im = r.tiles[k], id = pick(r, k), m = META[id]; im._id = id; used[m[3]] = (used[m[3]] || 0) + 1; if (m[4]) clips++;
+      im.setAttribute('data-id', id); im.setAttribute('data-r', m[0]); if (ready) fill(im);
     }
-    function leave(im) { if (im._id) used[META[im._id][3]]--; }
-    if (document.readyState === 'complete') setTimeout(feed, 200); else addEventListener('load', function () { setTimeout(feed, 200); });
+    function leave(im) {
+      if (!im._id) return; var m = META[im._id]; used[m[3]]--; if (m[4]) clips--; im._id = null;
+      if (im._mov) { im._mov.pause(); im._mov.removeAttribute('src'); im._mov.load(); im._mov.remove(); im._mov = null; }
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); feed(); } }, { rootMargin: '100% 0px' }).observe(wall); else feed();
 
     /* The eye sits P from the screen, where P is half the wall's longer side. The sphere's radius is K times that, so its centre is far
-       behind the viewer and the wall reads almost flat, curving gently at the edges like a horizon. A tile spans A radians. */
-    var K = pipe ? 1 : 3, R = 2100;
+       behind the viewer and the wall reads almost flat, curving gently at the edges like a horizon. A tile spans A radians down and AX across. */
     function fac(z) { return P / (P - z); }
     function size() {
-      W = wall.clientWidth; H = wall.clientHeight; P = Math.max(W, H) / 2; R = P * K; A = P * (W < 700 ? .2 : .17) / R; T = R * A - G;
-      wall.style.perspective = P.toFixed(1) + 'px'; room.style.setProperty('--t', T.toFixed(1) + 'px');
+      W = wall.clientWidth; H = wall.clientHeight; P = Math.max(W, H) / 2; R = P * K; var small = W < 700; A = H / (small ? 3.12 : 3.04) / R; AX = A * (small ? .94 : 1.32); T = R * A - G;
+      wall.style.perspective = P.toFixed(1) + 'px'; room.style.setProperty('--t', T.toFixed(1) + 'px'); room.style.setProperty('--tw', (R * AX - G).toFixed(1) + 'px');
       rows.forEach(function (r) {
-        r.phi = r.lat * A; r.y = r.lat * R * A; r.rc = R * (pipe ? 1 : Math.cos(r.phi)); r.L = r.tiles.length * R * A;
+        r.phi = r.lat * A; r.rc = R * Math.cos(r.phi); r.L = r.tiles.length * R * AX;
         var n = Math.max(Math.abs(r.phi) - A / 2, 0);
-        r.show = pipe ? Math.abs(r.y) - T / 2 < H / 2 : R * Math.sin(n) * fac(R * (1 - Math.cos(n))) < H / 2 + 2; r.el.style.display = r.show ? '' : 'none';
+        r.show = R * Math.sin(n) * fac(R * (1 - Math.cos(n))) < H / 2 - 4; r.el.style.display = r.show ? '' : 'none';
         if (!r.show) r.tiles.forEach(function (im) { if (im._v) { leave(im); im._v = false; im.style.visibility = 'hidden'; } });
       });
     }
     /* A tile is drawn only while some of it is on screen, and never once it swings close to the eye */
     function seen(r, a) {
       if (Math.abs(a) > 1.3) return false;
-      var cp = pipe ? 1 : Math.cos(r.phi), z = R * (1 - cp * Math.cos(a)); if (z > P * .7) return false;
-      var f = fac(z), h = T * .52 * f, x = R * cp * Math.sin(a) * f, y = (pipe ? r.y : R * Math.sin(r.phi)) * f;
-      return Math.abs(x) - h < W / 2 && Math.abs(y) - h < H / 2 + 2;
+      var z = R * (1 - Math.cos(r.phi) * Math.cos(a)); if (z > P * .7) return false;
+      var f = fac(z), x = R * Math.cos(r.phi) * Math.sin(a) * f, y = R * Math.sin(r.phi) * f;
+      return Math.abs(x) - R * AX * .54 * f < W / 2 && Math.abs(y) - T * .54 * f < H / 2 + 2;
     }
     function lay(r) {
-      var loop = r.L / r.rc, half = loop / 2, tail = pipe ? 'translate3d(0,' + r.y.toFixed(1) + 'px,' + (-R).toFixed(1) + 'px)' : 'rotateX(' + r.phi.toFixed(4) + 'rad) translateZ(' + (-R).toFixed(1) + 'px)';
+      var loop = r.L / r.rc, half = loop / 2, tail = 'rotateX(' + r.phi.toFixed(4) + 'rad) translateZ(' + (-R).toFixed(1) + 'px)';
       for (var k = 0; k < r.tiles.length; k++) {
-        var a = (r.x + k * R * A) / r.rc + spin; a = ((a + half) % loop + loop) % loop - half;
+        var a = (r.x + k * R * AX) / r.rc + spin; a = ((a + half) % loop + loop) % loop - half;
         var im = r.tiles[k], vis = seen(r, a);
         if (vis !== !!im._v) { if (vis) enter(r, k); else leave(im); im.style.visibility = vis ? '' : 'hidden'; im._v = vis; }
         if (vis) im.style.transform = 'translateZ(' + R.toFixed(1) + 'px) rotateY(' + a.toFixed(4) + 'rad) ' + tail;
@@ -239,10 +260,10 @@
     }
     function rowOf(img) { for (var k = 0; k < rows.length; k++) if (rows[k].track === img.parentNode) return rows[k]; }
 
-    var open = null, on = false, last = 0, snap = false, L = { x: 0, y: 0, w: 0, h: 0 };
+    var open = null, last = 0, snap = false, L = { x: 0, y: 0, w: 0, h: 0 };
     function target(img) {
       var rb = room.getBoundingClientRect(), tb = img.getBoundingClientRect(), ar = +img.getAttribute('data-r') || 1;
-      var big = Math.min(Math.max(T * 2.6, 190), 320, innerWidth * .7, rb.height * .6), w = ar >= 1 ? big : big * ar, h = ar >= 1 ? big / ar : big;
+      var big = Math.min(Math.max(T * 1.9, 260), 640, innerWidth * .86, rb.height * .74), w = ar >= 1 ? big : big * ar, h = ar >= 1 ? big / ar : big;
       var x = tb.left - rb.left + tb.width / 2 - w / 2, y = tb.top - rb.top + tb.height / 2 - h / 2;
       return { x: Math.min(Math.max(x, 8), rb.width - w - 8), y: Math.min(Math.max(y, 8), rb.height - h - 8), w: w, h: h };
     }
@@ -255,16 +276,17 @@
     var want = null;
     function show(img) {
       if ((open && open.img === img) || want === img) return;
-      var r = rowOf(img), u = '/img/wall/l/' + img.getAttribute('data-id') + '.webp', pre = new Image();
+      var r = rowOf(img), id = img._id, u = src(id), pre = new Image();
       want = img; rows.forEach(function (q) { q.aim = q === r ? 0 : 1; });
-      pre.onload = function () { if (want === img && pre.naturalWidth) reveal(img, u); };
+      pre.onload = function () { if (want === img && img._id === id && pre.naturalWidth) reveal(img, u); };
       pre.src = u;
     }
     function reveal(img, u) {
-      var was = open; want = null; open = { img: img }; limg.src = u; limg.classList.add('in');
+      var was = open; want = null; open = { img: img }; limg.src = u; limg.classList.add('in'); lvid.pause(); lvid.classList.toggle('in', !!img._mov);
+      if (img._mov) { lvid.poster = u; lvid.src = img._mov.src; try { lvid.currentTime = img._mov.currentTime; } catch (e) {} play(lvid); }
       if (!was) { snap = true; follow(16); lens.classList.remove('on'); void lens.offsetWidth; lens.classList.add('on'); room.classList.add('lit'); }
     }
-    function hide() { want = null; if (!open) { rows.forEach(function (q) { q.aim = 1; }); return; } open = null; rows.forEach(function (q) { q.aim = 1; }); lens.classList.remove('on'); room.classList.remove('lit'); }
+    function hide() { want = null; if (!open) { rows.forEach(function (q) { q.aim = 1; }); return; } open = null; lvid.pause(); rows.forEach(function (q) { q.aim = 1; }); lens.classList.remove('on'); room.classList.remove('lit'); }
 
     function frame(t) {
       var dt = last ? Math.min(t - last, 48) : 16; last = t;
@@ -275,13 +297,13 @@
         if (!calm) r.x = (r.x + r.dir * r.sp * r.s * dt) % r.L;
         lay(r);
       });
-      if (open) follow(dt);
+      if (open && !open.img._v) hide(); if (open) follow(dt);
       if (on) requestAnimationFrame(frame); else last = 0;
     }
 
     /* Point, drag, tap */
     var down = false, sx = 0, lx = 0, lt = 0;
-    wall.addEventListener('pointerover', function (e) { var img = e.pointerType === 'mouse' && !down && e.target.closest('img'); if (img) show(img); });
+    wall.addEventListener('pointerover', function (e) { var img = e.pointerType === 'mouse' && !down && e.target.closest('.wall__tile'); if (img) show(img); });
     wall.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !down) hide(); });
     document.addEventListener('pointerdown', function (e) { if (open && e.pointerType !== 'mouse' && !wall.contains(e.target)) hide(); }, true);
     wall.addEventListener('pointerdown', function (e) { down = true; dragging = false; sv = 0; sx = lx = e.clientX; lt = performance.now(); try { wall.setPointerCapture(e.pointerId); } catch (x) {} });
@@ -295,13 +317,13 @@
       if (!down) return; down = false; wall.classList.remove('held');
       if (dragging) { dragging = false; if (performance.now() - lt > 80) sv = 0; return; }
       if (e.pointerType === 'mouse') return;
-      var hit = document.elementFromPoint(e.clientX, e.clientY), img = hit && hit.closest && hit.closest('.wall img');
+      var hit = document.elementFromPoint(e.clientX, e.clientY), img = hit && hit.closest && hit.closest('.wall__tile');
       if (img && !(open && open.img === img)) show(img); else hide();
     });
     wall.addEventListener('pointercancel', function () { down = false; dragging = false; wall.classList.remove('held'); });
 
     size(); rows.forEach(lay); addEventListener('resize', size);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var was = on; on = es[0].isIntersecting; if (on && !was) requestAnimationFrame(frame); if (!on) hide(); }).observe(wall);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var was = on; on = es[0].isIntersecting; if (on && !was) requestAnimationFrame(frame); if (on !== was) moving(on); if (!on) hide(); }).observe(wall);
     else { on = true; requestAnimationFrame(frame); }
   })();
 
@@ -384,6 +406,7 @@
     var r = flo.getBoundingClientRect(), under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2), el = null;
     for (var i = 0; i < under.length; i++) { if (!flo.contains(under[i])) { el = under[i]; break; } }
     flo.toggleAttribute('data-primary', !!(el && el.closest('.hero')));
+    var over = el && el.closest('.film'); if (over && over.dataset.tone) { flo.dataset.tone = over.dataset.tone; return; }
     while (el && el !== document.documentElement) {
       var b = getComputedStyle(el).backgroundColor, m = b.match(/[\d.]+/g);
       if (m && (m.length < 4 || +m[3] > 0.5)) {
@@ -652,3 +675,190 @@
   }); }, { threshold: .6 });
   els.forEach(function (el) { io.observe(el); });
 })();
+
+/* Tap a person, hear them, 28 Dec 2026. Nothing is downloaded until somebody taps. */
+(function () {
+  var sec = document.querySelector('.wbx'), box = sec && sec.querySelector('.hear'); if (!box) return;
+  var DATA = JSON.parse(sec.querySelector('.hear__data').textContent), chips = [].slice.call(sec.querySelectorAll('[data-say]'));
+  var v = box.querySelector('video'), who = box.querySelector('.hear__who'), line = box.querySelector('.hear__line'), play = box.querySelector('.hear__play'), at = -1;
+  var small = matchMedia('(max-width:899px)'), home = box.parentNode;
+  function words() {
+    var L = DATA[chips[at].dataset.say], t = v.currentTime, s = L[0][1];
+    for (var i = 0; i < L.length; i++) if (t >= L[i][0]) s = L[i][1];
+    if (line.textContent !== s) line.textContent = s;
+  }
+  function state() { box.classList.toggle('paused', v.paused); play.setAttribute('aria-label', v.paused ? 'Play' : 'Pause'); }
+  function go() { var p = v.play(); if (p && p.catch) p.catch(state); }
+  function open(i) {
+    if (!sec.classList.contains('talking')) sec.style.minHeight = sec.offsetHeight + 'px';
+    (small.matches ? document.body : home).appendChild(box);   /* on phones it covers the bottom bar */
+      /* the page below must not jump */
+    at = (i + chips.length) % chips.length;
+    chips.forEach(function (c, k) { c.setAttribute('aria-pressed', k === at ? 'true' : 'false'); });
+    var id = chips[at].dataset.say; sec.classList.add('talking'); box.hidden = false; who.textContent = chips[at].textContent;
+    v.poster = '/img/say/' + id + '.webp'; v.src = '/img/say/' + id + '.mp4'; words(); go();
+    if (small.matches) { document.documentElement.style.overflow = 'hidden'; box.querySelector('.hear__next').focus({ preventScroll: true }); }
+    else box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function shut() {
+    if (box.hidden) return; v.pause(); v.removeAttribute('src'); v.load(); box.hidden = true; sec.classList.remove('talking'); document.documentElement.style.overflow = '';
+    chips[at].setAttribute('aria-pressed', 'false'); chips[at].focus({ preventScroll: true });
+  }
+  chips.forEach(function (c, i) { c.addEventListener('click', function () { if (i === at && !box.hidden) shut(); else open(i); }); });
+  play.addEventListener('click', function () { if (v.paused) go(); else v.pause(); });
+  ['play', 'pause', 'ended'].forEach(function (e) { v.addEventListener(e, state); });
+  v.addEventListener('timeupdate', words);
+  box.querySelector('.hear__next').addEventListener('click', function () { open(at + 1); });
+  box.querySelector('.hear__shut').addEventListener('click', shut);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (!es[0].isIntersecting && !box.hidden && !small.matches) v.pause(); }).observe(sec);
+})();
+
+/* A film that fills the screen, 30 Dec 2026. It downloads when it is one screen away, plays only while it is on screen, and is silent
+   until somebody taps. Reduced motion and data saver keep the still, and a tap plays it. */
+(function () {
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData), upright = matchMedia('(max-aspect-ratio:1/1)');
+  [].slice.call(document.querySelectorAll('.film')).forEach(function (f) {
+    var v = f.querySelector('video'), b = f.querySelector('.film__tap'), word = b.querySelector('.film__word'), rest = calm, here = false;
+    v.muted = true;
+    function load() { var s = '/img/film/' + f.dataset.film + (upright.matches ? '-t' : '-w') + '.mp4'; if (v.getAttribute('src') !== s) { f.classList.remove('rolling'); v.src = s; } }
+    function go() { load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function label() {
+      f.classList.toggle('stopped', rest); f.classList.toggle('loud', !v.muted);
+      if (word) { word.textContent = v.muted ? 'Play with sound' : 'Turn the sound off'; b.setAttribute('aria-pressed', v.muted ? 'false' : 'true'); }
+      else b.setAttribute('aria-label', rest ? 'Play the film' : 'Pause the film');
+    }
+    function hush() { v.muted = true; if (word) rest = calm; label(); }
+    b.addEventListener('click', function () {
+      if (word) { if (v.muted) { load(); v.muted = false; v.currentTime = 0; rest = false; go(); } else { hush(); if (rest) v.pause(); } }
+      else { rest = !rest; if (rest) v.pause(); else go(); }
+      label();
+    });
+    v.addEventListener('playing', function () { f.classList.add('rolling'); });
+    var subs = f.querySelector('.subs'), cues = subs ? JSON.parse(subs.dataset.cues) : [];   /* [from, to, words] */
+    function read() {
+      var s = v.currentTime, c = v.muted ? null : cues.find(function (c) { return s >= c[0] && s < c[1]; }), w = c ? c[2] : '';
+      if (subs.textContent !== w) subs.textContent = w;
+      if (!v.paused && !v.muted) requestAnimationFrame(read);
+    }
+    if (subs) { v.addEventListener('playing', read); v.addEventListener('volumechange', read); v.addEventListener('seeked', read); }
+    document.addEventListener('play', function (e) { if (e.target !== v && !v.muted) { hush(); v.pause(); } }, true);   /* one voice at a time */
+    upright.addEventListener('change', function () { if (v.getAttribute('src')) { load(); if (here && !rest) go(); } });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { if (es[0].isIntersecting && !rest) { v.preload = 'auto'; load(); } }, { rootMargin: '100% 0px' }).observe(f);
+      new IntersectionObserver(function (es) {
+        here = es[0].isIntersecting && es[0].intersectionRatio >= .3;
+        if (here) { if (!rest) go(); } else { v.pause(); if (!v.muted) hush(); }
+      }, { threshold: [0, .3] }).observe(f);
+    }
+    /* the floating logo reads the part of the picture it sits on, so it never goes white on a bright window */
+    var flo = document.querySelector('.flogo'), pad = document.createElement('canvas'), ink = pad.getContext('2d', { willReadFrequently: true }), still = f.querySelector('img');
+    pad.width = pad.height = 8;
+    function tone() {
+      var pic = f.classList.contains('rolling') ? v : still, w = pic.videoWidth || pic.naturalWidth, h = pic.videoHeight || pic.naturalHeight; if (!flo || !ink || !w) return;
+      var r = flo.getBoundingClientRect(), b = f.getBoundingClientRect(); if (r.bottom < b.top || r.top > b.bottom) return;
+      var k = Math.max(b.width / w, b.height / h), x = (r.left - b.left - (b.width - w * k) / 2) / k, y = (Math.max(r.top, b.top) - b.top - (b.height - h * k) / 2) / k, s = 0;
+      ink.drawImage(pic, x, y, r.width / k, r.height / k, 0, 0, 8, 8);
+      var d = ink.getImageData(0, 0, 8, 8).data; for (var i = 0; i < d.length; i += 4) s += .2126 * Math.pow(d[i] / 255, 2.2) + .7152 * Math.pow(d[i + 1] / 255, 2.2) + .0722 * Math.pow(d[i + 2] / 255, 2.2);
+      s /= 64; if (f.classList.contains('film--say') && v.muted) s *= .17; var was = f.dataset.tone; f.dataset.tone = s > (was === 'light' ? .3 : .4) ? 'light' : 'dark';
+      if (f.dataset.tone !== was) { var o = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).some(function (e) { return e === f; }); if (o) flo.dataset.tone = f.dataset.tone; }
+    }
+    v.addEventListener('timeupdate', tone); addEventListener('scroll', tone, { passive: true });
+    label();
+  });
+})();
+
+/* The huge pink moon, 30 Dec 2026 (first made 24 Dec). One photograph per position of the sun; two neighbours are blended, so the light
+   moves smoothly. The sun follows the cursor across a whole lunar cycle, or the scroll on a phone. The moon always starts below the words. */
+[].slice.call(document.querySelectorAll('.moon')).forEach(function (box) {
+  var stage = box.parentNode, part = box.closest('section'), words = stage.querySelector(box.dataset.moon), cv = box.querySelector('canvas'), g = cv.getContext('2d'), tall = matchMedia('(max-aspect-ratio:1/1)');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+  var A0 = 104, STEP = 6, REST = 6, N = 31, dir = '', im = [], got = 0, cur = 0, aim = 0, moved = false, on = false, last = 0, drawn = -1, p = 0, H = 0;
+  function size() {
+    var t = tall.matches, d = t ? 'p' : 'd', w = t ? 900 : 1920, h = t ? 1600 : 1200, top = t ? .557 : .532, W = stage.clientWidth; H = stage.clientHeight;
+    var a = stage.getBoundingClientRect(), b = words.getBoundingClientRect(), k = Math.max(W / w, H * .5 / (h * (1 - top))), y = Math.max(H - h * k, b.bottom - a.top + (t ? 14 : 22) - top * h * k);
+    box.style.width = w * k + 'px'; box.style.height = h * k + 'px'; box.style.marginLeft = -w * k / 2 + 'px'; box.style.top = y + 'px';
+    if (d !== dir) { dir = d; N = t ? 21 : 31; im = []; got = 0; cv.width = w; cv.height = h; drawn = -1; if (near) load(d); }
+  }
+  var near = false;
+  function put(i, src, d) { return new Promise(function (r) { var m = new Image(); m.onload = function () { if (dir === d) im[i] = m; r(); }; m.onerror = r; m.src = src; }); }
+  function load(d) {
+    var first = []; if (still) { put(REST, '/img/moon/' + d + (A0 + REST * STEP) + '.webp', d).then(function () { paint(REST); }); return; }
+    for (var i = 0; i <= REST; i++) first.push(put(i, '/img/moon/' + d + (A0 + i * STEP) + '.webp', d));
+    Promise.all(first).then(function () { return fetch('/img/moon/' + d + '.json').then(function (r) { return r.json(); }); }).then(function (rest) {
+      return rest.reduce(function (q, x) { return q.then(function () { if (dir === d) return put(x[0], 'data:image/webp;base64,' + x[1], d); }); }, Promise.resolve());
+    }).catch(function () {});
+  }
+  function paint(v) {
+    var a = Math.floor(v), b = Math.min(N - 1, a + 1), f = v - a; if (!im[a]) return false;
+    g.globalAlpha = 1; g.drawImage(im[a], 0, 0, cv.width, cv.height); if (f > .004 && im[b]) { g.globalAlpha = f; g.drawImage(im[b], 0, 0, cv.width, cv.height); }
+    var noon = Math.max(0, 1 - Math.abs(v - 15) / 9) * .42;   /* front light turns the pink pale; put the pink back */
+    if (noon) { g.globalAlpha = noon; g.globalCompositeOperation = 'multiply'; g.fillStyle = '#f0459a'; g.fillRect(0, cv.height * .5, cv.width, cv.height * .5); g.globalAlpha = 1; g.globalCompositeOperation = 'lighten'; g.fillStyle = '#100d09'; g.fillRect(0, cv.height * .5, cv.width, cv.height * .5); g.globalCompositeOperation = 'source-over'; }
+    g.globalAlpha = 1; return true;
+  }
+  function tick(n) {
+    if (!on) { last = 0; return; } var dt = last ? Math.min(50, n - last) : 16; last = n;
+    while (im[got]) got++;
+    var want = moved ? aim : 2 + p * (tall.matches ? 12 : 9) + Math.sin(n / 4200) * .8; want = Math.max(0, Math.min(N - 1, want));
+    cur = Math.max(0, Math.min(cur + (want - cur) * (1 - Math.exp(-dt / 300)), got - 1));
+    if (Math.abs(cur - drawn) > .003 && paint(cur)) drawn = cur;
+    requestAnimationFrame(tick);
+  }
+  function scroll() { var r = part.getBoundingClientRect(), run = r.height - H; p = run > 10 ? Math.max(0, Math.min(1, -r.top / run)) : Math.max(0, Math.min(1, .5 - r.top / innerHeight)); if (!still) box.style.transform = 'translateY(' + ((1 - Math.min(1, p * 1.5)) * 9).toFixed(2) + '%)'; }
+  stage.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; moved = true; var u = e.clientX / innerWidth * 2 - 1; aim = 15 + 15 * Math.sign(u) * Math.pow(Math.abs(u), .7); });
+  addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', function () { size(); scroll(); }); if (document.fonts) document.fonts.ready.then(size);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); near = true; load(dir); } }, { rootMargin: '150% 0px' }).observe(part);
+    new IntersectionObserver(function (es) { var was = on; on = es[0].isIntersecting && !still; if (on && !was) requestAnimationFrame(tick); }).observe(part);
+  } else { near = true; on = !still; }
+  size(); scroll(); if (on) requestAnimationFrame(tick);
+});
+
+/* Venture Catalyst, 30 Dec 2026: a tiny rocket, built like a time-lapse. One piece settles into place each week for eight weeks, then it
+   lifts off, leans over like the rocket emoji and leaves through the open sky to the right of the words. On a phone it shrinks into the distance before it reaches them. Tap to add a piece.
+   Reduced motion keeps the still of the finished rocket. */
+[].slice.call(document.querySelectorAll('.launch')).forEach(function (box) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var AT = {"1":[-0.0773,0.7768,0.1545,0.0858],"2":[-0.1545,0.6309,0.309,0.1588],"3":[-0.1867,0.4957,0.3712,0.1416],"4":[-0.2961,0.5279,0.5923,0.4721],"5":[-0.1953,0.3476,0.3906,0.1545],"6":[-0.1824,0.1588,0.3648,0.1953],"7":[-0.1116,0.2232,0.2232,0.221],"8":[-0.1288,0.0,0.2575,0.1652]}, WEEK = 1.3, still = box.querySelector('img');   /* each piece: left of centre, top, width, height, in rocket heights */
+  var card = box.closest('.xcard,.lead'), word = box.querySelector('.launch__week'), cv = document.createElement('canvas'), g = cv.getContext('2d'), narrow = matchMedia('(max-width:820px)');
+  var im = {}, ready = false, here = false, going = false, last = 0, R = 0, W = 0, base = 0, D = 1, state = 'build', week = 0, t = 0, puffs = [], owed = 0;
+  box.insertBefore(cv, still.nextSibling);
+  function size() {
+    var b = box.getBoundingClientRect(), s = still.getBoundingClientRect(), top = narrow.matches ? b.top : card.getBoundingClientRect().top;
+    R = s.height; W = 2 * (card.getBoundingClientRect().right - s.left - s.width / 2); base = s.bottom - top; D = Math.min(3, devicePixelRatio || 1); cv.width = W * D; cv.height = (base + 4) * D;
+    cv.style.cssText = 'width:' + W + 'px;height:' + (base + 4) + 'px;left:' + (s.left + s.width / 2 - b.left - W / 2) + 'px;top:' + (top - b.top) + 'px'; if (ready && !going) draw();
+  }
+  function say() { var s = state === 'build' ? (week ? 'Week ' + week : 'Day one') : state === 'hold' ? 'Week 8' : state === 'gone' ? '' : 'Launch'; if (word.textContent !== s) word.textContent = s; }
+  function piece(n, dy) { var p = AT[n]; g.drawImage(im[n], p[0] * R, (p[1] - 1 + dy) * R, p[2] * R, p[3] * R); }
+  function path(s) { var x = 0, y = 0, a = 0, n = 48, d = s / n; for (var i = 0; i < n; i++) { var u = Math.max(0, Math.min(1, ((i + .5) * d - R * .35) / (R * 1.5))); a = .73 * u * u * (3 - 2 * u); x += Math.sin(a) * d; y += Math.cos(a) * d; } return { x: x, y: y, a: a }; }   /* straight up, then leaning to 42 degrees */
+  function draw() {
+    g.setTransform(D, 0, 0, D, W / 2 * D, base * D); g.clearRect(-W / 2, -base, W, base + 4);
+    puffs.forEach(function (q) { var u = q.age / q.life; g.globalAlpha = .9 * (1 - u) * Math.min(1, q.age / .1) * Math.max(0, Math.min(1, (q.y + base) / (R * .4))); g.drawImage(im['puff' + q.k], q.x - q.r, q.y - q.r, q.r * 2, q.r * 2); }); g.globalAlpha = 1;
+    g.fillStyle = 'rgba(253,248,240,.6)'; g.fillRect(-R * .62, 0, R * 1.24, 1.5);
+    if (state === 'gone') return;
+    var fly = state === 'fly', far = narrow.matches ? base - R * .3 : Math.min(base / .74, W / 2 / .66) + R * 1.6, s = fly ? far * Math.pow(t / 3.6, 2) : 0, p = path(s), k = narrow.matches && fly ? Math.max(0, 1 - s / far) : 1;
+    g.save(); g.translate(p.x + (state === 'fire' ? (Math.random() - .5) * R * .012 : 0), -p.y - R * .5 * k); g.rotate(p.a); g.scale(k, k); g.translate(0, R * .5);
+    if (fly || state === 'fire') { var L = R * (fly ? .5 : .24 * Math.min(1, t * 2)) * (1 + .12 * Math.sin(t * 60)); [['#ff8a1f', .085, 1], ['#f6cb0e', .06, .72], ['#fdf8f0', .03, .4]].forEach(function (f) { var y = -R * .145, w = f[1] * R; g.fillStyle = f[0]; g.beginPath(); g.moveTo(-w * .7, y); g.bezierCurveTo(-w * 1.5, y + L * f[2] * .45, -w * .4, y + L * f[2] * .75, 0, y + L * f[2]); g.bezierCurveTo(w * .4, y + L * f[2] * .75, w * 1.5, y + L * f[2] * .45, w * .7, y); g.fill(); }); }
+    for (var n = 1; n <= week; n++) piece(n, 0);
+    if (state === 'build' && week < 8 && t > 0) { var u = Math.min(1, t / (WEEK * .5)), e = 1 - Math.pow(1 - u, 3); g.globalAlpha = Math.min(1, u * 2.2); piece(week + 1, -.13 * (1 - e)); }
+    g.restore();
+    if (fly) { box.at = p; box.k = k; }
+  }
+  function step(now) {
+    if (!here) { going = false; last = 0; return; } var dt = last ? Math.min(.05, (now - last) / 1000) : .016; last = now; t += dt;
+    if (state === 'build') { if (t >= WEEK) { t = 0; week++; if (week === 8) state = 'hold'; say(); } }
+    else if (state === 'hold') { if (t > 1.1) { state = 'fire'; t = 0; say(); } }
+    else if (state === 'fire') { owed += dt * 12; if (t > 1.1) { state = 'fly'; t = 0; box.at = { x: 0, y: 0, a: 0 }; box.k = 1; } }
+    else if (state === 'fly') { owed += dt * 15; if (t > 3.6) { state = 'gone'; t = 0; say(); } }
+    else if (t > 2.2) { state = 'build'; week = 0; t = -.8; say(); }
+    while (owed > 1) { owed--; var fly = state === 'fly', k = fly ? box.k : 1, q = fly ? box.at : { x: 0, y: 0, a: 0 }, tail = R * (fly ? .75 : .46) * k, side = Math.random() < .5 ? -1 : 1; if (puffs.length < 60) puffs.push({ x: q.x - Math.sin(q.a) * tail + (Math.random() - .5) * R * .06, y: -q.y - R * .5 * k + Math.cos(q.a) * tail, vx: fly && q.y > R * .5 ? (Math.random() - .5) * R * .08 : side * R * (.15 + Math.random() * .4), r: R * .05 * Math.max(.25, k), grow: R * .05 * k, life: 1.2 + Math.random() * .8, age: 0, k: Math.random() * 3 | 0 }); }
+    puffs = puffs.filter(function (q) { q.age += dt; q.x += q.vx * dt; q.vx *= Math.exp(-dt * 1.4); q.r += q.grow * dt; if (q.y > -q.r * .7) q.y = -q.r * .7; return q.age < q.life; });
+    draw(); requestAnimationFrame(step);
+  }
+  function run() { if (here && ready && !going) { going = true; last = 0; requestAnimationFrame(step); } }
+  box.querySelector('.launch__tap').addEventListener('click', function () { if (state === 'build' || state === 'hold') t = 99; });
+  function load() { var k = Object.keys(AT).concat('puff0', 'puff1', 'puff2'), left = k.length; k.forEach(function (n) { var m = new Image(); m.onload = function () { im[n] = m; if (!--left) { ready = true; box.classList.add('ready'); size(); say(); run(); } }; m.src = '/img/launch/' + n + '.webp'; }); }
+  new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '100% 0px' }).observe(box);
+  new IntersectionObserver(function (es) { here = es[0].intersectionRatio >= .5; run(); }, { threshold: [0, .5] }).observe(box);
+  still.addEventListener('load', size); addEventListener('resize', size);
+});
