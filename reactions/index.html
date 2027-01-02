@@ -1359,7 +1359,7 @@ window.rxWorld = function (A) {
   var tidy = function () { history.replaceState(null, '', location.pathname + location.search); };
   var hashOf = function (k, re) { var m = new RegExp('^#' + k + '-(' + re + ')$').exec(location.hash); return m ? m[1] : ''; };
 
-  var t = keep.get('rxk'), want = hashOf('r', '[0-9a-z-]{15,30}'), once = hashOf('k', '[A-Za-z0-9_-]{32}');
+  var t = keep.get('rxk'), want = hashOf('r', '[0-9a-z-]{15,30}'), begin = location.hash === '#start', once = hashOf('k', '[A-Za-z0-9_-]{32}');
 
   function ask(path, data) {
     var ctl = window.AbortController ? new AbortController() : null;
@@ -2255,7 +2255,7 @@ window.rxWorld = function (A) {
       drawMe(); themes(); render(); drawBoard();
       return window.rxIn;     // the logo arrives first (opening.js)
     }).then(function () {
-      if (want) { var id = want; want = ''; setTimeout(function () { openRx(id); if (!find(id)) tidy(); }, calm ? 0 : 420); } else if (!world.first()) idle();
+      if (want) { var id = want; want = ''; setTimeout(function () { openRx(id); if (!find(id)) tidy(); }, calm ? 0 : 420); } else if (begin) { begin = false; tidy(); if (world.first()) $('tour').addEventListener('close', function () { setTimeout(function () { startPlan(''); }, 750); }, { once: true }); else setTimeout(function () { startPlan(''); }, calm ? 0 : 420); } else if (!world.first()) idle();
     }).catch(function (e) { if (!e || e.message !== 'out') view('down'); });
   }
   $('again').addEventListener('click', function () { if (t) load(); else out(); });
